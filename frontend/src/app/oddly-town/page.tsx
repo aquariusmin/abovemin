@@ -4,6 +4,9 @@ import { shareCard } from '@/lib/share-card';
 
 const KOFI_URL = 'https://ko-fi.com/oddlytown';
 const GITHUB_URL = 'https://github.com/aquariusmin/oddly-town';
+// 베타는 pre-release라 /releases/latest에 잡히지 않는다. 정식 릴리스가 나오면 /releases/latest로 바꾼다.
+const RELEASE_URL = 'https://github.com/aquariusmin/oddly-town/releases/tag/v0.3.0-beta.1';
+const INSTALL_URL = 'https://github.com/aquariusmin/oddly-town/blob/main/docs/INSTALL.md';
 
 const TITLE = 'Oddly Town';
 const DESCRIPTION =
@@ -95,10 +98,20 @@ export default function OddlyTownPage() {
                 <KofiIcon />
                 Ko-fi에서 후원하기
               </a>
-              <a href={GITHUB_URL} className="btn-outline" target="_blank" rel="noopener noreferrer">
-                GitHub · 첫 베타 곧 공개
+              <a href={RELEASE_URL} className="btn-outline" target="_blank" rel="noopener noreferrer">
+                베타 내려받기 · 0.3.0
               </a>
             </div>
+            <p className="mt-3 break-keep text-xs leading-relaxed text-muted-foreground">
+              공증 전 베타라 처음 한 번은 &ldquo;그래도 열기&rdquo;를 눌러야 합니다.{' '}
+              <a href={INSTALL_URL} className="underline underline-offset-2 hover:text-foreground" target="_blank" rel="noopener noreferrer">
+                설치 안내
+              </a>
+              {' · '}
+              <a href={GITHUB_URL} className="underline underline-offset-2 hover:text-foreground" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="요구 사항">
               {facts.map(f => (
                 <li key={f} className="rounded-full border border-hairline bg-card px-3 py-1 text-xs text-slate">{f}</li>
