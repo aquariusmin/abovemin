@@ -159,7 +159,7 @@ export default function PrivacyPage() {
 
         <H2 id="contact">7. 개인정보 보호책임자와 연락처</H2>
         <p className="mt-4">
-          개인정보 보호책임자: phorage 운영자
+          개인정보 보호책임자: 이상민(phorage 운영자)
           <br />
           메일:{' '}
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">
