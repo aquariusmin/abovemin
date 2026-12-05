@@ -1,15 +1,19 @@
-# abovemin portfolio
+# frontend
 
-이 저장소는 이상민의 개인 웹사이트이자 데이터 분석 직무 제출용 포트폴리오입니다. 공개 사이트는 작업물을 많이 나열하는 공간이 아니라, 채용 담당자가 먼저 확인해야 할 대표 분석 사례와 보조 프로젝트를 구분해 보여주는 데 초점을 둡니다.
+phorage(abovemin.com)의 Next.js 앱입니다. 사이트 소개, 기술 스택, 개발·배포 흐름은 저장소 맨 위의 [`README.md`](../README.md)에 있습니다. 이 문서는 운영 절차를 다룹니다: 관리 화면, 마이그레이션 적용 순서, 사진 업로드, 백업과 복원.
 
-## Portfolio routes
+## Portfolio (링크하지 않는 제출용 페이지)
+
+`/portfolio`는 사이트 어디에서도 링크하지 않습니다. 주소를 아는 사람만 들어오는 채용 제출용 페이지이고, 아래 내용은 그 페이지의 기준입니다.
+
+### Routes
 
 - `/portfolio/submission`: 한국어 채용 제출용 포트폴리오
 - `/portfolio/submission/[slug]`: 제출용 프로젝트 상세 페이지
 - `/portfolio/print?mode=submission`: 기업 제출용 PDF 저장 화면
 - `/en/portfolio/submission`: 영어 제출용 포트폴리오
 
-## Content strategy
+### Content strategy
 
 제출용 한국어 포트폴리오는 대표 프로젝트 3개를 먼저 보여줍니다.
 
@@ -24,7 +28,7 @@
 
 북극항로, 퀀트 자동매매, 대한항공 재무분석, 수업 과제, 서비스 MVP, 설문 연구는 Explore / Archive 영역에 둡니다. 특히 북극항로는 AI 도움을 받아 낯선 도메인을 탐색한 작업이므로 대표 프로젝트로 앞세우지 않습니다.
 
-## Claim boundaries
+### Claim boundaries
 
 이 포트폴리오는 수치의 출처와 해석 범위를 함께 적는 방식을 기본 원칙으로 삼습니다.
 
@@ -252,25 +256,11 @@ cat ~/abovemin-restore/abovemin-backup-20260917/manifest.json
 
 스크립트의 순수 로직 테스트: `node --test scripts/backup/lib.test.mjs` (저장소 루트에서, 의존성 없음). 이 파일이나 워크플로를 고치는 PR에서 자동으로 돕니다.
 
-## Tech stack
-
-- Next.js App Router
-- TypeScript
-- React
-- Tailwind CSS
-- Supabase
-
 ## Development
 
-```bash
-npm ci
-npm run dev
-npm run build
-```
+명령과 환경 변수는 [`../README.md`](../README.md#개발)를 봅니다. 이 프로젝트는 Next.js 16을 씁니다. 라우팅, 메타데이터, 정적 경로 관련 코드를 수정할 때는 `node_modules/next/dist/docs/`의 현재 문서를 먼저 확인합니다.
 
-이 프로젝트는 Next.js 최신 버전을 사용합니다. 라우팅, 메타데이터, 정적 경로 관련 코드를 수정할 때는 `node_modules/next/dist/docs/`의 현재 문서를 먼저 확인합니다.
-
-## Submission checklist
+## Portfolio submission checklist
 
 - 대표 프로젝트가 부산 체류 분석, 고객 이탈 XAI, Satellite GDP Insight 순서로 보이는지 확인
 - 북극항로가 Explore / Archive 영역에 있는지 확인
