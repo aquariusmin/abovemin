@@ -4,6 +4,9 @@ import { shareCard } from '@/lib/share-card';
 
 const KOFI_URL = 'https://ko-fi.com/oddlytown';
 const GITHUB_URL = 'https://github.com/aquariusmin/oddly-town';
+// 베타는 pre-release라 /releases/latest에 잡히지 않는다. 정식 릴리스가 나오면 /releases/latest로 바꾼다.
+const RELEASE_URL = 'https://github.com/aquariusmin/oddly-town/releases/tag/v0.3.0-beta.1';
+const INSTALL_URL = 'https://github.com/aquariusmin/oddly-town/blob/main/docs/INSTALL.md';
 
 const TITLE = 'Oddly Town';
 const DESCRIPTION =
@@ -50,6 +53,22 @@ function Pixel({ src, alt, className = '' }: { src: string; alt: string; classNa
   );
 }
 
+// 앱의 주민 셋(mori·pip·juno). 프레임은 9×9 원본, 화면에서 3배.
+const residents = ['mori', 'pip', 'juno'] as const;
+
+function ResidentFrame({ name, frame, className }: { name: string; frame: string; className: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/oddly-town/resident-${name}-${frame}.png`}
+      alt=""
+      width={9}
+      height={9}
+      className={`pixel-art absolute inset-0 h-[27px] w-[27px] ${className}`}
+    />
+  );
+}
+
 function KofiIcon() {
   return (
     <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -79,10 +98,20 @@ export default function OddlyTownPage() {
                 <KofiIcon />
                 Ko-fi에서 후원하기
               </a>
-              <a href={GITHUB_URL} className="btn-outline" target="_blank" rel="noopener noreferrer">
-                GitHub · 첫 베타 곧 공개
+              <a href={RELEASE_URL} className="btn-outline" target="_blank" rel="noopener noreferrer">
+                베타 내려받기 · 0.3.0
               </a>
             </div>
+            <p className="mt-3 break-keep text-xs leading-relaxed text-muted-foreground">
+              공증 전 베타라 처음 한 번은 &ldquo;그래도 열기&rdquo;를 눌러야 합니다.{' '}
+              <a href={INSTALL_URL} className="underline underline-offset-2 hover:text-foreground" target="_blank" rel="noopener noreferrer">
+                설치 안내
+              </a>
+              {' · '}
+              <a href={GITHUB_URL} className="underline underline-offset-2 hover:text-foreground" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="요구 사항">
               {facts.map(f => (
                 <li key={f} className="rounded-full border border-hairline bg-card px-3 py-1 text-xs text-slate">{f}</li>
@@ -160,7 +189,7 @@ export default function OddlyTownPage() {
             </div>
           </div>
 
-          {/* Goal track: villagers walk from "Now" toward the goal and loop. It shows the
+          {/* Goal track: three residents walk from "Now" to the goal, cheer, and start over. It shows the
               direction, not an amount: the bar is never filled, because the site does not
               know how much has been raised (Ko-fi does). Hidden when the steps stack. */}
           <div className="card-hair mt-10 p-5 sm:p-8">
@@ -173,12 +202,21 @@ export default function OddlyTownPage() {
                   style={{ left: `${left}%` }}
                 />
               ))}
-              <div className="ot-walker absolute inset-x-0 bottom-[9px]" style={{ ['--ot-walk-to' as string]: '31%' }}>
-                <div className="flex w-fit gap-1 pl-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/oddly-town/villager-a.png" alt="" width={14} height={18} className="pixel-art h-[27px] w-[21px]" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/oddly-town/villager-b.png" alt="" width={14} height={18} className="pixel-art h-[27px] w-[21px]" />
+              {/* Leading resident stops just before the goal dot (34.6%). 3 × 27px + 2 × 6px gaps = 93px. */}
+              <div className="ot-walker absolute inset-x-0 bottom-[9px]" style={{ ['--ot-walk-to' as string]: 'calc(34.6% - 96px)' }}>
+                <div className="flex w-fit gap-1.5">
+                  {residents.map(name => (
+                    <span key={name} className="relative block h-[27px] w-[27px]">
+                      <span className="ot-walking absolute inset-0">
+                        <ResidentFrame name={name} frame="walkA" className="ot-frame-a" />
+                        <ResidentFrame name={name} frame="walkB" className="ot-frame-b" />
+                      </span>
+                      <span className="ot-cheering absolute inset-0">
+                        <ResidentFrame name={name} frame="cheer" className="ot-frame-a" />
+                        <ResidentFrame name={name} frame="idle" className="ot-frame-b" />
+                      </span>
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
