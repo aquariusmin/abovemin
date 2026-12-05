@@ -104,6 +104,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  // 검색엔진 소유 확인(공개 값). Google Search Console, 네이버 서치어드바이저.
+  verification: {
+    google: 'L_HsX47Bn21z7Sq-ycZHZKu8lipFt7oz4jvJm0f7xy8',
+    other: { 'naver-site-verification': '28c6398fac3a8afddb616670cd9a4936e09d1ef1' },
+  },
   title: {
     default: 'phorage — Collecting the Winter Light',
     template: '%s | phorage',
