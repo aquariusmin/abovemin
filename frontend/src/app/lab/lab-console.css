@@ -13,24 +13,24 @@
   --lab-border: var(--border);
   --lab-border-strong: var(--input);
   /* Gridlines sit further back than any border (1.18:1). Mirrored in quant/theme.ts. */
-  --lab-grid: #e6e0cf;
+  --lab-grid: #e1dfe8;
 
   /* ── Ink: contrast against the panel ── */
-  --lab-ink-1: #26312a;            /* 12.07:1 */
-  --lab-ink-2: var(--ink-body);    /*  8.29:1 */
-  --lab-ink-3: var(--slate);       /*  5.00:1 */
+  --lab-ink-1: #262a35;            /* 12.6:1 */
+  --lab-ink-2: var(--ink-body);    /* 11.6:1 */
+  --lab-ink-3: var(--slate);       /*  6.2:1 */
 
   --lab-glass-edge: rgb(255 255 255 / 0.75);
 
-  /* ── Status: never a series colour. Moss is a fill only (1.89:1 on white). ── */
-  --lab-good: var(--forest);       /* 5.97:1 */
+  /* ── Status: never a series colour. Moss is a fill only. ── */
+  --lab-good: #386641;             /* 5.97:1 — status green, kept when the palette left green */
   --lab-warning: #8a6410;          /* 4.80:1 */
   --lab-serious: #a85222;          /* 4.82:1 */
-  --lab-critical: var(--brick);    /* 4.54:1 */
+  --lab-critical: #bc4749;         /* 4.54:1 — matches LAB_STATUS */
 
   --lab-accent: var(--primary);
   --lab-accent-wash: var(--moss-wash);
-  --lab-moss: var(--moss);              /* a FILL only, never type — 1.89:1. */
+  --lab-moss: var(--moss);              /* a FILL only, never type. */
 
   /* The categorical series lives in components/quant/theme.ts (Recharts needs JS). */
 

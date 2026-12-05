@@ -1,16 +1,18 @@
 ## Overview
 
-phorage runs on **Forest Editorial** — a botanical, warm-neutral design system built on the [shadcn/ui](https://github.com/shadcn-ui/ui) token architecture. The structure is shadcn's: semantic role tokens (`--background`, `--primary`, `--muted`, `--destructive`, `--ring`, …), a single `--radius` that derives the whole corner ramp, an `@theme inline` bridge into Tailwind v4 utilities, and component recipes that live in `@layer components` so markup utilities always win.
+phorage runs on **Lavender Mist** — a cool, low-chroma "summer mute" design system built on the [shadcn/ui](https://github.com/shadcn-ui/ui) token architecture. The structure is shadcn's: semantic role tokens (`--background`, `--primary`, `--muted`, `--destructive`, `--ring`, …), a single `--radius` that derives the whole corner ramp, an `@theme inline` bridge into Tailwind v4 utilities, and component recipes that live in `@layer components` so markup utilities always win.
 
-The surface treatment is not shadcn's neutral grey. The palette is five colours pulled from a forest: deep canopy green, fern, lime, parchment cream, and clay red. Every neutral is warm or green-tinted, so nothing on the page reads as cold grey. Pages alternate a paper canvas, cream chapter bands, and one deep-forest closing band, with photography carrying most of the saturation.
+The palette is five greyed, softened colours: a blue-slate primary, a lighter slate for hover and focus, a pale lavender accent, a lavender-grey band, and a dusty rose-red for errors. Every neutral leans cool and slightly violet, so the page sits quietly behind the photographs, which carry most of the saturation. Pages alternate a near-white canvas, lavender-grey chapter bands, and one deep-slate closing band.
+
+**Token names are historical.** The palette was "Forest Editorial" (greens and cream) until December 2026. The variable names (`--forest`, `--fern`, `--moss`, `--cream`, `--brick`, and the `palette.ts` keys) were kept so markup did not churn; read them as roles — primary, hover, accent, band, error — not as colours.
 
 **Key Characteristics:**
-- Warm paper canvas (`#fcfaf4`) as the default surface — never pure white, never grey.
-- Cream bands mark chapter breaks; a single forest band closes the page.
-- Forest-green pill CTAs, not near-black — the brand colour does the primary action.
-- Lime is the accent-of-record: active nav underline, section eyebrow tick, hero underlay.
-- Monumental grotesk display type with tight tracking, over restrained 14–17px body copy.
-- Flat, bordered cards (`shadow-xs`, 1px warm border) that lift on hover — no heavy drop shadows.
+- Cool near-white canvas (`#f8f8fa`) as the default surface — never pure white, never warm cream.
+- Lavender-grey bands mark chapter breaks; a single deep-slate band closes the page.
+- Blue-slate pill CTAs, not near-black — the brand colour does the primary action.
+- Pale lavender is the accent-of-record: active nav underline, section eyebrow tick, hero underlay.
+- Monumental display type with tight tracking, over restrained 14–17px body copy.
+- Flat, bordered cards (`shadow-xs`, 1px cool border) that lift on hover — no heavy drop shadows.
 - A whisper of SVG paper grain on large flat bands.
 
 ## Colors
@@ -21,62 +23,62 @@ The five source colours. Everything else is derived from them.
 
 | Token | Value | Role |
 |---|---|---|
-| `--forest` | `#386641` | Primary actions, brand ink, active states, chart series 1 |
-| `--fern` | `#6a994e` | Primary hover, focus ring (`--ring`), chart series 2 |
-| `--moss` | `#a7c957` | Lime accent — markers, underlines, positive metrics on dark |
-| `--cream` | `#f2e8cf` | Secondary surface, section bands, image matting |
-| `--brick` | `#bc4749` | Destructive, error, editorial taxonomy, caveat callouts |
+| `--forest` | `#4a5a78` | Primary (blue slate) — actions, brand ink, active states, chart series 1 |
+| `--fern` | `#6b7d9e` | Primary hover, focus ring (`--ring`), chart series 2 |
+| `--moss` | `#b4afd4` | Lavender accent — markers, underlines, highlights on dark |
+| `--cream` | `#ecebf2` | Lavender-grey secondary surface, section bands, image matting |
+| `--brick` | `#a9505f` | Dusty rose-red — destructive, error, editorial taxonomy, caveat callouts |
 
 ### Tonal Extensions
 
-- `--forest-deep` (`#24402c`): Deep product / CTA bands.
-- `--forest-black` (`#16231a`): Footer and the deepest editorial surface. (No longer the Lab shell — see **The Lab is not this system** below.)
-- `--moss-wash` (`#eef4dc`): Palest lime section wash and verified-evidence chips.
-- `--cream-deep` (`#e8dcbb`): Pressed cream, border-on-cream.
-- `--brick-soft` (`#e0a8a6`): Brick chip borders.
-- `--brick-light` (`#d76668`): Brick lifted for legibility on dark surfaces.
+- `--forest-deep` (`#333f58`): Deep product / CTA bands.
+- `--forest-black` (`#1f2433`): Footer and the deepest editorial surface; also the iOS toolbar colour when the footer is in view.
+- `--moss-wash` (`#eeecf6`): Palest lavender section wash and verified-evidence chips.
+- `--cream-deep` (`#dedce8`): Pressed band colour, border-on-band.
+- `--brick-soft` (`#dcb0b8`): Error chip borders.
+- `--brick-light` (`#d27a88`): Error colour lifted for legibility on dark surfaces.
 
 ### Semantic Roles (shadcn)
 
 | Token | Light | Dark (`.dark`) |
 |---|---|---|
-| `--background` | `#fcfaf4` | `#16231a` |
-| `--foreground` | `#1f2a1e` | `#f1f3ec` |
-| `--card` / `--popover` | `#ffffff` | `#1d2b21` |
+| `--background` | `#f8f8fa` | `#1f2433` |
+| `--foreground` | `#22252f` | `#eceef4` |
+| `--card` / `--popover` | `#ffffff` | `#262c3d` |
 | `--primary` | `--forest` | `--moss` |
-| `--primary-foreground` | `#f5efe0` | `#16231a` |
-| `--secondary` | `--cream` | `#24332a` |
-| `--secondary-foreground` | `#2a4a32` | `#e8eedd` |
-| `--muted` | `#f1ede0` | `#223028` |
-| `--muted-foreground` | `#67715d` | `#94a189` |
+| `--primary-foreground` | `#f6f6fa` | `#1f2433` |
+| `--secondary` | `--cream` | `#2c3346` |
+| `--secondary-foreground` | `#3a4660` | `#e4e6ef` |
+| `--muted` | `#efeff3` | `#2a3042` |
+| `--muted-foreground` | `#5f6373` | `#9ca2b5` |
 | `--accent` | `--forest` | `--moss` |
-| `--destructive` | `--brick` | `#d76668` |
-| `--border` | `#e2decd` | `#2c3b31` |
-| `--input` | `#dcd7c4` | `#34453a` |
-| `--field-edge` | `#948e78` | `#6f8577` |
+| `--destructive` | `--brick` | `#d27a88` |
+| `--border` | `#dedde6` | `#343b50` |
+| `--input` | `#d6d5df` | `#3d4459` |
+| `--field-edge` | `#8a8a9c` | `#767e96` |
 | `--ring` | `--fern` | `--moss` |
 
-**Documented deviation from stock shadcn:** `--accent` is the brand green rather than a pale hover wash. `text-accent` reads as "brand" throughout this app. Hover surfaces use `--muted` or `--secondary` instead.
+**Documented deviation from stock shadcn:** `--accent` is the brand slate rather than a pale hover wash. `text-accent` reads as "brand" throughout this app. Hover surfaces use `--muted` or `--secondary` instead.
 
 ### Legacy Aliases
 
-The codebase already speaks a set of older names; they are re-pointed at the new palette rather than churned out of the markup. Prefer the semantic roles above in new code.
+The codebase already speaks a set of older names; they are re-pointed at the palette rather than churned out of the markup. Prefer the semantic roles above in new code.
 
-`--canvas` → background · `--surface` (`#f7f2e3`) → warm section · `--surface-muted` → muted · `--surface-dark` → forest-black · `--stone` → cream · `--green-wash` / `--blue-wash` → moss-wash · `--hairline` / `--border-light` / `--card-border` → border · `--ink` → foreground · `--ink-body` (`#2e3a2c`) → body copy · `--slate` (`#57624f`) → secondary body copy · `--accent-light` → fern · `--green-deep` → forest-deep · `--navy` → forest-black.
+`--canvas` → background · `--surface` (`#f1f0f5`) → cool section · `--surface-muted` → muted · `--surface-dark` → forest-black · `--stone` → cream · `--green-wash` / `--blue-wash` → moss-wash · `--hairline` / `--border-light` / `--card-border` → border · `--ink` → foreground · `--ink-body` (`#2c303c`) → body copy · `--slate` (`#535868`) → secondary body copy · `--accent-light` → fern · `--green-deep` → forest-deep · `--navy` → forest-black.
 
 ### Data Visualization
 
-`--chart-1` … `--chart-5` run forest → fern → moss → brick → `#8b7a4f` (tan). `src/lib/palette.ts` mirrors the palette as literal hex for the places that cannot read a CSS variable: Recharts `stroke`/`fill` props, inline SVG charts, and the Satori-rendered OG image. Keep the two in sync.
+`--chart-1` … `--chart-5` run slate → light slate → lavender → rose-red → `#8a7d92` (mauve grey). `src/lib/palette.ts` mirrors the palette as literal hex for the places that cannot read a CSS variable: Recharts `stroke`/`fill` props, inline SVG charts, and the Satori-rendered OG image. Keep the two in sync. Lab chart literals live in `src/components/quant/theme.ts` and mirror the same tokens.
 
-Directional colour in editorial contexts uses `trend.up` = moss and `trend.down` = `#d76668`. Categorical market chips deliberately avoid those two so a chip never reads as a P&L signal. (`/lab` no longer uses these — it carries its own reserved status palette.)
+Directional colour in editorial contexts uses `trend.up` = moss and `trend.down` = `#d27a88`. Categorical market chips deliberately avoid those two so a chip never reads as a P&L signal. (`/lab` no longer uses these — it carries its own reserved status palette, which keeps a semantic green for "good" and red for "critical": status colours are not brand colours.)
 
 ### Contrast Notes
 
-- Moss (`#a7c957`) never carries text on a light surface — it is a highlight, an underlay, or dark-surface text only.
-- `--muted-foreground` is tuned to clear 4.5:1 on the paper canvas, so uppercase 12px eyebrows stay legible. On cream (`--stone`) it drops to 4.20:1 — small text on a cream panel uses `text-slate` (5.27:1) instead.
-- The fern focus ring is 2.74:1 on cream. A cream panel that holds controls uses `.surface-cream`, and a full-width `.band-cream` does the same: both re-point `--ring` to forest inside them.
-- Field edges (`.field-input`, selects) use `--field-edge`, not `--input`: 3.14:1 on canvas, 3.28:1 on white, so an empty field still reads as a field (WCAG 1.4.11). `--input` stays the soft decorative line.
-- Forest and brick both clear 5:1 on canvas and are safe for body-size links.
+- Lavender (`#b4afd4`) never carries text on a light surface — it is a highlight, an underlay, or dark-surface text only (7.4:1 on `--forest-black`).
+- `--muted-foreground` clears 5.6:1 on the canvas and 5.0:1 on the band (`--stone`), so 12px uppercase eyebrows stay legible on both. `text-slate` (6.0:1 on the band) remains the stronger option.
+- The light-slate focus ring is 3.9:1 on the canvas and 3.5:1 on the band. `.surface-cream` and `.band-cream` still re-point `--ring` to the primary inside them for extra margin.
+- Field edges (`.field-input`, selects) use `--field-edge`, not `--input`: 3.2:1 on canvas, 3.4:1 on white, so an empty field still reads as a field (WCAG 1.4.11). `--input` stays the soft decorative line.
+- Primary (6.6:1) and error (5.0:1) both clear 4.5:1 on the canvas and are safe for body-size links.
 
 ## Typography
 
@@ -122,7 +124,7 @@ Nothing public sits under 12px. Photo meta captions ("서울 · 2026", "NEWYORK 
 ### Principles
 
 - One oversized headline on the home page; every other page opens with a 48px title, and everything after it settles into 15–18px copy.
-- Uppercase mono eyebrows open sections. Use `.eyebrow-marked` to prefix one with a forest→lime tick.
+- Uppercase mono eyebrows open sections. Use `.eyebrow-marked` to prefix one with a slate→lavender tick.
 - Avoid heavy bold — and note it is not merely a preference: 700 is not loaded (see § Font Family). Size, surface contrast, and spacing carry the hierarchy.
 
 ### Line Breaking
@@ -161,7 +163,7 @@ Pages alternate surfaces rather than stacking cards on one background: paper can
 
 ## Elevation & Depth
 
-Mostly flat. Depth comes from surface alternation, warm borders, and hover lift.
+Mostly flat. Depth comes from surface alternation, cool borders, and hover lift.
 
 | Level | Treatment | Use |
 |---|---|---|
@@ -192,7 +194,7 @@ Buttons and chips are true pills — the one place the system diverges from shad
 
 ### Image Treatment
 
-Images sit as rounded cards, not background fills. Album covers carry a forest-black scrim (not neutral black) so overlaid text stays warm.
+Images sit as rounded cards, not background fills. Album covers carry a slate-black scrim (not neutral black) so overlaid text keeps the palette's tint.
 
 **Nothing on this site is cropped to fit a frame — the frame accommodates the photograph.** `cloudinary()` deliberately offers no `c_fill`; it only resizes.
 
@@ -201,7 +203,7 @@ The home hero is where that rule has to work hardest, because the image is admin
 1. `cloudinaryAspect()` reads the delivered width÷height on the server — `fl_getinfo` chained *after* the delivery transform, so the number already accounts for EXIF rotation and `c_limit`. Cached for a day; falls back to `DEFAULT_ASPECT` (3:2) for a non-Cloudinary URL.
 2. The frame takes that ratio (`aspect-ratio`) and caps its width at `min(1400px, ratio × 76vh)`.
 
-Box and picture being the same shape removes both failure modes at once: nothing is cropped, and there is no leftover strip to fill with matting, blur, or anything else. A portrait photo narrows the frame into a centred column rather than being cropped or letterboxed; the warm canvas around it is page, not filler. Passing the ratio in the HTML also reserves the box before the image loads, so the hero contributes no layout shift.
+Box and picture being the same shape removes both failure modes at once: nothing is cropped, and there is no leftover strip to fill with matting, blur, or anything else. A portrait photo narrows the frame into a centred column rather than being cropped or letterboxed; the canvas around it is page, not filler. Passing the ratio in the HTML also reserves the box before the image loads, so the hero contributes no layout shift.
 
 Copy is laid over the lower band from `md` up — cream and moss on `.scrim-hero`, with the moss CTA pill of the closing forest band — and sits *below* the photo in ink on canvas at phone widths, where a landscape shot is far too short to carry it. Hero type scales in `cqw` off a `@container` on the frame, so it fits a narrow portrait frame and a wide panorama alike. The admin hero preview renders the photo at its own ratio too, so what is previewed is what ships.
 
@@ -215,11 +217,11 @@ Forest pill, cream label, `shadow-xs`. Hovers to fern with a 1px lift and a fore
 
 ### **`.btn-secondary`**
 
-Cream pill with deep-green label. The companion action that still needs a filled surface.
+Lavender-grey pill with deep-slate label. The companion action that still needs a filled surface.
 
 ### **`.btn-outline`**
 
-White pill, 1px warm border, `shadow-xs`. Filters and taxonomy. `data-active="true"` inverts it to solid forest.
+White pill, 1px cool border, `shadow-xs`. Filters and taxonomy. `data-active="true"` inverts it to solid slate.
 
 ### **`.btn-ghost`** / **`.btn-destructive`**
 
@@ -227,11 +229,11 @@ Unfilled lowest-emphasis action; clay pill for destructive confirmations.
 
 ### **`.link-underline`** / **`.link-leaf`**
 
-`.link-underline` is a 1px current-colour rule that fades on hover — the neutral secondary action. `.link-leaf` is the prose link: forest text over a 2px lime underline that grows to a highlighter sweep on hover.
+`.link-underline` is a 1px current-colour rule that fades on hover — the neutral secondary action. `.link-leaf` is the prose link: slate text over a 2px lavender underline that grows to a highlighter sweep on hover.
 
 ### **`.eyebrow`** / **`.eyebrow-marked`**
 
-Uppercase mono section marker at 12px / 0.16em. Korean text takes `.label-ko` instead. The `-marked` variant prefixes a 20px forest→lime gradient tick.
+Uppercase mono section marker at 12px / 0.16em. Korean text takes `.label-ko` instead. The `-marked` variant prefixes a 20px slate→lavender gradient tick.
 
 ### **`.rule`** / **`.rule-accent`**
 
@@ -239,7 +241,7 @@ Uppercase mono section marker at 12px / 0.16em. Korean text takes `.label-ko` in
 
 ### **`.card-hair`** / **`.card-cream`**
 
-`.card-hair` is the shadcn card: white, 1px border, `shadow-xs`, lifting to a forest-tinted shadow on hover. `.card-cream` is its warm sibling for use inside white sections.
+`.card-hair` is the shadcn card: white, 1px border, `shadow-xs`, lifting to a slate-tinted shadow on hover. `.card-cream` is its tinted sibling for use inside white sections.
 
 ### **`.chip`** / **`.chip-leaf`** / **`.chip-brick`** / **`.badge-solid`**
 
@@ -251,7 +253,7 @@ shadcn field behaviour: 1px `--field-edge` border, `--radius-md`, and a 3px `--r
 
 ### **`.band-cream`** / **`.band-wash`** / **`.band-dark`** / **`.band-navy`**
 
-Full-width section fills: parchment, palest lime, forest-deep, forest-black.
+Full-width section fills: lavender grey, palest lavender, deep slate, slate black.
 
 ### **`.scrim-hero`**
 
