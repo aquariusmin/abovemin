@@ -62,6 +62,8 @@ export default function Nav() {
   const navLinks = [
     { href: '/archive', label: 'Archive' },
     { href: '/shop', label: 'Shop' },
+    // /research는 공개된 보고서가 하나도 없으면 404다. 마지막 보고서를 내릴 때는 이 링크도 뺀다.
+    { href: '/research', label: 'Research' },
     { href: '/lab', label: 'Lab', italic: true },
   ];
 

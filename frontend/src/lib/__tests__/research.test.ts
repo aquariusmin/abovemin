@@ -65,6 +65,23 @@ describe('research report schema', () => {
     expect(Report.safeParse(bad).success).toBe(false);
   });
 
+  it('requires sources on paragraphs, lists and tables that contain numbers', () => {
+    const withBlock = (block: unknown) => {
+      const r = valid();
+      (r.sections[0].blocks as unknown[]).push(block);
+      return Report.safeParse(r);
+    };
+    expect(withBlock({ type: 'paragraph', text: '매출은 12% 늘었습니다.' }).success).toBe(false);
+    expect(withBlock({ type: 'list', items: ['숫자 없음', '회원 8,410만 명'] }).success).toBe(false);
+    expect(withBlock({ type: 'table', columns: ['연도'], rows: [['FY2025']] }).success).toBe(false);
+    expect(withBlock({ type: 'table', columns: ['값'], rows: [[3.5]] }).success).toBe(false);
+    // 숫자가 없으면 출처 없이도 된다. 소제목과 주의 상자는 대상이 아니다.
+    expect(withBlock({ type: 'paragraph', text: '숫자가 없는 해석 문단입니다.', kind: 'interpretation' }).success).toBe(true);
+    expect(withBlock({ type: 'heading', text: '2025년 이후' }).success).toBe(true);
+    expect(withBlock({ type: 'callout', tone: 'note', text: '이 11%는 온라인만의 비중이 아닙니다.' }).success).toBe(true);
+    expect(withBlock({ type: 'paragraph', text: '매출은 12% 늘었습니다.', source_ids: ['S1'] }).success).toBe(true);
+  });
+
   it('rejects an unknown schema version', () => {
     expect(Report.safeParse({ ...valid(), schema: 'phorage.research/v2' }).success).toBe(false);
   });
