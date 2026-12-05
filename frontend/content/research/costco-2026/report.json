@@ -1,0 +1,610 @@
+{
+  "schema": "phorage.research/v1",
+  "slug": "costco-2026",
+  "status": "published",
+  "title": "코스트코는 무엇으로 돈을 버는가",
+  "subtitle": "FY2022–FY2026 공시로 본 회원제 창고형 매장의 구조",
+  "summary": "코스트코의 최근 5개 회계연도 공시를 바탕으로 매출·이익·현금흐름과 회원제 구조를 정리했습니다. 회원비는 총매출의 2%가 안 되지만 영업이익과 비교하면 절반 수준입니다. 투자 권유가 아닌 분석 자료입니다.",
+  "company": {
+    "name": "Costco Wholesale Corporation",
+    "name_ko": "코스트코",
+    "ticker": "COST",
+    "market": "NASDAQ",
+    "country": "US"
+  },
+  "published_at": "2026-12-05",
+  "data_as_of": "FY2026 (2026-08-30)",
+  "key_metrics": [
+    {
+      "id": "revenue_fy2026",
+      "label": "총매출",
+      "value": "$303.2B",
+      "period": "FY2026",
+      "kind": "fact",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "operating_income_fy2026",
+      "label": "영업이익",
+      "value": "$11.7B",
+      "period": "FY2026",
+      "kind": "fact",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "operating_margin_fy2026",
+      "label": "영업이익률 (총매출 기준)",
+      "value": "3.85%",
+      "period": "FY2026",
+      "kind": "calc",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "membership_fees_fy2026",
+      "label": "회원비 수입",
+      "value": "$5.91B",
+      "period": "FY2026",
+      "kind": "fact",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "membership_share_fy2026",
+      "label": "총매출 중 회원비 비중",
+      "value": "1.95%",
+      "period": "FY2026",
+      "kind": "calc",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "fcf_fy2026",
+      "label": "잉여현금흐름 (영업현금흐름 − CAPEX)",
+      "value": "$9.4B",
+      "period": "FY2026",
+      "kind": "calc",
+      "source_ids": [
+        "S1"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "question",
+      "title": "질문",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "온라인으로 주문하고 집에서 받는 일이 흔해졌는데도, 사람들은 연회비를 내고 코스트코 매장에 갑니다. 이 보고서는 코스트코가 무엇으로 돈을 벌고, 그 구조가 최근 다섯 회계연도의 공시 숫자에서 어떻게 보이는지 정리합니다.",
+          "kind": "interpretation"
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "이 보고서는 공시 자료를 정리한 분석이며 투자 권유가 아닙니다. 다른 회사와의 우열이나 주가 전망은 다루지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "business-model",
+      "title": "사업 모델",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "코스트코는 회원제 창고형 매장을 운영합니다. 2026년 8월 30일 기준 매장은 939개이고, 그중 292개(31%)가 미국 밖에 있습니다. 미국 기본 연회비는 65달러입니다.",
+          "kind": "fact",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "회사는 제한된 품목을 낮은 가격에 팔아 많이 팔고 재고를 빨리 돌리는 것을 사업 개념으로 밝힙니다. 핵심 창고 사업의 매장당 활성 상품 종류는 4,000개 미만이고, 많은 소비재는 박스·묶음 단위로만 팝니다.",
+          "kind": "fact",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "재고회전율(매출원가 ÷ 평균 재고)은 FY2022 12.4회에서 FY2026 14.1회로 높아졌습니다.",
+          "kind": "calc",
+          "source_ids": [
+            "S4",
+            "S5",
+            "S2",
+            "S1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "membership",
+      "title": "회원",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "유료 회원: FY2024 7,620만 → FY2025 8,100만 → FY2026 8,410만 (만료 후 12개월 안에 갱신하지 않은 회원 포함)",
+            "FY2026 Executive 회원 4,230만 명, 이들의 구매가 전 세계 순매출의 약 75.2%",
+            "FY2026 말 회원 갱신율: 미국·캐나다 92.3%, 전 세계 89.8% (보고일 7~18개월 전 갱신을 반영하는 후행 계산)"
+          ],
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "FY2026 회원비 수입은 $5.91B로 총매출 $303.2B의 1.95%입니다. 같은 해 영업이익 $11.7B와 비교하면 회원비는 영업이익의 50.6% 규모입니다.",
+          "kind": "calc",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_id": "membership-vs-oi"
+        },
+        {
+          "type": "paragraph",
+          "text": "매출에서 차지하는 비중은 작지만 이익과 비교하면 큰 금액이라는 점에서, 회원비는 코스트코 수익 구조의 중요한 축으로 볼 수 있습니다. 다만 회원비가 비용을 직접 '메운다'는 인과는 공시만으로 확인되지 않으므로, 두 금액의 크기 비교로만 읽어야 합니다.",
+          "kind": "interpretation"
+        }
+      ]
+    },
+    {
+      "id": "financials",
+      "title": "재무 흐름",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "총매출은 FY2022 $227.0B에서 FY2026 $303.2B로 4년간 누적 33.6% 늘었습니다(연평균 7.5%). 같은 기간 영업이익은 누적 49.9% 늘었습니다.",
+          "kind": "calc",
+          "source_ids": [
+            "S2",
+            "S1"
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_id": "revenue"
+        },
+        {
+          "type": "chart",
+          "chart_id": "operating-income"
+        },
+        {
+          "type": "paragraph",
+          "text": "총매출 기준 영업이익률은 FY2022 3.43%, FY2026 3.85%입니다. 매출 100달러당 영업이익이 4달러에 못 미치는 낮은 마진 구조입니다.",
+          "kind": "calc",
+          "source_ids": [
+            "S2",
+            "S1"
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_id": "operating-margin"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "회계연도",
+            "총매출",
+            "영업이익",
+            "순이익",
+            "영업현금흐름",
+            "CAPEX"
+          ],
+          "rows": [
+            [
+              "FY2022",
+              227.0,
+              7.8,
+              5.8,
+              7.4,
+              3.9
+            ],
+            [
+              "FY2023",
+              242.3,
+              8.1,
+              6.3,
+              11.1,
+              4.3
+            ],
+            [
+              "FY2024",
+              254.5,
+              9.3,
+              7.4,
+              11.3,
+              4.7
+            ],
+            [
+              "FY2025",
+              275.2,
+              10.4,
+              8.1,
+              13.3,
+              5.5
+            ],
+            [
+              "FY2026",
+              303.2,
+              11.7,
+              9.2,
+              15.8,
+              6.4
+            ]
+          ],
+          "caption": "연도별 주요 수치 (USD bn)",
+          "source_ids": [
+            "S2",
+            "S3",
+            "S1"
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_id": "cash-flow"
+        }
+      ]
+    },
+    {
+      "id": "digital",
+      "title": "온라인",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "디지털 기기에서 시작된 매출(매장·물류센터 수령과 Costco Travel 포함)은 FY2026 총 순매출의 11%입니다.",
+          "kind": "fact",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "caveat",
+          "text": "이 11%는 온라인 주문·배송만의 비중이 아닙니다. 앱으로 주문하고 매장에서 받은 매출도 포함됩니다."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "다음에 볼 것",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "가치평가(DCF)는 아직 하지 않았습니다. 가정을 정하고 검토한 뒤 추가합니다.",
+            "Walmart(Sam's Club), BJ's 등 같은 업태 회사와의 비교",
+            "지역별(미국·캐나다·기타) 매출과 이익"
+          ]
+        }
+      ]
+    }
+  ],
+  "charts": {
+    "revenue": {
+      "type": "bar",
+      "title": "총매출 추이",
+      "unit": "USD bn",
+      "series": [
+        {
+          "name": "총매출",
+          "data": [
+            {
+              "x": "FY2022",
+              "y": 226.95
+            },
+            {
+              "x": "FY2023",
+              "y": 242.29
+            },
+            {
+              "x": "FY2024",
+              "y": 254.45
+            },
+            {
+              "x": "FY2025",
+              "y": 275.24
+            },
+            {
+              "x": "FY2026",
+              "y": 303.15
+            }
+          ]
+        }
+      ],
+      "source_ids": [
+        "S2",
+        "S3",
+        "S1"
+      ],
+      "note": "회계연도는 8월 말~9월 초에 끝납니다. FY2023은 53주입니다."
+    },
+    "operating-income": {
+      "type": "bar",
+      "title": "영업이익 추이",
+      "unit": "USD bn",
+      "series": [
+        {
+          "name": "영업이익",
+          "data": [
+            {
+              "x": "FY2022",
+              "y": 7.79
+            },
+            {
+              "x": "FY2023",
+              "y": 8.11
+            },
+            {
+              "x": "FY2024",
+              "y": 9.29
+            },
+            {
+              "x": "FY2025",
+              "y": 10.38
+            },
+            {
+              "x": "FY2026",
+              "y": 11.69
+            }
+          ]
+        }
+      ],
+      "source_ids": [
+        "S2",
+        "S3",
+        "S1"
+      ]
+    },
+    "operating-margin": {
+      "type": "line",
+      "title": "영업이익률 추이 (총매출 기준)",
+      "unit": "%",
+      "series": [
+        {
+          "name": "영업이익률",
+          "data": [
+            {
+              "x": "FY2022",
+              "y": 3.43
+            },
+            {
+              "x": "FY2023",
+              "y": 3.35
+            },
+            {
+              "x": "FY2024",
+              "y": 3.65
+            },
+            {
+              "x": "FY2025",
+              "y": 3.77
+            },
+            {
+              "x": "FY2026",
+              "y": 3.85
+            }
+          ]
+        }
+      ],
+      "source_ids": [
+        "S2",
+        "S3",
+        "S1"
+      ]
+    },
+    "cash-flow": {
+      "type": "bar",
+      "title": "영업현금흐름·CAPEX·잉여현금흐름",
+      "unit": "USD bn",
+      "series": [
+        {
+          "name": "영업활동현금흐름",
+          "data": [
+            {
+              "x": "FY2022",
+              "y": 7.39
+            },
+            {
+              "x": "FY2023",
+              "y": 11.07
+            },
+            {
+              "x": "FY2024",
+              "y": 11.34
+            },
+            {
+              "x": "FY2025",
+              "y": 13.34
+            },
+            {
+              "x": "FY2026",
+              "y": 15.82
+            }
+          ]
+        },
+        {
+          "name": "CAPEX",
+          "data": [
+            {
+              "x": "FY2022",
+              "y": 3.89
+            },
+            {
+              "x": "FY2023",
+              "y": 4.32
+            },
+            {
+              "x": "FY2024",
+              "y": 4.71
+            },
+            {
+              "x": "FY2025",
+              "y": 5.5
+            },
+            {
+              "x": "FY2026",
+              "y": 6.43
+            }
+          ]
+        },
+        {
+          "name": "FCF",
+          "data": [
+            {
+              "x": "FY2022",
+              "y": 3.5
+            },
+            {
+              "x": "FY2023",
+              "y": 6.75
+            },
+            {
+              "x": "FY2024",
+              "y": 6.63
+            },
+            {
+              "x": "FY2025",
+              "y": 7.84
+            },
+            {
+              "x": "FY2026",
+              "y": 9.38
+            }
+          ]
+        }
+      ],
+      "source_ids": [
+        "S2",
+        "S3",
+        "S1"
+      ],
+      "note": "잉여현금흐름은 영업활동현금흐름에서 유형자산 취득(CAPEX)을 뺀 단순 계산입니다."
+    },
+    "membership-vs-oi": {
+      "type": "bar",
+      "title": "회원비 수입과 영업이익",
+      "unit": "USD bn",
+      "series": [
+        {
+          "name": "회원비 수입",
+          "data": [
+            {
+              "x": "FY2022",
+              "y": 4.22
+            },
+            {
+              "x": "FY2023",
+              "y": 4.58
+            },
+            {
+              "x": "FY2024",
+              "y": 4.83
+            },
+            {
+              "x": "FY2025",
+              "y": 5.32
+            },
+            {
+              "x": "FY2026",
+              "y": 5.91
+            }
+          ]
+        },
+        {
+          "name": "영업이익",
+          "data": [
+            {
+              "x": "FY2022",
+              "y": 7.79
+            },
+            {
+              "x": "FY2023",
+              "y": 8.11
+            },
+            {
+              "x": "FY2024",
+              "y": 9.29
+            },
+            {
+              "x": "FY2025",
+              "y": 10.38
+            },
+            {
+              "x": "FY2026",
+              "y": 11.69
+            }
+          ]
+        }
+      ],
+      "source_ids": [
+        "S2",
+        "S3",
+        "S1"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "COSTCO WHOLESALE CORP /NEW Form 10-K (period 2026-08-30)",
+      "publisher": "U.S. SEC EDGAR / COSTCO WHOLESALE CORP /NEW",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "S2",
+      "title": "COSTCO WHOLESALE CORP /NEW Form 10-K (period 2024-09-01)",
+      "publisher": "U.S. SEC EDGAR / COSTCO WHOLESALE CORP /NEW",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "S3",
+      "title": "COSTCO WHOLESALE CORP /NEW Form 10-K (period 2025-08-31)",
+      "publisher": "U.S. SEC EDGAR / COSTCO WHOLESALE CORP /NEW",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "S4",
+      "title": "COSTCO WHOLESALE CORP /NEW Form 10-K (period 2022-08-28)",
+      "publisher": "U.S. SEC EDGAR / COSTCO WHOLESALE CORP /NEW",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "S5",
+      "title": "COSTCO WHOLESALE CORP /NEW Form 10-K (period 2023-09-03)",
+      "publisher": "U.S. SEC EDGAR / COSTCO WHOLESALE CORP /NEW",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "assumptions": [
+    "총매출은 순매출(net sales)과 회원비(membership fees)의 합입니다. 영업이익률·회원비 비중은 총매출을 분모로 계산했습니다.",
+    "잉여현금흐름은 영업활동현금흐름에서 유형자산 취득(CAPEX)을 뺀 값이며, 리스 지급액은 빼지 않았습니다.",
+    "재고회전율은 매출원가를 기초·기말 재고 평균으로 나눈 값입니다."
+  ],
+  "limitations": [
+    "수치는 SEC XBRL 데이터에서 자동 수집한 뒤 일부 항목만 10-K 원문과 대조했습니다. 영업이익의 원문 대조는 아직 끝나지 않았습니다.",
+    "FY2023은 53주 회계연도라 다른 해와 그대로 비교하면 성장률이 조금 커 보입니다.",
+    "금액은 명목 미국 달러이며 물가와 환율을 조정하지 않았습니다.",
+    "회원 수와 갱신율은 회사가 정의한 기준을 따릅니다. 만료 후 12개월 안의 미갱신 회원이 포함됩니다.",
+    "가치평가와 경쟁사 비교는 이 판에 포함하지 않았습니다."
+  ],
+  "corrections": []
+}
