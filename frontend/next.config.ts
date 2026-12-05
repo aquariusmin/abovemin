@@ -4,6 +4,7 @@ const isProd = process.env.NODE_ENV === 'production';
 
 // CSP는 사이트가 쓰는 외부 호스트를 모두 나열해야 한다.
 // 카카오 우편번호: 스크립트는 t1.kakaocdn.net·t1.daumcdn.net, 검색 화면은 postcode.map.kakao.com iframe.
+// 유튜브: /research 보고서의 영상은 youtube-nocookie.com iframe.
 // api.cloudinary.com은 /admin에서 브라우저가 사진을 직접 업로드하는 곳.
 const csp = [
   "default-src 'self'",
@@ -12,7 +13,7 @@ const csp = [
   "form-action 'self'",
   "object-src 'none'",
   `script-src 'self' 'unsafe-inline' https://t1.kakaocdn.net https://t1.daumcdn.net${isProd ? '' : " 'unsafe-eval'"}`,
-  "frame-src 'self' https://postcode.map.kakao.com",
+  "frame-src 'self' https://postcode.map.kakao.com https://www.youtube-nocookie.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://res.cloudinary.com https://images.unsplash.com https://*.supabase.co",
   "font-src 'self' data:",
@@ -35,6 +36,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/opengraph-image': ['./assets/**'],
     '/portfolio/opengraph-image': ['./assets/**'],
+    // sitemap은 런타임에 다시 만들어지므로 보고서 파일을 함께 싣는다.
+    '/sitemap.xml': ['./content/research/**'],
   },
   experimental: {
     optimizePackageImports: ['framer-motion'],
