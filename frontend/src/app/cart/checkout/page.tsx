@@ -374,6 +374,10 @@ export default function CheckoutPage() {
               <p className="text-xs text-slate leading-relaxed md:hidden">
                 결제는 계좌이체로만 받습니다. 주문하면 입금 계좌를 알려 드립니다.
               </p>
+              <p className="text-xs text-slate leading-relaxed">
+                적어 주신 정보는 주문 확인과 배송 연락에만 씁니다.{' '}
+                <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">개인정보 처리방침</Link>
+              </p>
               <button
                 type="submit"
                 disabled={submitting}

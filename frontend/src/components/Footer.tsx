@@ -86,7 +86,10 @@ export default function Footer({ hasNotes = false }: { hasNotes?: boolean }) {
 
         <div className="mt-9 md:mt-10 pt-5 border-t border-cream/15 flex flex-col sm:flex-row justify-between gap-2 eyebrow text-cream/50">
           <span>&copy; {new Date().getFullYear()} phorage studio</span>
-          <span>Photography · Seoul</span>
+          <span className="flex gap-4">
+            <Link href="/privacy" className="hover:text-moss transition-colors">개인정보 처리방침</Link>
+            <span>Photography · Seoul</span>
+          </span>
         </div>
       </div>
     </footer>
