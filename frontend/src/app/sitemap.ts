@@ -46,6 +46,7 @@ export default async function sitemap() {
     sellable.length > 0
       ? { url: `${BASE}/shop`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.9 }
       : { url: `${BASE}/shop`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.4 },
+    { url: `${BASE}/oddly-town`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${BASE}/lab`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.6 },
   ];
 

@@ -64,6 +64,7 @@ export default function Nav() {
     { href: '/shop', label: 'Shop' },
     // /research는 공개된 보고서가 하나도 없으면 404다. 마지막 보고서를 내릴 때는 이 링크도 뺀다.
     { href: '/research', label: 'Research' },
+    { href: '/oddly-town', label: 'Oddly Town' },
     { href: '/lab', label: 'Lab', italic: true },
   ];
 
@@ -71,7 +72,7 @@ export default function Nav() {
 
   if (chromeless) return null;
 
-  // 11px at 1024 → 14px from ~1600 up; floors at 11px below `lg`, so the mobile bar is unchanged.
+  // 11px at 1024 → 14px from ~1600 up; floors at 11px below `xl` (where the inline links start), so the mobile bar is unchanged.
   const fluidLabel = 'text-[clamp(0.6875rem,0.52vw+0.35rem,0.875rem)]';
 
   // The badge hangs off the label, not the link: the link is padded out to a 44px tap target.
@@ -96,7 +97,7 @@ export default function Nav() {
 
         {/* Empty at `lg` on purpose — the zone still reserves its width so the centre wordmark stays centred. */}
         <div className="flex-1 min-w-0 flex items-center justify-start">
-          <Link href="/" className="lg:hidden transition-opacity hover:opacity-70" onClick={() => setMenuOpen(false)}>
+          <Link href="/" className="xl:hidden transition-opacity hover:opacity-70" onClick={() => setMenuOpen(false)}>
             <span className={`font-serif text-lg font-semibold tracking-tight ${logoColor} transition-colors`}>
               phorage
             </span>
@@ -105,7 +106,7 @@ export default function Nav() {
 
         <Link
           href="/"
-          className="hidden lg:flex shrink-0 transition-opacity hover:opacity-70"
+          className="hidden xl:flex shrink-0 transition-opacity hover:opacity-70"
           onClick={() => setMenuOpen(false)}
         >
           {/* Explicit leading: the nav's height is what `pt-[88px]` in the layout compensates for. */}
@@ -115,7 +116,7 @@ export default function Nav() {
         </Link>
 
         <div className="flex-1 min-w-0 flex items-center justify-end">
-          <div className="hidden lg:flex items-center gap-[clamp(1rem,1.9vw,2.5rem)] whitespace-nowrap">
+          <div className="hidden xl:flex items-center gap-[clamp(1rem,1.9vw,2.5rem)] whitespace-nowrap">
             {navLinks.map(link => {
               const active = isActiveLink(link.href);
               return (
@@ -142,7 +143,7 @@ export default function Nav() {
           </div>
 
           {/* Touch controls are 44×44 (WCAG 2.5.5); the negative margin keeps the toggle on the page gutter. */}
-          <div className="flex lg:hidden items-center gap-1">
+          <div className="flex xl:hidden items-center gap-1">
             {cartBadge('inline-flex h-11 min-w-11 items-center justify-center px-2')}
             <button
               ref={toggleRef}
@@ -164,7 +165,7 @@ export default function Nav() {
       <div
         id="mobile-menu"
         inert={!menuOpen}
-        className={`lg:hidden absolute inset-x-0 top-full bg-canvas border-b border-border shadow-xs transition-[opacity,transform,visibility] duration-300 ${
+        className={`xl:hidden absolute inset-x-0 top-full bg-canvas border-b border-border shadow-xs transition-[opacity,transform,visibility] duration-300 ${
           menuOpen ? 'visible opacity-100 translate-y-0' : 'invisible opacity-0 -translate-y-2'
         }`}
       >
