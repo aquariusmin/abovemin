@@ -11,6 +11,7 @@ function navItems(hasNotes: boolean) {
   return [
     { href: '/archive', label: 'Archive' },
     { href: '/shop', label: 'Shop' },
+    { href: '/research', label: 'Research' },
     ...(hasNotes ? [{ href: '/notes', label: 'Notes' }] : []),
     { href: '/lab', label: 'The Lab', italic: true },
   ];

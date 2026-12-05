@@ -109,6 +109,22 @@ const Section = z.object({
   blocks: z.array(Block).min(1).max(200),
 });
 
+const HAS_DIGIT = /\d/;
+
+/** 블록에 숫자가 있는가. 표는 숫자 칸이나 숫자가 든 글자 칸이 하나라도 있으면 그렇다(머리글은 보지 않는다). */
+export function blockHasNumber(b: Block): boolean {
+  switch (b.type) {
+    case 'paragraph':
+      return HAS_DIGIT.test(b.text);
+    case 'list':
+      return b.items.some(item => HAS_DIGIT.test(item));
+    case 'table':
+      return b.rows.some(row => row.some(cell => typeof cell === 'number' || (typeof cell === 'string' && HAS_DIGIT.test(cell))));
+    default:
+      return false;
+  }
+}
+
 export const Report = z
   .object({
     schema: z.literal(RESEARCH_SCHEMA_ID),
@@ -171,6 +187,11 @@ export const Report = z
           });
         }
         if ('source_ids' in b) checkSources(b.source_ids, [...path, 'source_ids']);
+        // 모든 수치에 출처: 숫자가 들어간 문단·목록·표는 출처가 있어야 한다.
+        // 소제목과 주의 상자는 출처 필드가 없으므로 대상이 아니다.
+        if ((b.type === 'paragraph' || b.type === 'list' || b.type === 'table') && !b.source_ids?.length && blockHasNumber(b)) {
+          ctx.addIssue({ code: 'custom', path: [...path, 'source_ids'], message: '숫자가 있는 블록에는 source_ids가 필요합니다' });
+        }
       });
     });
   });
