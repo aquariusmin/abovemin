@@ -852,3 +852,24 @@ img {
   -webkit-touch-callout: none;
   pointer-events: none;
 }
+
+/* ── Oddly Town (/oddly-town): pixel art and the walking villagers on the goal track ──
+   Pixel art is served at native size from /public and scaled by CSS; `pixelated`
+   keeps the pixels square. Reduced motion stops the walk (rule above). */
+.pixel-art {
+  image-rendering: pixelated;
+}
+@keyframes ot-walk {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--ot-walk-to, 44%)); }
+}
+@keyframes ot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.ot-walker {
+  animation: ot-walk 9s linear infinite;
+}
+.ot-walker > * {
+  animation: ot-bob 0.5s steps(1, end) infinite;
+}
