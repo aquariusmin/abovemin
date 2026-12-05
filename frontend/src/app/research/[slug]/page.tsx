@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: report.summary,
       path: `/research/${report.slug}`,
       article: { publishedTime: report.published_at },
+      // 같은 폴더의 opengraph-image.tsx. openGraph를 적으면 파일 규약 이미지가 빠지므로 다시 적는다.
+      images: [{ url: `/research/${report.slug}/opengraph-image`, width: 1200, height: 630, alt: report.title }],
     }),
   };
 }

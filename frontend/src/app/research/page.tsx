@@ -12,7 +12,7 @@ const DESCRIPTION = '공시와 재무제표로 한 기업을 끝까지 읽는 �
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/research' },
+  alternates: { canonical: '/research', types: { 'application/rss+xml': '/research/rss.xml' } },
   ...shareCard({ title: `${TITLE} | phorage`, description: DESCRIPTION, path: '/research' }),
 };
 

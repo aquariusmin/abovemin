@@ -37,6 +37,9 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/opengraph-image': ['./assets/**'],
     '/portfolio/opengraph-image': ['./assets/**'],
+    '/oddly-town/opengraph-image': ['./assets/**'],
+    '/research/[slug]/opengraph-image': ['./assets/**', './content/research/**'],
+    '/research/rss.xml': ['./content/research/**'],
     // sitemap은 런타임에 다시 만들어지므로 보고서 파일을 함께 싣는다.
     '/sitemap.xml': ['./content/research/**'],
   },
