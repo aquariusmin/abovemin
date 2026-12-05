@@ -4,15 +4,18 @@ import { photoImageUrl, photoPagePath } from '@/lib/photo-share';
 import { isAvailable, productPath } from '@/lib/product';
 import { portfolioProjects } from '@/data/portfolio';
 import { getPublishedNotes } from '@/lib/supabase';
+import { getReports } from '@/lib/research/load';
 
 const BASE = SITE_URL;
 
 export default async function sitemap() {
-  const [albums, products, notes, photos] = await Promise.all([
+  const [albums, products, notes, photos, reports] = await Promise.all([
     getAlbumsWithCounts().catch(() => []),
     getProducts().catch(() => []),
     getPublishedNotes().catch(() => []),
     getAllPhotos().catch(() => []),
+    // 파일이라 실패하면 형식 오류다. 삼키지 않는다 — 페이지 빌드도 같은 이유로 실패한다.
+    getReports(),
   ]);
 
   // Single stable timestamp per generation for content without its own date,
@@ -104,6 +107,24 @@ export default async function sitemap() {
       ]
     : [];
 
+  // 보고서가 없는 동안 `/research`는 404다(그 페이지가 `notFound()`를 부른다).
+  const researchPages = reports.length
+    ? [
+        {
+          url: `${BASE}/research`,
+          lastModified: new Date(reports[0].updated_at ?? reports[0].published_at),
+          changeFrequency: 'monthly' as const,
+          priority: 0.7,
+        },
+        ...reports.map(r => ({
+          url: `${BASE}/research/${r.slug}`,
+          lastModified: new Date(r.updated_at ?? r.published_at),
+          changeFrequency: 'monthly' as const,
+          priority: 0.6,
+        })),
+      ]
+    : [];
+
   const portfolioPages = portfolioProjects.flatMap(project => [
     {
       url: `${BASE}/portfolio/${project.slug}`,
@@ -119,5 +140,5 @@ export default async function sitemap() {
     },
   ]);
 
-  return [...staticPages, ...notePages, ...portfolioPages, ...albumPages, ...photoPages, ...productPages];
+  return [...staticPages, ...notePages, ...researchPages, ...portfolioPages, ...albumPages, ...photoPages, ...productPages];
 }
