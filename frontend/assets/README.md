@@ -19,6 +19,19 @@ Fonts, 라이선스는 SIL Open Font License 1.1이다.
 실었더니 아이브로와 태그라인까지 세리프로 나왔다. 사이트의 타입 시스템은
 디스플레이만 세리프이므로 두 벌을 다 싣는다.
 
+## IBMPlexSansKR-Medium.ttf
+
+사이트의 한글 서체(IBM Plex Sans KR). 보고서 제목처럼 한글이 들어가는 카드
+(`research/[slug]`, `oddly-town`)에 쓴다. 출처는 Google Fonts 저장소
+(`ofl/ibmplexsanskr`), 라이선스는 SIL OFL 1.1로 원문을
+`IBMPlexSansKR-OFL.txt`에 같이 둔다. **글자를 줄이지(subset) 않고 원본 그대로**
+둔다 — "Plex"는 예약 글꼴 이름이라 고친 파일은 그 이름을 쓸 수 없다.
+
+## oddly-town-og.png
+
+`public/oddly-town/town-day.png`(280×120)를 최근접 보간으로 정확히 2배 한 것.
+satori가 그림을 키우면 픽셀이 뭉개지므로 미리 키워서 원래 크기로 그린다.
+
 ## 주의
 
 교체하거나 파일을 추가할 일이 생기면 `next.config.ts`의

@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import Reveal from '@/components/motion/Reveal';
 import { shareCard } from '@/lib/share-card';
+import JsonLd from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/site';
 
 const KOFI_URL = 'https://ko-fi.com/oddlytown';
 const GITHUB_URL = 'https://github.com/aquariusmin/oddly-town';
-// 베타는 pre-release라 /releases/latest에 잡히지 않는다. 정식 릴리스가 나오면 /releases/latest로 바꾼다.
+// 베타는 pre-release라 /releases/latest에 잡히지 않는다. 정식 릴리스가 나오면 /releases/latest로 바꾸고,
+// 아래 JSON-LD의 softwareVersion도 같이 고친다.
 const RELEASE_URL = 'https://github.com/aquariusmin/oddly-town/releases/tag/v0.3.0-beta.1';
 const INSTALL_URL = 'https://github.com/aquariusmin/oddly-town/blob/main/docs/INSTALL.md';
 
@@ -16,7 +19,13 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/oddly-town' },
-  ...shareCard({ title: `${TITLE} | phorage`, description: DESCRIPTION, path: '/oddly-town' }),
+  ...shareCard({
+    title: `${TITLE} | phorage`,
+    description: DESCRIPTION,
+    path: '/oddly-town',
+    // 같은 폴더의 opengraph-image.tsx.
+    images: [{ url: '/oddly-town/opengraph-image', width: 1200, height: 630, alt: 'Oddly Town — 화면 구석에서 자라는 작은 픽셀 마을' }],
+  }),
 };
 
 const seasons = [
@@ -82,6 +91,23 @@ function KofiIcon() {
 export default function OddlyTownPage() {
   return (
     <main className="min-h-screen bg-canvas text-ink-body">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: 'Oddly Town',
+          description: DESCRIPTION,
+          url: `${SITE_URL}/oddly-town`,
+          image: `${SITE_URL}/oddly-town/town-day.png`,
+          applicationCategory: 'LifestyleApplication',
+          operatingSystem: 'macOS 14 이상',
+          softwareVersion: '0.3.0-beta.1',
+          downloadUrl: RELEASE_URL,
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: 0, priceCurrency: 'KRW' },
+          sameAs: [GITHUB_URL, KOFI_URL],
+        }}
+      />
       <div className="mx-auto max-w-[1120px] px-5 pt-14 sm:px-6 md:px-10 md:pt-24">
         {/* Hero */}
         <section className="grid items-center gap-10 md:grid-cols-[5fr_7fr] md:gap-14">
