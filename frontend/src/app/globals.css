@@ -855,21 +855,30 @@ img {
 
 /* ── Oddly Town (/oddly-town): pixel art and the walking villagers on the goal track ──
    Pixel art is served at native size from /public and scaled by CSS; `pixelated`
-   keeps the pixels square. Reduced motion stops the walk (rule above). */
+   keeps the pixels square. */
 .pixel-art {
   image-rendering: pixelated;
 }
-@keyframes ot-walk {
-  from { transform: translateX(0); }
-  to { transform: translateX(var(--ot-walk-to, 44%)); }
+/* One 10s trip: walk to the goal (0–70%), then cheer there (70–100%), then start over.
+   Walking swaps walkA/walkB every 0.25s, as in the app; cheering swaps cheer/idle. */
+@keyframes ot-trip {
+  0% { transform: translateX(0); }
+  70%, 100% { transform: translateX(var(--ot-walk-to)); }
 }
-@keyframes ot-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
-}
-.ot-walker {
-  animation: ot-walk 9s linear infinite;
-}
-.ot-walker > * {
-  animation: ot-bob 0.5s steps(1, end) infinite;
+@keyframes ot-walking { 0%, 69.9% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes ot-cheering { 0%, 69.9% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes ot-frame { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.ot-walker { animation: ot-trip 10s linear infinite; }
+.ot-walking { animation: ot-walking 10s linear infinite; }
+.ot-cheering { opacity: 0; animation: ot-cheering 10s linear infinite; }
+.ot-frame-a,
+.ot-frame-b { animation: ot-frame 0.5s linear infinite; }
+.ot-frame-b { animation-delay: -0.25s; }
+/* Reduced motion: no trip. The residents stand at the goal, arms up. */
+@media (prefers-reduced-motion: reduce) {
+  .ot-walker { animation: none; transform: translateX(var(--ot-walk-to)); }
+  .ot-walking { animation: none; opacity: 0; }
+  .ot-cheering { animation: none; opacity: 1; }
+  .ot-cheering .ot-frame-a { animation: none; opacity: 1; }
+  .ot-cheering .ot-frame-b { animation: none; opacity: 0; }
 }
