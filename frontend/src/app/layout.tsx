@@ -8,6 +8,8 @@ import {
 import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import SiteAnalytics from '@/components/SiteAnalytics';
+import { GA_MEASUREMENT_ID } from '@/lib/site';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ThemeShell from '@/components/ThemeShell';
@@ -164,6 +166,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <SpeedInsights />
           </>
         )}
+        {/* Google Analytics는 운영 배포에서만. 미리보기·로컬 방문은 세지 않는다. */}
+        {process.env.VERCEL_ENV === 'production' && <SiteAnalytics gaId={GA_MEASUREMENT_ID} />}
       </ThemeShell>
     </html>
   );

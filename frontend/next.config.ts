@@ -5,6 +5,7 @@ const isProd = process.env.NODE_ENV === 'production';
 // CSP는 사이트가 쓰는 외부 호스트를 모두 나열해야 한다.
 // 카카오 우편번호: 스크립트는 t1.kakaocdn.net·t1.daumcdn.net, 검색 화면은 postcode.map.kakao.com iframe.
 // 유튜브: /research 보고서의 영상은 youtube-nocookie.com iframe.
+// Google Analytics 4: 스크립트는 googletagmanager.com, 수집은 *.google-analytics.com·*.analytics.google.com·www.google.com(/g/collect)·*.g.doubleclick.net.
 // api.cloudinary.com은 /admin에서 브라우저가 사진을 직접 업로드하는 곳.
 const csp = [
   "default-src 'self'",
@@ -12,12 +13,12 @@ const csp = [
   "frame-ancestors 'self'",
   "form-action 'self'",
   "object-src 'none'",
-  `script-src 'self' 'unsafe-inline' https://t1.kakaocdn.net https://t1.daumcdn.net${isProd ? '' : " 'unsafe-eval'"}`,
+  `script-src 'self' 'unsafe-inline' https://t1.kakaocdn.net https://t1.daumcdn.net https://www.googletagmanager.com${isProd ? '' : " 'unsafe-eval'"}`,
   "frame-src 'self' https://postcode.map.kakao.com https://www.youtube-nocookie.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://res.cloudinary.com https://images.unsplash.com https://*.supabase.co",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://images.unsplash.com https://*.supabase.co https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://*.g.doubleclick.net",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.cloudinary.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.cloudinary.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://*.g.doubleclick.net",
   "upgrade-insecure-requests",
 ].join('; ');
 
