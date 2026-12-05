@@ -4,8 +4,9 @@
 
 1. **Photography** (`/archive`) — 사진 전시와 감상 경험
 2. **Shop** (`/shop`, `/cart`) — 인화물·엽서·달력 판매. 계좌이체 + 메일 안내, PG 없음
-3. **Portfolio** (`/portfolio`, `/en/portfolio`) — 취업·제출용
-4. **Lab** (`/lab`) — 개발 기록
+3. **Research** (`/research`) — 기업분석 유튜브 채널의 보고서. 파일 기반(`frontend/content/research/`, 형식은 그 폴더의 README). 보고서는 기업분석 프로젝트(`/mnt/d/firm-analysis-youtube`)가 내보내고, 이 저장소는 검사해서 PR로 올린다. 초안(`draft`)도 공개 저장소에 커밋하면 GitHub에서 보이므로 사용자 승인 뒤에 커밋한다
+4. **Portfolio** (`/portfolio`, `/en/portfolio`) — 취업·제출용
+5. **Lab** (`/lab`) — 개발 기록
 
 사용자에게 하는 설명은 한국어로 쓴다.
 
