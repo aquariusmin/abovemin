@@ -6,9 +6,9 @@ import { SITE_URL } from '@/lib/site';
 
 const KOFI_URL = 'https://ko-fi.com/oddlytown';
 const GITHUB_URL = 'https://github.com/aquariusmin/oddly-town';
-// 베타는 pre-release라 /releases/latest에 잡히지 않는다. 정식 릴리스가 나오면 /releases/latest로 바꾸고,
-// 아래 JSON-LD의 softwareVersion도 같이 고친다.
-const RELEASE_URL = 'https://github.com/aquariusmin/oddly-town/releases/tag/v0.3.0-beta.2';
+// 릴리스 목록에 고정한다 — 최신 베타(나중엔 정식판)가 맨 위에 있어서 새 버전마다 고칠 필요가 없다.
+// /releases/latest는 pre-release를 잡지 못해 쓰지 않는다. 버튼과 JSON-LD에 버전 번호를 적지 않는 것도 같은 이유.
+const RELEASE_URL = 'https://github.com/aquariusmin/oddly-town/releases';
 const INSTALL_URL = 'https://github.com/aquariusmin/oddly-town/blob/main/docs/INSTALL.md';
 
 const TITLE = 'Oddly Town';
@@ -101,7 +101,6 @@ export default function OddlyTownPage() {
           image: `${SITE_URL}/oddly-town/town-day.png`,
           applicationCategory: 'LifestyleApplication',
           operatingSystem: 'macOS 14 이상',
-          softwareVersion: '0.3.0-beta.2',
           downloadUrl: RELEASE_URL,
           isAccessibleForFree: true,
           offers: { '@type': 'Offer', price: 0, priceCurrency: 'KRW' },
@@ -125,7 +124,7 @@ export default function OddlyTownPage() {
                 Ko-fi에서 후원하기
               </a>
               <a href={RELEASE_URL} className="btn-outline" target="_blank" rel="noopener noreferrer">
-                베타 내려받기 · 0.3.0 beta 2
+                베타 내려받기
               </a>
             </div>
             <p className="mt-3 break-keep text-xs leading-relaxed text-muted-foreground">
