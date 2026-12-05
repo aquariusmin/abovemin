@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CONTACT_EMAIL } from '@/lib/site';
+import { shareCard } from '@/lib/share-card';
 
 /*
  * 개인정보 처리방침. 코드가 실제로 하는 일과 맞아야 한다 — 수집 항목·위탁 업체·보관 기간을
@@ -18,6 +19,11 @@ export const metadata: Metadata = {
   title: '개인정보 처리방침',
   description: 'phorage(abovemin.com)가 어떤 개인정보를 왜 받고, 얼마나 보관하며, 누구에게 맡기는지 설명합니다.',
   alternates: { canonical: '/privacy' },
+  ...shareCard({
+    title: '개인정보 처리방침 | phorage',
+    description: 'phorage(abovemin.com)가 어떤 개인정보를 왜 받고, 얼마나 보관하며, 누구에게 맡기는지 설명합니다.',
+    path: '/privacy',
+  }),
 };
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {

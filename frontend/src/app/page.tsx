@@ -6,6 +6,8 @@ import { isWinterDecor } from '@/lib/season';
 import { onThisDay, seoulToday } from '@/lib/on-this-day';
 import { buildFallback } from '@/lib/build-phase';
 import type { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/site';
 
 // Title and description come from the root layout; only the canonical is
 // missing there, because `metadataBase` alone does not emit one.
@@ -109,6 +111,18 @@ export default async function Home() {
   const heroAspect = (await cloudinaryAspect(heroImage)) ?? DEFAULT_ASPECT;
 
   return (
+    <>
+    {/* 검색 결과의 사이트 이름(Google은 홈의 WebSite.name을 쓴다). */}
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'phorage',
+        alternateName: ['abovemin', 'abovemin.com'],
+        url: `${SITE_URL}/`,
+        inLanguage: 'ko-KR',
+      }}
+    />
     <HomeContent
       winter={isWinterDecor()}
       heroImage={heroImage}
@@ -128,5 +142,6 @@ export default async function Home() {
         image_url: p.image_url,
       }))}
     />
+    </>
   );
 }

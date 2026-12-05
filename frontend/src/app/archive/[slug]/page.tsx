@@ -22,10 +22,10 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const result = await getAlbumWithPhotos(slug);
-  if (!result || result.photos.length === 0) return { title: 'Collection Not Found' };
+  if (!result || result.photos.length === 0) return { title: '앨범을 찾을 수 없습니다' };
   const { album } = result;
   const description =
-    album.description?.trim() || `${album.title} — ${result.photos.length} pieces in this collection.`;
+    album.description?.trim() || `${album.title} 앨범. 사진 ${result.photos.length}장을 모았습니다.`;
   const path = `/archive/${slug}`;
   // 커버를 그대로 실으면 4000px 원본이나 크롤러가 못 읽는 f_auto 포맷이 간다 — 1200×630으로.
   const og = album.cover ? cloudinaryOgImage(album.cover) : null;
