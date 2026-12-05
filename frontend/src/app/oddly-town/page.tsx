@@ -176,7 +176,8 @@ export default function OddlyTownPage() {
           <h2 className="font-display-ko mt-3 text-2xl font-medium tracking-tight text-ink md:text-3xl">쓰는 앱에 따라 마을 뒤가 달라집니다</h2>
           <p className="mt-2 max-w-[620px] break-keep text-[15px] leading-relaxed text-slate">
             코드를 많이 쓰면 도시가, 음악을 들으면 공연장이 섭니다. 테마는 열한 가지이고 서로 섞이기도 합니다. 활동 기반 테마와
-            로그인 시 자동 실행은 첫 실행 때 한 번에 켤 수 있고, 켜기 전에는 아무것도 기록하지 않습니다.
+            로그인 시 자동 실행은 첫 실행 때 한 번에 켤 수 있습니다(처음에는 둘 다 체크되어 있습니다). &lsquo;Start the
+            Town&rsquo;을 누르기 전에는 어떤 앱을 쓰는지 기록하지 않습니다.
           </p>
           <div className="mt-7 grid grid-cols-2 gap-4 md:grid-cols-3">
             {themes.map(t => (
