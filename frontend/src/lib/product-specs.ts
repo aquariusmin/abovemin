@@ -121,3 +121,25 @@ export function parseDescriptionSections(text: string): DescriptionSection[] | n
     .map(s => ({ ...s, parts: s.parts.filter(p => p.title || p.blocks.length > 0) }))
     .filter(s => s.parts.length > 0);
 }
+
+/**
+ * 검색 결과·공유 카드용 짧은 설명. 상품 설명 전체(`[Story]` 같은 제목 줄과 사양 목록 포함)를
+ * 그대로 meta description에 실으면 1,000자가 넘어 잘리고 제목 줄이 보인다.
+ * 첫 글 문단들을 공백 하나로 이어 `max`자 안에서 문장 끝으로 자른다.
+ */
+export function productSummary(text: string | null | undefined, max = 150): string | null {
+  if (!text?.trim()) return null;
+  const sections = parseDescriptionSections(text);
+  // 제목 줄이 있는 형식이면 글 문단이 있는 첫 구역([Story])만 쓴다 — 뒤 구역의 안내 문장이 섞이지 않게.
+  const texts = (section: { parts: { blocks: { kind: string; text?: string }[] }[] }) =>
+    section.parts.flatMap(p => p.blocks).flatMap(b => (b.kind === 'text' && b.text ? [b.text] : []));
+  const paragraphs = sections
+    ? (sections.map(texts).find(t => t.length > 0) ?? [])
+    : [splitProductDescription(text).story];
+  const flat = paragraphs.join(' ').replace(/\s+/g, ' ').trim();
+  if (!flat) return null;
+  if (flat.length <= max) return flat;
+  const cut = flat.slice(0, max);
+  const end = Math.max(cut.lastIndexOf('다. '), cut.lastIndexOf('. '));
+  return end > max / 3 ? cut.slice(0, end + 1) : `${cut.slice(0, max - 1).trimEnd()}…`;
+}

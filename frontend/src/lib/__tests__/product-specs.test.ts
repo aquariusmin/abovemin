@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseDescriptionSections, splitProductDescription } from '@/lib/product-specs';
+import { parseDescriptionSections, productSummary, splitProductDescription } from '@/lib/product-specs';
 
 describe('splitProductDescription', () => {
   it('"항목: 값" 줄을 사양으로, 나머지를 이야기로 나눈다', () => {
@@ -98,5 +98,38 @@ describe('parseDescriptionSections', () => {
 
   it('첫 제목 앞의 글은 제목 없는 섹션이 된다', () => {
     expect(parseDescriptionSections('머리말\n[Story]\n본문')?.map(s => s.title)).toEqual([null, 'Story']);
+  });
+});
+
+describe('productSummary', () => {
+  const calendar = [
+    '[Story]',
+    '일상  속에서 마주한 풍경들을 모아 2027년 달력을 만들었습니다.',
+    '',
+    '매월 서로 다른 사진과 짧은 문장을 담았습니다. 사진을 온전히 감상할 수 있는 면과 일정을 기록할 수 있는 면으로 구성했습니다.',
+    '',
+    '[PACKAGE]',
+    '- 2027 탁상달력 1부',
+    '모든 상품은 하나의 세트로 제공됩니다.',
+    '[DETAILS]',
+    '- 크기: 148 × 238 mm',
+  ].join('\n');
+
+  it('uses the story text, without section titles, lists or specs', () => {
+    const s = productSummary(calendar)!;
+    expect(s.startsWith('일상 속에서 마주한')).toBe(true);
+    expect(s).not.toMatch(/\[|탁상달력 1부|148|세트/);
+  });
+
+  it('cuts at a sentence end within the limit', () => {
+    const s = productSummary(calendar, 80)!;
+    expect(s.length).toBeLessThanOrEqual(80);
+    expect(s.endsWith('다.')).toBe(true);
+  });
+
+  it('handles plain descriptions and empty input', () => {
+    expect(productSummary('엽서 한 장입니다.')).toBe('엽서 한 장입니다.');
+    expect(productSummary('  ')).toBeNull();
+    expect(productSummary(null)).toBeNull();
   });
 });

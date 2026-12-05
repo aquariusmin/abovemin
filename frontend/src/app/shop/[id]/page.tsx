@@ -4,7 +4,8 @@ import { getProducts, getProductById, getProductBySlug } from '@/lib/supabase';
 import Reveal from '@/components/motion/Reveal';
 import ProductGallery from '@/components/shop/ProductGallery';
 import ProductPurchase from '@/components/shop/ProductPurchase';
-import { parseDescriptionSections, splitProductDescription } from '@/lib/product-specs';
+import { parseDescriptionSections, productSummary, splitProductDescription } from '@/lib/product-specs';
+import { SITE_URL } from '@/lib/site';
 import { PackageSection, ProductDescriptionBody, sectionSlot } from '@/components/shop/ProductDescription';
 import RelatedProducts, { type RelatedItem } from '@/components/shop/RelatedProducts';
 import { cloudinaryAspect, cloudinaryOgImage, OG_HEIGHT, OG_WIDTH } from '@/lib/cloudinary';
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   if (!product) return { title: 'Product Not Found' };
 
-  const description = product.description || `${product.name} — phorage shop`;
+  const description = productSummary(product.description) ?? `${product.name} — phorage shop`;
   const path = productPath(product);
   // 저장된 주소를 그대로 실으면 원본 크기나 크롤러가 못 읽는 f_auto 포맷이 간다 — 1200×630 JPG로.
   const stored = product.images?.[0]?.url ?? product.image_url;
@@ -127,7 +128,9 @@ export default async function ProductDetail({ params }: { params: Promise<{ id: 
     '@type': 'Product',
     name: product.name,
     image: images.map(image => image.url),
-    description: product.description || `${product.name} — phorage shop`,
+    description: productSummary(product.description, 300) ?? `${product.name} — phorage shop`,
+    url: `${SITE_URL}${productPath(product)}`,
+    brand: { '@type': 'Brand', name: 'phorage' },
     ...(offers.length === 1 ? { offers: offers[0] } : offers.length > 1 ? { offers } : {}),
   };
 

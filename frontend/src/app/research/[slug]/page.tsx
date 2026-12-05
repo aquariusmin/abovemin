@@ -6,6 +6,8 @@ import ReportChart from '@/components/research/ReportChart';
 import { getReport, getReports } from '@/lib/research/load';
 import { CLAIM_KIND_LABEL, type Block, type Chart, type ClaimKind, type Report } from '@/lib/research/schema';
 import { shareCard } from '@/lib/share-card';
+import JsonLd from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/site';
 import { displayFace } from '@/lib/typography';
 
 // 보고서는 저장소의 파일이라 빌드 때 전부 만든다. 목록에 없는 주소는 404.
@@ -200,6 +202,22 @@ export default async function ResearchReportPage({ params }: { params: Promise<{
 
   return (
     <main className="px-5 sm:px-6 md:px-10 py-12 md:py-20 min-h-screen bg-canvas text-ink-body">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: report.title,
+          description: report.summary,
+          datePublished: report.published_at,
+          dateModified: report.updated_at ?? report.published_at,
+          inLanguage: 'ko-KR',
+          url: `${SITE_URL}/research/${report.slug}`,
+          mainEntityOfPage: `${SITE_URL}/research/${report.slug}`,
+          author: { '@type': 'Organization', name: 'phorage', url: SITE_URL },
+          publisher: { '@type': 'Organization', name: 'phorage', url: SITE_URL },
+          about: { '@type': 'Corporation', name: report.company.name, ...(report.company.ticker ? { tickerSymbol: report.company.ticker } : {}) },
+        }}
+      />
       <article className="max-w-[760px] mx-auto">
         <Reveal as="header" className="space-y-5 border-b border-hairline pb-8" y={16}>
           <Link href="/research" className="eyebrow text-muted-foreground hover:text-accent transition-colors">
