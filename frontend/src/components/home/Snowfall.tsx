@@ -210,7 +210,7 @@ export default function Snowfall() {
       pctx.moveTo(points[0][0], points[0][1]);
       contour();
       pctx.lineWidth = 0.8;
-      pctx.strokeStyle = 'rgba(22, 35, 26, 0.18)';
+      pctx.strokeStyle = 'rgba(31, 36, 51, 0.18)';
       pctx.stroke();
     }
 
@@ -220,7 +220,7 @@ export default function Snowfall() {
       ctx!.fillStyle = `rgba(255, 255, 255, ${flake.alpha})`;
       ctx!.fill();
       ctx!.lineWidth = 0.6;
-      ctx!.strokeStyle = 'rgba(22, 35, 26, 0.16)';
+      ctx!.strokeStyle = 'rgba(31, 36, 51, 0.16)';
       ctx!.stroke();
     }
 

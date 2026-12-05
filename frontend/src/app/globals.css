@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-/* phorage design system — "Forest Editorial" (shadcn token model) */
+/* phorage design system — "Lavender Mist" (shadcn token model).
+   Token names (--forest, --moss, --cream, --brick …) are historical: they now
+   carry the summer-mute palette. See DESIGN.md › Colors. */
 
 /* Country flags only: unicode-range keeps it off other glyphs and off pages with no flag. */
 @font-face {
@@ -12,77 +14,77 @@
 
 :root {
   /* ── Brand palette ─────────────────────────────────────────────────────── */
-  --forest: #386641;
-  --fern: #6a994e;
-  --moss: #a7c957;
-  --cream: #f2e8cf;
-  --brick: #bc4749;
+  --forest: #4a5a78;
+  --fern: #6b7d9e;
+  --moss: #b4afd4;
+  --cream: #ecebf2;
+  --brick: #a9505f;
 
   /* Tonal extensions of the five, for washes and dark bands */
-  --forest-deep: #24402c;
-  --forest-black: #16231a;
-  --moss-wash: #eef4dc;
-  --cream-deep: #e8dcbb;
-  --brick-soft: #e0a8a6;
-  --brick-light: #d76668;   /* brick lifted for legibility on dark surfaces */
+  --forest-deep: #333f58;
+  --forest-black: #1f2433;
+  --moss-wash: #eeecf6;
+  --cream-deep: #dedce8;
+  --brick-soft: #dcb0b8;
+  --brick-light: #d27a88;   /* brick lifted for legibility on dark surfaces */
 
   /* ── shadcn semantic roles ─────────────────────────────────────────────── */
   --radius: 1rem;
 
-  --background: #fcfaf4;
-  --foreground: #1f2a1e;
+  --background: #f8f8fa;
+  --foreground: #22252f;
 
   --card: #ffffff;
-  --card-foreground: #1f2a1e;
+  --card-foreground: #22252f;
 
   --popover: #ffffff;
-  --popover-foreground: #1f2a1e;
+  --popover-foreground: #22252f;
 
   --primary: var(--forest);
-  --primary-foreground: #f5efe0;
+  --primary-foreground: #f6f6fa;
 
   --secondary: var(--cream);
-  --secondary-foreground: #2a4a32;
+  --secondary-foreground: #3a4660;
 
-  --muted: #f1ede0;
-  --muted-foreground: #67715d;
+  --muted: #efeff3;
+  --muted-foreground: #5f6373;
 
   --accent: var(--forest);
-  --accent-foreground: #f5efe0;
+  --accent-foreground: #f6f6fa;
 
   --destructive: var(--brick);
-  --destructive-foreground: #fdf6f2;
+  --destructive-foreground: #fbf5f6;
 
-  --border: #e2decd;
-  --input: #dcd7c4;
+  --border: #dedde6;
+  --input: #d6d5df;
   /* 입력칸 테두리. 바탕·카드 모두 3:1 이상(WCAG 1.4.11). 장식선용 --input과 따로 둔다. */
-  --field-edge: #948e78;
+  --field-edge: #8a8a9c;
   --ring: var(--fern);
 
   --chart-1: var(--forest);
   --chart-2: var(--fern);
   --chart-3: var(--moss);
   --chart-4: var(--brick);
-  --chart-5: #8b7a4f;
+  --chart-5: #8a7d92;
 
   /* ── Legacy aliases ────────────────────────────────────────────────────── */
   --canvas: var(--background);
-  --surface: #f7f2e3;
+  --surface: #f1f0f5;
   --surface-muted: var(--muted);
   --surface-dark: var(--forest-black);
   --stone: var(--cream);
   --green-wash: var(--moss-wash);
   --blue-wash: var(--moss-wash);
-  --card-border: #ebe7d9;
-  --border-light: #ebe7d9;
+  --card-border: #e7e6ee;
+  --border-light: #e7e6ee;
   --hairline: var(--border);
 
   --accent-light: var(--fern);
   --green-deep: var(--forest-deep);
   --navy: var(--forest-black);
   --ink: var(--foreground);
-  --ink-body: #2e3a2c;
-  --slate: #57624f;
+  --ink-body: #2c303c;
+  --slate: #535868;
 
   /* ── Type stacks ── */
 
@@ -107,35 +109,35 @@
 /* Dark token scope (Lab shell). */
 .dark {
   --background: var(--forest-black);
-  --foreground: #f1f3ec;
-  --card: #1d2b21;
-  --card-foreground: #f1f3ec;
-  --popover: #1d2b21;
-  --popover-foreground: #f1f3ec;
+  --foreground: #eceef4;
+  --card: #262c3d;
+  --card-foreground: #eceef4;
+  --popover: #262c3d;
+  --popover-foreground: #eceef4;
   --primary: var(--moss);
-  --primary-foreground: #16231a;
-  --secondary: #24332a;
-  --secondary-foreground: #e8eedd;
-  --muted: #223028;
-  --muted-foreground: #94a189;
+  --primary-foreground: #1f2433;
+  --secondary: #2c3346;
+  --secondary-foreground: #e4e6ef;
+  --muted: #2a3042;
+  --muted-foreground: #9ca2b5;
   --accent: var(--moss);
-  --accent-foreground: #16231a;
-  --destructive: #d76668;
-  --border: #2c3b31;
-  --input: #34453a;
-  --field-edge: #6f8577;
+  --accent-foreground: #1f2433;
+  --destructive: #d27a88;
+  --border: #343b50;
+  --input: #3d4459;
+  --field-edge: #767e96;
   --ring: var(--moss);
 
   --canvas: var(--background);
-  --surface: #1d2b21;
-  --surface-muted: #223028;
-  --stone: #24332a;
-  --card-border: #2c3b31;
-  --border-light: #2c3b31;
+  --surface: #262c3d;
+  --surface-muted: #2a3042;
+  --stone: #2c3346;
+  --card-border: #343b50;
+  --border-light: #343b50;
   --hairline: var(--border);
   --ink: var(--foreground);
-  --ink-body: #e4e9dc;
-  --slate: #b3bda9;
+  --ink-body: #dfe2ea;
+  --slate: #b0b5c4;
 }
 
 @theme inline {

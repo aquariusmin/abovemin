@@ -70,7 +70,7 @@ export function buildBuyerEmail(order: EmailableOrder): EmailMessage {
 
   const html = `
     <div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#333;">
-      <div style="border-bottom:2px solid #4A5D4E;padding-bottom:24px;margin-bottom:32px;">
+      <div style="border-bottom:2px solid #4A5A78;padding-bottom:24px;margin-bottom:32px;">
         <p style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#999;margin:0 0 8px;">phorage studio</p>
         <h1 style="font-size:28px;font-weight:300;font-style:italic;margin:0;">주문이 접수되었습니다.</h1>
       </div>
@@ -80,7 +80,7 @@ export function buildBuyerEmail(order: EmailableOrder): EmailMessage {
       </p>
       <table style="width:100%;border-collapse:collapse;margin:24px 0;">
         <thead>
-          <tr style="border-bottom:2px solid #4A5D4E;">
+          <tr style="border-bottom:2px solid #4A5A78;">
             <th style="padding:8px 12px;text-align:left;font-size:11px;letter-spacing:0.1em;color:#999;font-weight:normal;">상품</th>
             <th style="padding:8px 12px;text-align:center;font-size:11px;letter-spacing:0.1em;color:#999;font-weight:normal;">수량</th>
             <th style="padding:8px 12px;text-align:right;font-size:11px;letter-spacing:0.1em;color:#999;font-weight:normal;">금액</th>
@@ -90,11 +90,11 @@ export function buildBuyerEmail(order: EmailableOrder): EmailMessage {
         <tfoot>
           <tr>
             <td colspan="2" style="padding:16px 12px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#999;">Total</td>
-            <td style="padding:16px 12px;text-align:right;font-size:20px;font-weight:bold;color:#4A5D4E;">₩ ${total_price.toLocaleString()}</td>
+            <td style="padding:16px 12px;text-align:right;font-size:20px;font-weight:bold;color:#4A5A78;">₩ ${total_price.toLocaleString()}</td>
           </tr>
         </tfoot>
       </table>
-      <div style="background:#f7f5f0;padding:20px 24px;margin:32px 0;border-left:3px solid #4A5D4E;">
+      <div style="background:#f3f2f7;padding:20px 24px;margin:32px 0;border-left:3px solid #4A5A78;">
         <p style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#999;margin:0 0 12px;">입금 안내</p>
         <p style="font-size:15px;font-weight:bold;color:#333;margin:0 0 6px;">${escapeHtml(BANK_INFO)}</p>
         <p style="font-size:13px;color:#555;margin:0;">입금자명: <strong>${safeName}</strong> / 금액: <strong>₩ ${total_price.toLocaleString()}</strong></p>
@@ -156,7 +156,7 @@ export function buildShippingEmail(order: EmailableOrder, shipping: ShippingInfo
 
   const html = `
     <div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#333;">
-      <div style="border-bottom:2px solid #4A5D4E;padding-bottom:24px;margin-bottom:32px;">
+      <div style="border-bottom:2px solid #4A5A78;padding-bottom:24px;margin-bottom:32px;">
         <p style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#999;margin:0 0 8px;">phorage studio</p>
         <h1 style="font-size:28px;font-weight:300;font-style:italic;margin:0;">배송이 시작되었습니다.</h1>
       </div>
@@ -164,7 +164,7 @@ export function buildShippingEmail(order: EmailableOrder, shipping: ShippingInfo
         안녕하세요, <strong>${safeName}</strong>님.<br>
         주문 번호 <strong>#${order.id}</strong>의 상품을 발송했습니다.
       </p>
-      <div style="background:#f7f5f0;padding:20px 24px;margin:32px 0;border-left:3px solid #4A5D4E;">
+      <div style="background:#f3f2f7;padding:20px 24px;margin:32px 0;border-left:3px solid #4A5A78;">
         <p style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#999;margin:0 0 12px;">배송 정보</p>
         <p style="font-size:15px;font-weight:bold;color:#333;margin:0 0 6px;">${safeCarrier} · ${safeTracking}</p>
         <p style="font-size:13px;color:#555;margin:0;">받는 곳: ${safeAddress}</p>

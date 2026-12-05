@@ -38,9 +38,9 @@ export default function GlobalError({
           alignItems: 'center',
           justifyContent: 'center',
           padding: '2rem',
-          // 팔레트의 canvas / ink / forest 값을 그대로 적었다.
-          background: '#FBF9F4',
-          color: '#1C2A21',
+          // 팔레트의 canvas / ink / primary 값을 그대로 적었다.
+          background: '#F8F8FA',
+          color: '#22252F',
           fontFamily: 'Georgia, "Times New Roman", serif',
           textAlign: 'center',
         }}
@@ -53,7 +53,7 @@ export default function GlobalError({
               fontSize: 11,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: '#8C4A3A',
+              color: '#A9505F',
             }}
           >
             Error
@@ -61,7 +61,7 @@ export default function GlobalError({
           <h1 style={{ margin: '1rem 0 0', fontSize: 28, fontWeight: 500, wordBreak: 'keep-all' }}>
             사이트를 불러오지 못했습니다.
           </h1>
-          <p style={{ margin: '1rem 0 0', fontSize: 14, lineHeight: 1.8, color: '#5A6458', wordBreak: 'keep-all' }}>
+          <p style={{ margin: '1rem 0 0', fontSize: 14, lineHeight: 1.8, color: '#5F6373', wordBreak: 'keep-all' }}>
             잠깐 문제가 생겼습니다. 다시 시도해도 안 되면 조금 뒤에 들어와 주세요.
           </p>
           <div style={{ marginTop: '2rem', display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -71,8 +71,8 @@ export default function GlobalError({
                 padding: '0.75rem 1.5rem',
                 borderRadius: 999,
                 border: 'none',
-                background: '#2F4A34',
-                color: '#FBF9F4',
+                background: '#4A5A78',
+                color: '#F8F8FA',
                 fontSize: 14,
                 cursor: 'pointer',
                 fontFamily: 'inherit',
@@ -90,8 +90,8 @@ export default function GlobalError({
               style={{
                 padding: '0.75rem 1.5rem',
                 borderRadius: 999,
-                border: '1px solid #D8D3C6',
-                color: '#1C2A21',
+                border: '1px solid #DEDDE6',
+                color: '#22252F',
                 fontSize: 14,
                 textDecoration: 'none',
                 fontFamily: 'inherit',
@@ -106,7 +106,7 @@ export default function GlobalError({
                 marginTop: '1.5rem',
                 fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
                 fontSize: 11,
-                color: '#8B9086',
+                color: '#7A7E8C',
               }}
             >
               {error.digest}
