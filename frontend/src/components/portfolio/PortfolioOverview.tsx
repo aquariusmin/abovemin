@@ -44,12 +44,12 @@ export default function PortfolioOverview({
                 {isKorean ? "관심 분야와 작업 방식" : "How I work"}
               </p>
               <h2 className="break-keep font-serif text-3xl font-medium tracking-tight text-ink md:text-4xl">
-                {isKorean ? "궁금한 점에서 시작해 데이터를 찾아봅니다." : "I try to make the numbers useful before I make them impressive."}
+                {isKorean ? "궁금한 게 생기면 데이터부터 찾아봐요." : "I try to make the numbers useful before I make them impressive."}
               </h2>
             </div>
             <p className="break-keep text-sm leading-relaxed text-slate md:col-span-5">
               {isKorean
-                ? "질문에 맞는 자료를 찾고, 분석 방법을 정한 뒤 결과를 보고서나 대시보드로 정리합니다. 자료가 부족하거나 추가 확인이 필요한 부분도 함께 적습니다."
+                ? "질문에 맞는 자료를 찾고, 분석 방법을 정한 다음 결과를 보고서나 대시보드로 정리해요. 자료가 모자라거나 더 확인해야 하는 부분도 숨기지 않고 같이 적습니다."
                 : "I start by asking why the question matters, then separate what I checked from what still needs another pass."}
             </p>
           </Reveal>
@@ -85,7 +85,7 @@ export default function PortfolioOverview({
             </div>
             <p className="max-w-md break-keep text-sm leading-relaxed text-muted-foreground">
               {isKorean
-                ? "각 프로젝트에 사용한 데이터와 분석 과정, 주요 결과를 담았습니다. 진행 중 겪었던 문제와 수정한 내용도 상세 페이지에서 볼 수 있습니다."
+                ? "프로젝트마다 쓴 데이터, 분석 과정, 주요 결과를 담았어요. 하다가 막혔던 부분과 고친 내용은 상세 페이지에 있습니다."
                 : "This first screen leads with analysis I can defend myself. Each case shows the question, how the data was checked, and how far the conclusion reaches."}
             </p>
           </Reveal>
@@ -111,7 +111,7 @@ export default function PortfolioOverview({
               </div>
               <p className="break-keep text-sm leading-relaxed text-slate md:col-span-5">
                 {isKorean
-                  ? "수업 과제부터 자동매매 시스템, 사진 굿즈 제작까지 관심을 따라 진행한 작업입니다. 북극항로 분석은 AI의 도움을 받아 GIS와 기후 데이터를 공부하며 시도했습니다."
+                  ? "수업 과제부터 자동매매 시스템, 사진 굿즈 제작까지 관심 가는 대로 해 본 작업들이에요. 북극항로 분석은 GIS와 기후 데이터를 AI 도움을 받아 공부하면서 해 봤습니다."
                   : "The Arctic route study was extended with AI help as exploratory work, so it is left out of the featured set. It stays here as supporting material that still shows habits of reproducibility, stated limits, and building systems."}
               </p>
             </Reveal>

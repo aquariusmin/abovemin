@@ -25,7 +25,7 @@ export default function SelectedEvidenceHighlights({
         </div>
         <p className="break-keep text-sm leading-relaxed text-slate md:col-span-5">
           {locale === "ko"
-            ? "세 프로젝트의 주요 수치와 분석 내용을 요약했습니다. 수치가 뜻하는 바와 해석할 때 주의할 점을 함께 적었습니다."
+            ? "세 프로젝트의 주요 수치와 분석 내용을 간추렸어요. 숫자가 뜻하는 것과, 읽을 때 조심할 점도 같이 적었습니다."
             : "Only the three cases a recruiter should see first are kept here. Work that is harder to defend in depth in an interview, like the Arctic route study, sits lower in the Explore section below."}
         </p>
       </div>

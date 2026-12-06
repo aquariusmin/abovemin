@@ -37,12 +37,12 @@ export default function PortfolioPrintContent({
           </div>
           <p className="mt-6 max-w-3xl break-keep text-lg font-semibold leading-relaxed text-accent">
             {isKorean
-              ? "데이터로 궁금한 것을 확인하고, 결과를 이해하기 쉽게 정리합니다."
+              ? "궁금한 건 데이터로 확인하고, 결과는 알아보기 쉽게 정리합니다."
               : "I test the assumptions behind data and turn it into metrics a decision can rest on."}
           </p>
           <p className="mt-3 max-w-3xl break-keep text-xs leading-relaxed text-slate">
             {isKorean
-              ? "부산 도시철도 체류시간 추정, 통신 고객 이탈 분석, 야간조도와 GDP 분석을 중심으로 작업 과정과 결과를 정리했습니다."
+              ? "부산 도시철도 체류시간 추정, 통신 고객 이탈 분석, 야간조도와 GDP 분석을 중심으로 어떻게 했고 뭐가 나왔는지 정리했어요."
               : "The featured cases are the Busan urban-rail dwell analysis, telecom churn XAI, and satellite night-light GDP analysis. Exploratory work such as the Arctic route study is placed lower as supporting material."}
           </p>
         </header>
@@ -93,8 +93,8 @@ export default function PortfolioPrintContent({
         </section>
 
         <footer className="portfolio-print-section mt-8 border-t border-black/10 pt-4 text-[9px] leading-relaxed text-muted-foreground">
-          <p>{isKorean ? "프로젝트별 분석 과정과 결과를 간추린 포트폴리오입니다." : "This is a public-safe summary and excludes phone information and unverified outcome claims."}</p>
-          <p className="mt-1">{isKorean ? "웹에서 프로젝트 상세와 원본 저장소 링크를 함께 확인할 수 있습니다." : "The web portfolio includes detailed cases and links to the source repositories."}</p>
+          <p>{isKorean ? "프로젝트별 분석 과정과 결과를 간추린 포트폴리오예요." : "This is a public-safe summary and excludes phone information and unverified outcome claims."}</p>
+          <p className="mt-1">{isKorean ? "웹에서는 프로젝트 상세와 원본 저장소 링크도 같이 볼 수 있어요." : "The web portfolio includes detailed cases and links to the source repositories."}</p>
         </footer>
       </article>
     </main>

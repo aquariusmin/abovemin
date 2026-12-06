@@ -62,7 +62,7 @@ const labels = {
     sections: [
       ["01 · 시작", "분석 질문"],
       ["02 · 근거", "제가 진행한 작업"],
-      ["03 · 전개", "분석은 이렇게 진행했습니다"],
+      ["03 · 전개", "이렇게 분석했어요"],
       ["04 · 결론", "주요 결과"],
       ["05 · 적용", "활용 방향"],
       ["06 · 한계", "한계와 추가 과제"],
@@ -263,7 +263,7 @@ function StoryArc({
       label: copy.story.items[1][0],
       title: copy.story.items[1][1],
       body: storyBodies?.[1] ?? (isKorean
-        ? `${project.evidence[0]}를 먼저 확인하고, ${processFlow} 순서로 풀었습니다.`
+        ? `${project.evidence[0]}부터 확인하고, ${processFlow} 순서로 풀어 봤어요.`
         : `I started with ${project.evidence[0]} and moved through ${processFlow}.`),
     },
     {
