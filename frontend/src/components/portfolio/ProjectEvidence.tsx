@@ -62,7 +62,7 @@ function ArcticEvidence({ locale }: { locale: EvidenceLocale }) {
         source="outputs/tables/nsr_annual_navigability.csv · NSIDC Sea Ice Index v4 (ice-1A/PC7)"
         caption={
           locale === "ko"
-            ? "프로젝트 산출 테이블에서 다시 계산한 10년 단위 평균입니다. 6~11월 표본 기준이며, 해빙농도 임계값을 넘긴 달을 통항 가능으로 셉니다. 실제 상업 운항 가능성을 뜻하지 않습니다."
+            ? "프로젝트 산출 테이블에서 다시 계산한 10년 단위 평균이에요. 6~11월만 봤고, 해빙농도 기준을 넘긴 달을 다닐 수 있는 달로 셌어요. 상업 운항이 실제로 된다는 뜻은 아닙니다."
             : "Decade means recomputed from the project's own output table. Sampling covers June–November and counts a month as navigable when it clears the concentration threshold; it does not imply commercial viability."
         }
       >
@@ -80,7 +80,7 @@ function ArcticEvidence({ locale }: { locale: EvidenceLocale }) {
         source="outputs/tables/trends_navigable_months.csv · outputs/tables/logistics_vs_suez.csv"
         caption={
           locale === "ko"
-            ? "OLS와 Theil-Sen이 같은 부호를 보일 때만 추세로 인정했습니다. 거리 절감은 대권 경로 기준 계산값이며, 항만 접근이나 운항 비용은 포함하지 않습니다."
+            ? "OLS와 Theil-Sen의 방향이 같을 때만 추세로 봤어요. 거리 절감은 대권 경로로 계산한 값이라, 항만 접근이나 운항 비용은 빠져 있습니다."
             : "A trend counts only when OLS and Theil-Sen agree in sign. The distance saving is computed on great-circle routings and excludes port access and operating cost."
         }
       >
@@ -111,7 +111,7 @@ function BusanEvidence({ locale }: { locale: EvidenceLocale }) {
           source="data/processed/station_kpi.csv · 112 stations, Jan–Jun 2026"
           caption={
             locale === "ko"
-              ? "min-shift 보정 후 값을 KPI 테이블에서 다시 계산했습니다. 해운대역은 유입형 49개 역 중 최하위이며 중앙값의 절반 이하입니다. 체류는 개찰 기록에서 추정한 대리지표입니다."
+              ? "min-shift 보정 뒤 값을 KPI 테이블에서 다시 계산했어요. 해운대역은 유입형 49개 역 중 가장 낮고, 중앙값의 절반도 안 돼요. 체류는 개찰 기록으로 추정한 값입니다."
               : "Recomputed from the KPI table after the min-shift correction. Haeundae is the lowest of 49 inflow-type stations, under half the median. Dwell is a proxy estimated from gate records."
           }
         >
@@ -129,7 +129,7 @@ function BusanEvidence({ locale }: { locale: EvidenceLocale }) {
           source="data/processed/station_typology.csv · Sunday 10–13h ÷ 07–10h boardings"
           caption={
             locale === "ko"
-              ? "통근이 사라지는 일요일에 늦은 오전 승차가 몰리는 정도입니다. 해운대역은 KTX 환승역인 부산역 다음으로 높아 숙박 신호 자체는 확인됩니다. 다만 그 규모가 유입의 5.8%에 그쳐 낮은 체류전환율의 설명으로는 채택하지 않았습니다."
+              ? "출퇴근이 없는 일요일, 늦은 오전에 타는 사람이 얼마나 몰리는지 본 지수예요. 해운대역은 KTX가 서는 부산역 다음으로 높아서 숙박 신호는 있었어요. 근데 규모가 유입의 5.8%밖에 안 돼서 낮은 체류의 이유로 보지는 않았습니다."
               : "How much boarding concentrates late in the morning on Sundays, when commuting disappears. Haeundae ranks second behind the KTX interchange, so the lodging signal is real — but it covers only 5.8% of inflow and was rejected as the explanation for low dwell conversion."
           }
         >
@@ -161,7 +161,7 @@ function ChurnEvidence({ locale }: { locale: EvidenceLocale }) {
           source="WA_Fn-UseC_-Telco-Customer-Churn.csv · 7,043 rows"
           caption={
             locale === "ko"
-              ? "원자료에서 직접 계산한 기술통계입니다. 월 단위 계약과 이탈의 연관성을 보여주지만, 특정 유지 전략이 이탈률을 낮췄다는 인과적 성과를 뜻하지 않습니다."
+              ? "원자료에서 직접 계산한 기술통계예요. 월 단위 계약과 이탈이 같이 움직인다는 건 보이지만, 어떤 유지 전략이 이탈률을 낮췄다는 뜻은 아닙니다."
               : "Calculated directly from the source CSV. The bars show a descriptive association between contract type and churn; they do not show that an intervention reduced churn."
           }
         >
@@ -175,7 +175,7 @@ function ChurnEvidence({ locale }: { locale: EvidenceLocale }) {
           source="WA_Fn-UseC_-Telco-Customer-Churn.csv · bins computed from tenure"
           caption={
             locale === "ko"
-              ? "원자료의 tenure를 0–12, 13–24, 25–48, 49–72개월로 구분해 계산했습니다. 가입 초기의 높은 이탈 비중을 보여주지만, 고객별 원인이나 제안 전략의 실제 효과를 증명하지는 않습니다."
+              ? "원자료의 tenure를 0–12, 13–24, 25–48, 49–72개월로 나눠 계산했어요. 가입 초기에 많이 떠난다는 건 보이지만, 고객마다 왜 떠났는지나 제안한 방안이 효과가 있는지는 알 수 없어요."
               : "Tenure was grouped into four intervals directly from the CSV. The chart describes higher churn among newer customers; it does not identify individual causation or validate a proposed retention action."
           }
         >
@@ -201,7 +201,7 @@ function GdpEvidence({ locale }: { locale: EvidenceLocale }) {
         source="GDP project report, PPTX, XLSX, and SPSS output"
         caption={
           locale === "ko"
-            ? "위성 밝기와 경제지표가 국가·연도 단위 분석으로 연결되는 과정을 보여줍니다. 이 흐름도는 데이터 출처와 처리 단계를 설명할 뿐, 조도가 GDP의 원인이라는 뜻은 아닙니다."
+            ? "위성 밝기와 경제지표를 나라·연도 단위로 이어 붙인 과정이에요. 데이터가 어디서 와서 어떻게 처리됐는지 보여 주는 그림이고, 밝기가 GDP의 원인이라는 뜻은 아닙니다."
             : "The diagram shows how satellite and economic indicators enter a country-year analysis. It explains provenance and process; it does not establish that night lights cause GDP."
         }
       >
@@ -216,7 +216,7 @@ function GdpEvidence({ locale }: { locale: EvidenceLocale }) {
           source="reproduce.py · SPSS analysis file (.sav) · ln(GDP) ~ ln(brightness)"
           caption={
             locale === "ko"
-              ? "저장소의 reproduce.py가 SPSS 분석 파일에서 다시 계산한 값입니다. 표본 내 GDP 변동의 81.9%를 설명한다는 뜻이며, 81.9%의 예측 정확도나 인과효과를 의미하지 않습니다."
+              ? "저장소의 reproduce.py가 SPSS 분석 파일에서 다시 계산한 값이에요. 이 표본 안에서 GDP 변동의 81.9%를 설명한다는 뜻이고, 81.9% 맞힌다거나 인과효과가 있다는 뜻은 아닙니다."
               : "Recomputed by the repository's reproduce.py from the SPSS analysis file. It is explanatory fit within the sample, not 81.9% prediction accuracy and not causal evidence."
           }
         >
@@ -236,7 +236,7 @@ function GdpEvidence({ locale }: { locale: EvidenceLocale }) {
           source="reproduce.py row counts · project spreadsheet and SPSS file"
           caption={
             locale === "ko"
-              ? "973, 820, 791은 각각 원자료, 병합 관측치, GDP 사용 가능 관측치를 뜻합니다. 서로 다른 처리 단계이므로 동일한 표본 크기처럼 바꾸어 사용할 수 없습니다."
+              ? "973은 원자료, 820은 합친 뒤 관측치, 791은 GDP가 있는 관측치예요. 처리 단계가 다른 숫자라서 같은 표본 크기처럼 바꿔 쓰면 안 됩니다."
               : "973, 820, and 791 refer to raw rows, merged observations, and GDP-usable observations. They are different processing stages and must not be treated as interchangeable sample sizes."
           }
         >
@@ -268,7 +268,7 @@ function KoreanAirEvidence({ locale }: { locale: EvidenceLocale }) {
         source="Korean Air Financial Analysis report · profitability table"
         caption={
           locale === "ko"
-            ? "보고서의 순이익률, ROE, ROA 표를 옮긴 추이입니다. 팬데믹 이후 회복과 변동은 볼 수 있지만, 투자 판단을 제공하는 자료는 아닙니다."
+            ? "보고서의 순이익률, ROE, ROA 표를 옮겨 온 추이예요. 팬데믹 이후 회복과 흔들림은 볼 수 있지만, 투자 판단에 쓸 자료는 아닙니다."
             : "The lines reproduce net margin, ROE, and ROA values reported in the classroom report. They show the reported recovery and variation, but the underlying workbook has not been audited and the chart is not investment advice."
         }
       >
@@ -282,7 +282,7 @@ function KoreanAirEvidence({ locale }: { locale: EvidenceLocale }) {
         source="Korean Air Financial Analysis report · DCF, APV, and multiples sections"
         caption={
           locale === "ko"
-            ? "보고서에서 DCF와 APV는 음의 FCF 가정으로 불안정하거나 음수 결과를 보인 반면, multiples는 더 긍정적인 상대가치를 제시했습니다. 이는 방법 간 충돌을 보여줄 뿐 특정 목표가격이나 매매 판단을 검증하지 않습니다."
+            ? "보고서에서 DCF와 APV는 FCF가 음수로 잡히면서 불안정하거나 음수가 나왔어요. 반대로 multiples는 더 좋게 봤고요. 방법끼리 결과가 부딪힌다는 걸 보여 줄 뿐, 목표가격이나 매매 판단을 검증한 건 아닙니다."
             : "In the report, negative FCF assumptions made DCF and APV unstable or negative, while multiples produced a more positive relative view. The panel shows method conflict; it does not validate a target price or investment action."
         }
       >
@@ -332,7 +332,7 @@ function QuantEvidence({ locale }: { locale: EvidenceLocale }) {
         source="Current FastAPI/React architecture and portfolio codebase"
         caption={
           locale === "ko"
-            ? "전략, 브로커 추상화 계층, 실행 데이터, 제어 API와 모니터링의 연결을 보여줍니다. 구조가 구현되어 있다는 근거이며, 수익률·승률·수익성을 증명하지 않습니다."
+            ? "전략, 브로커 계층, 실행 데이터, 제어 API, 모니터링이 어떻게 이어지는지 그린 그림이에요. 이렇게 만들어 뒀다는 근거일 뿐, 수익률이나 승률을 보여 주는 건 아닙니다."
             : "The diagram shows the connection among strategies, broker abstraction, execution data, controls, and monitoring. It supports the implemented architecture; it does not evidence returns, win rate, or profitability."
         }
       >
@@ -346,7 +346,7 @@ function QuantEvidence({ locale }: { locale: EvidenceLocale }) {
         source="Implemented controls in the current FastAPI/React project"
         caption={
           locale === "ko"
-            ? "현재 구현된 운영 기능만 간단히 정리했습니다. 소액 실계좌가 돌고 있지만, 이 표는 실거래 성과나 수익률을 보여주는 자료가 아닙니다."
+            ? "지금 만들어 둔 운영 기능만 간단히 정리했어요. 소액 실계좌가 돌고는 있지만, 이 표에 실거래 성과나 수익률은 없습니다."
             : "The table summarizes implemented operating controls only. Small real-money accounts are running, but the table does not report or imply their performance."
         }
       >
@@ -360,7 +360,7 @@ function QuantEvidence({ locale }: { locale: EvidenceLocale }) {
         source="tqt project · five-year train, two-year test · 2011–2026 daily bars"
         caption={
           locale === "ko"
-            ? "인샘플이 아닌 아웃오브샘플 결과만 옮긴 표입니다. decay가 1.0 이상이면 검증 구간에서 성과가 무너지지 않았다는 뜻이며, 미래 수익을 보장하지 않습니다. 매수보유의 CAGR이 더 높다는 점도 그대로 남겼습니다."
+            ? "인샘플 말고 아웃오브샘플 결과만 옮긴 표예요. decay가 1.0 이상이면 검증 구간에서 성과가 무너지지 않았다는 뜻인데, 앞으로의 수익을 보장하지는 않아요. 매수보유의 CAGR이 더 높다는 것도 그대로 남겼습니다."
             : "The table reports out-of-sample results only. A decay at or above 1.0 means performance did not collapse in the test window; it does not promise future return. Buy-and-hold's higher CAGR is left in place."
         }
       >
@@ -415,7 +415,7 @@ function FinancialAiEvidence({ locale }: { locale: EvidenceLocale }) {
           source="Financial AI assignment 1 report"
           caption={
             locale === "ko"
-              ? "과제 보고서에 기록된 validation RMSE를 차수별로 비교합니다. 이 그래프는 복잡도가 커질수록 성능이 자동으로 좋아지는지 살펴보기 위한 근거입니다."
+              ? "과제 보고서에 적힌 validation RMSE를 차수별로 비교했어요. 모형이 복잡해지면 성능도 알아서 좋아지는지 보려고 그린 그래프예요."
               : "The bars reproduce validation RMSE values reported in assignment 1. They do not by themselves establish a preferred final degree; training and test behavior still need a reproducible notebook."
           }
         >
@@ -429,7 +429,7 @@ function FinancialAiEvidence({ locale }: { locale: EvidenceLocale }) {
           source="Financial AI assignment 1 report · national-risk example"
           caption={
             locale === "ko"
-              ? "보고서에서 PC1과 PC2가 각각 64.03%, 24.37%를 설명해 합계 약 88.4%였습니다. 특정 국가위험 예시의 수업 결과이며 일반적인 금융 예측 성능을 뜻하지 않습니다."
+              ? "보고서에서 PC1이 64.03%, PC2가 24.37%를 설명해서 합치면 약 88.4%였어요. 국가위험 예시 하나로 한 수업 결과라, 일반적인 금융 예측 성능으로 보면 안 됩니다."
               : "PC1 and PC2 explain 64.03% and 24.37%, about 88.4% combined in the reported national-risk example. This is classroom evidence for that dataset, not general financial-model performance."
           }
         >
@@ -445,7 +445,7 @@ function FinancialAiEvidence({ locale }: { locale: EvidenceLocale }) {
           source="Financial AI assignment 3 report · Iowa housing example"
           caption={
             locale === "ko"
-              ? "비교한 조합 중 C=1, epsilon=50이 보고서상 가장 낮은 validation MSE를 보였습니다. 제한된 수업 실험의 결과이며 외부 데이터나 production 환경의 성능을 보장하지 않습니다."
+              ? "비교한 조합 중에서는 C=1, epsilon=50의 validation MSE가 보고서상 가장 낮았어요. 범위가 좁은 수업 실험이라, 다른 데이터나 실제 서비스에서도 그렇다는 보장은 없습니다."
               : "Among the tested combinations, C=1 and epsilon=50 produced the lowest reported validation MSE. This is a bounded classroom experiment, not evidence of external or production performance."
           }
         >
@@ -466,7 +466,7 @@ function FinancialAiEvidence({ locale }: { locale: EvidenceLocale }) {
           source="Financial AI assignment 4 report"
           caption={
             locale === "ko"
-              ? "보고서는 더 깊은 DNN이 작은 ANN보다 의미 있는 개선을 보이지 않았다고 해석했습니다. 문서 안의 일부 최소 손실 표기가 일관되지 않아 정확한 수치 비교 대신 정성적 결론만 표시합니다."
+              ? "보고서에서는 더 깊은 DNN이 작은 ANN보다 딱히 낫지 않았다고 봤어요. 문서 안의 최소 손실 표기가 군데군데 맞지 않아서, 숫자 비교는 빼고 결론만 적었습니다."
               : "The report concludes that the deeper DNN did not deliver a meaningful improvement over the smaller ANN. Because minimum-loss figures are not fully consistent within the document, only the qualitative conclusion is shown."
           }
         >
@@ -508,7 +508,7 @@ function PhorageEvidence({ locale }: { locale: EvidenceLocale }) {
           source="Implemented storefront, product, cart, and order routes"
           caption={
             locale === "ko"
-              ? "현재 MVP에서 구현된 고객 흐름을 정리했습니다. 사용자 행동 데이터나 공개 출시 후 전환율을 나타내는 자료는 아닙니다."
+              ? "지금 MVP에 만들어 둔 손님 흐름을 정리했어요. 실제 사용자 행동 데이터나 출시 후 전환율은 아닙니다."
               : "The journey follows the currently implemented MVP routes. It does not represent observed public-user behavior, conversion, or launch traction."
           }
         >
@@ -522,7 +522,7 @@ function PhorageEvidence({ locale }: { locale: EvidenceLocale }) {
           source="Current commerce and administration code"
           caption={
             locale === "ko"
-              ? "상품 화면부터 주문 확인까지 고객과 운영자 업무가 연결되는 구조입니다. 운영 흐름의 구현 근거이며 대규모 주문 처리나 검증된 매출 성과를 뜻하지 않습니다."
+              ? "상품 화면부터 주문 확인까지 손님 쪽과 운영자 쪽 일이 어떻게 이어지는지 그렸어요. 이렇게 만들어 뒀다는 근거이고, 주문을 많이 처리했다거나 매출이 났다는 뜻은 아닙니다."
               : "The workflow connects the customer-facing store to order review. It supports implemented service planning, not scaled order handling or verified sales performance."
           }
         >
@@ -543,7 +543,7 @@ function SurveyEvidence({ locale }: { locale: EvidenceLocale }) {
         source="Blood Type and Personality Survey workbook · 101 responses"
         caption={
           locale === "ko"
-            ? "workbook에 계산된 네 차원의 카이제곱 통계량과 최소 기대빈도를 표시합니다. 모든 표에서 기대빈도 5 미만인 셀이 하나씩 있어 가정을 명시해야 하며, 한 차원의 값만으로 광범위한 과학적 관계를 입증할 수 없습니다."
+            ? "workbook에서 계산한 네 차원의 카이제곱 통계량과 최소 기대빈도예요. 표마다 기대빈도가 5보다 작은 칸이 하나씩 있어서 그 가정을 밝혀 둬야 해요. 한 차원의 값만으로 넓은 과학적 관계를 말할 수는 없습니다."
             : "The table reports the workbook's four chi-square statistics and minimum expected frequencies. Each test contains one expected cell below five, and one isolated result cannot establish a broad scientific relationship."
         }
       >
@@ -576,7 +576,7 @@ function SurveyEvidence({ locale }: { locale: EvidenceLocale }) {
         source="Blood Type and Personality Survey workbook · T/F table"
         caption={
           locale === "ko"
-            ? "T/F 차원의 혈액형별 관측값과 독립 가정 아래 기대값을 그대로 표시합니다. AB–F 기대빈도는 4.950으로 5보다 작으며, 이 표만으로 혈액형과 성격의 관계를 일반화할 수 없습니다."
+            ? "T/F 차원에서 혈액형별 관측값과, 서로 상관없다고 가정했을 때의 기대값을 그대로 옮겼어요. AB–F 기대빈도는 4.950으로 5보다 작아요. 이 표만으로 혈액형과 성격의 관계를 일반화할 수는 없습니다."
             : "The table reproduces T/F observed counts and independence-based expected counts by blood type. The AB–F expected count is 4.950, below five, and the table does not support a generalized blood-type/personality claim."
         }
       >
@@ -735,7 +735,7 @@ function Checklist({ rows, locale }: { rows: string[][]; locale: EvidenceLocale 
         </li>
       ))}
       <li className="md:col-span-2 bg-brick/[0.05] p-4 font-sans text-xs leading-relaxed text-brick">
-        {locale === "ko" ? "모의 계좌와 소액 실계좌 병행 · 수익률·승률·자본 증가를 주장하지 않습니다." : "Paper and small real-money accounts · no return, win-rate, or capital-growth claim."}
+        {locale === "ko" ? "모의 계좌와 소액 실계좌를 같이 운용해요 · 수익률·승률·자산 증가는 성과로 내세우지 않습니다." : "Paper and small real-money accounts · no return, win-rate, or capital-growth claim."}
       </li>
     </ul>
   );
