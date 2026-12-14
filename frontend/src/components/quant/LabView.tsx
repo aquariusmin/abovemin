@@ -92,54 +92,57 @@ export function LabView({
         </nav>
       ) : null}
 
-      {/* ── Status, in words ── */}
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[var(--slate)]">
-        <span className="flex items-center gap-2">
-          <span aria-hidden className={cx("h-2 w-2 rounded-full",
-            name.halted ? "bg-[var(--lab-critical)]" : age === "live" ? "bg-[var(--lab-good)]" : "bg-[var(--lab-warning)]")} />
-          <span className={cx(name.halted ? "text-[var(--lab-critical)]" : age === "live" ? "text-[var(--ink)]" : "text-[var(--lab-warning)]")}>
-            {name.halted ? `중지 · ${HALT_HELP[name.haltKind ?? ""] ?? name.haltKind ?? ""}` : age === "live" ? "거래 중" : "지연"}
-          </span>
-        </span>
-        <span suppressHydrationWarning>마지막 거래 {fmtAgoKo(seen, now)}</span>
-        <span>
-          {name.real ? "실계좌" : "모의 계좌"}
-          {name.venue ? ` · ${name.venue}` : ""}
-        </span>
-      </p>
-
       {error ? (
         <p role="status" className="mt-2 text-[14px] text-[var(--lab-warning)]">
           갱신 실패 · {lastFetched ? <span suppressHydrationWarning>{fmtAgoKo(lastFetched, now)}</span> : "이전"} 데이터
         </p>
       ) : null}
 
-      {/* ── The answer ── */}
-      <header className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-14">
-        <h1 className="lab-h1">
-          {title} 봇
-          <br />
-          {vs ? <>{days}일 수익률 </> : <>누적 수익률 </>}
-          <span className="lab-italic tnum text-[var(--primary)]">{minus(fmtPct(vs ? vs.bot : bot.pnl_pct, 1))}</span>
-        </h1>
+      {/* ── Name and status ── */}
+      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-[var(--border)] pb-4">
+        <h1 className="text-[22px] font-medium tracking-[-0.02em] text-[var(--ink)]">{title}</h1>
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[var(--slate)]">
+          <span className="flex items-center gap-2">
+            <span aria-hidden className={cx("h-2 w-2 rounded-full",
+              name.halted ? "bg-[var(--lab-critical)]" : age === "live" ? "bg-[var(--lab-good)]" : "bg-[var(--lab-warning)]")} />
+            <span className={cx(name.halted ? "text-[var(--lab-critical)]" : age === "live" ? "text-[var(--ink)]" : "text-[var(--lab-warning)]")}>
+              {name.halted ? `중지 · ${HALT_HELP[name.haltKind ?? ""] ?? name.haltKind ?? ""}` : age === "live" ? "거래 중" : "지연"}
+            </span>
+          </span>
+          <span suppressHydrationWarning>마지막 거래 {fmtAgoKo(seen, now)}</span>
+          <span>
+            {name.real ? "실계좌" : "모의 계좌"}
+            {name.venue ? ` · ${name.venue}` : ""}
+          </span>
+        </p>
+      </header>
+
+      {/* ── Return against the index ── */}
+      <dl className="mt-10 flex flex-wrap items-end gap-x-16 gap-y-6">
+        <div>
+          <dt className="text-[13px] text-[var(--slate)]">{vs ? `${days}일 수익률` : "누적 수익률"}</dt>
+          <dd className={cx("tnum mt-1 text-[48px] font-medium leading-none tracking-[-0.03em] sm:text-[60px]", signTone(vs ? vs.bot : bot.pnl_pct))}>
+            {minus(fmtPct(vs ? vs.bot : bot.pnl_pct, 1))}
+          </dd>
+        </div>
         {vs ? (
-          <dl className="grid grid-cols-2 gap-6 lg:justify-self-end">
+          <>
             <div>
-              <dt className="text-[13px] text-[var(--slate)]">{vs.label} · 같은 기간</dt>
-              <dd className="tnum mt-1 text-[26px] font-medium tracking-[-0.02em] text-[var(--ink)]">{minus(fmtPct(vs.index, 1))}</dd>
+              <dt className="text-[13px] text-[var(--slate)]">{vs.label}</dt>
+              <dd className="tnum mt-1 text-[28px] font-medium leading-none tracking-[-0.02em] text-[var(--ink)]">{minus(fmtPct(vs.index, 1))}</dd>
             </div>
             <div>
               <dt className="text-[13px] text-[var(--slate)]">지수 대비</dt>
-              <dd className={cx("tnum mt-1 text-[26px] font-medium tracking-[-0.02em]", signTone(vs.bot - vs.index))}>
+              <dd className={cx("tnum mt-1 text-[28px] font-medium leading-none tracking-[-0.02em]", signTone(vs.bot - vs.index))}>
                 {minus(`${vs.bot - vs.index > 0 ? "+" : ""}${(vs.bot - vs.index).toFixed(1)}%p`)}
               </dd>
             </div>
-          </dl>
+          </>
         ) : null}
-      </header>
+      </dl>
 
       {/* ── Figures ── */}
-      <dl className="mt-12 grid grid-cols-2 border-t border-[var(--border)] lg:grid-cols-4">
+      <dl className="mt-10 grid grid-cols-2 border-t border-[var(--border)] lg:grid-cols-4">
         <Figure label="자산" value={fmtAmount(bot.equity, bot.currency, 2)} />
         <Figure label="오늘" value={minus(fmtPct(bot.day_pnl_pct))} tone={signTone(bot.day_pnl_pct)}
                 sub={bot.day_pnl_pct === null || bot.day_pnl_pct === undefined ? "지난 거래 기록 없음" : "지난 거래 대비"} />
@@ -149,11 +152,11 @@ export function LabView({
       </dl>
 
       {/* ── Return ── */}
-      <section className="mt-24" aria-labelledby="lab-return">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <section className="mt-16" aria-labelledby="lab-return">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 id="lab-return" className="lab-h2">
-              {view === "return" ? <>수익률과 <span className="lab-italic text-[var(--primary)]">{bot.benchmark?.label ?? "index"}</span></> : "계좌 자산"}
+              {view === "return" ? "수익률" : "자산"}
             </h2>
           </div>
           <div role="group" aria-label="차트" className="flex gap-2">
@@ -165,16 +168,16 @@ export function LabView({
             </button>
           </div>
         </div>
-        <div className="mt-8">
+        <div className="mt-6">
           <EquityChart points={points} flows={bot.cash_flows} benchmark={bot.benchmark}
                        currency={bot.currency} view={view} />
         </div>
       </section>
 
       {/* ── Holdings ── */}
-      <section className="mt-24" aria-labelledby="lab-holdings">
+      <section className="mt-16" aria-labelledby="lab-holdings">
         <h2 id="lab-holdings" className="lab-h2">보유 종목</h2>
-        <div className="mt-8">
+        <div className="mt-4">
           <HoldingsTable holdings={bot.holdings} equity={bot.equity} currency={bot.currency} />
         </div>
       </section>

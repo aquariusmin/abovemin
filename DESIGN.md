@@ -336,12 +336,15 @@ Pill CTAs use 12–24px padding; the shop's add-to-cart control is a 40px circle
 ## The Lab diverges in structure, not in design
 
 **Since 2026-12 the bot pages are not a console.** `/lab` and `/lab/bot/[id]`
-render `LabView` in the renewal voice (`.lab-view` in `lab-console.css`): one
-page per bot, answer first — the bot's time-weighted return beside its index in
-a sans `h1` with the figure in italic Fraunces (`lab-fonts.ts`, Latin only,
-loaded by those pages alone) — then a hairline figure row, the return chart,
-the holdings, and operations folded into a `<details>`. No tracked mono caps;
-labels are plain Korean in 합니다체; figures stay tabular. Chart lines are
+render `LabView` (`.lab-view` in `lab-console.css`): one page per bot, a
+dashboard rather than an editorial page. A small sans `h1` (the universe name)
+with the status in words beside it; then the answer as the largest thing on the
+page — the bot's time-weighted return as a figure, its index and the spread
+beside it — a hairline figure row, the return chart, the holdings, and
+operations folded into a `<details>`. No display type and no explanatory
+sentences: the owner rejected both (a serif-italic headline and section ledes
+read as decoration on a dashboard). No tracked mono caps; short Korean labels;
+figures stay tabular. Chart lines are
 identity (`palette.forest` for the bot, `mutedForeground` dashed for the index),
 never good/bad; signed figures carry `--lab-good` / `--lab-critical`, and the
 drawdown fill is `trend.down`. More bots add a switcher of `.lab-toggle` pills

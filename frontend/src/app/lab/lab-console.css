@@ -204,8 +204,8 @@
 }
 
 /* ── /lab overview: the site's renewal voice, not the console's ──────────────
-   Sans body, no tracked mono caps; figures stay tabular. Latin accents in
-   headings take italic Fraunces (`--font-lab-italic`, loaded in lab-fonts.ts). */
+   Sans body, no tracked mono caps, no display type: a dashboard, so the
+   figures are the largest thing on the page. Figures stay tabular. */
 .lab-view {
   color: var(--ink-body);
   font-family: var(--font-body-stack, ui-sans-serif, system-ui, sans-serif);
@@ -218,26 +218,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.lab-view .lab-italic {
-  font-family: var(--font-lab-italic), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-
-.lab-view .lab-h1 {
-  font-weight: 500;
-  font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: var(--ink);
-}
-
 .lab-view .lab-h2 {
   font-weight: 500;
-  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 
