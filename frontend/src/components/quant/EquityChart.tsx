@@ -36,7 +36,7 @@ export function EquityChart({
   view: EquityView;
 }) {
   if (points.length < 2) {
-    return <p className="py-16 text-center text-[var(--slate)]">아직 그릴 기록이 부족합니다.</p>;
+    return <p className="py-16 text-center text-[var(--slate)]">아직 그릴 기록이 부족해요.</p>;
   }
 
   const returns = timeWeightedReturns(points, flows);
@@ -53,7 +53,7 @@ export function EquityChart({
       {view === "return" ? (
         <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-[var(--slate)]">
           <LegendKey color={BOT} label={botLabel} />
-          {hasIndex ? <LegendKey color={INDEX} dashed label={indexLabel} /> : <span>지수 데이터는 아직 없습니다</span>}
+          {hasIndex ? <LegendKey color={INDEX} dashed label={indexLabel} /> : <span>지수 데이터는 아직 없어요</span>}
         </div>
       ) : null}
       <div className="h-64 w-full sm:h-72">

@@ -40,7 +40,7 @@ export function HoldingsTable({
   const [open, setOpen] = useState<string | null>(null);
 
   if (!holdings || Object.keys(holdings).length === 0) {
-    return <p className="border-t border-[var(--border)] py-6 text-[var(--slate)]">지금은 모두 현금입니다.</p>;
+    return <p className="border-t border-[var(--border)] py-6 text-[var(--slate)]">지금은 전부 현금이에요.</p>;
   }
   const rows = Object.entries(holdings)
     .map(([symbol, h]) => ({ symbol, h }))
