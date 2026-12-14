@@ -14,6 +14,10 @@ import {
 
 const REFRESH_MS = 60_000;
 
+const LG_COLS: Record<number, string> = {
+  2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5",
+};
+
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export function FleetDashboard({
@@ -56,6 +60,8 @@ export function FleetDashboard({
   const stale = bots.filter(
     (b) => staleness(lastCycle(parseEquityCurve(b.equity_curve), b.updated_at), now) !== "live",
   ).length;
+  // Cells in the stats row; the grid matches it so no empty cell trails the row.
+  const statCells = (real.length > 0 ? real.length + (sim.length > 0 ? 1 : 0) : sim.length) + 2;
   const feedAge = lastFetched ? fmtRelative(lastFetched.toISOString()) : null;
 
   return (
@@ -64,7 +70,7 @@ export function FleetDashboard({
 
       <AttentionBanner halted={halted} stale={stale} />
 
-      <Section className="lab-stats grid grid-cols-2 lg:grid-cols-4">
+      <Section className={cx("lab-stats grid grid-cols-2", LG_COLS[Math.min(statCells, 5)] ?? "lg:grid-cols-4")}>
         <BookMetrics real={real} sim={sim} />
         <Metric
           label="halted"
@@ -81,7 +87,7 @@ export function FleetDashboard({
       </Section>
 
       <Section>
-        <Bar title="relative performance" right={<span className="lab-label">all bots · one axis</span>} />
+        <Bar title="relative performance" right={<span className="lab-label">bots vs index · one axis</span>} />
         <div className="p-4">
           <FleetEquityChart bots={bots} colors={colors} />
         </div>

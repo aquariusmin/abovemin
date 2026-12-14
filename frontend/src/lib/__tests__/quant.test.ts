@@ -175,3 +175,69 @@ describe('sortBots()', () => {
     expect(ids(bs)).toEqual(['b', 'a', 'c']);
   });
 });
+
+describe('timeWeightedReturns()', () => {
+  const at = (iso: string, equity: number) => ({ ts: Date.parse(iso), equity });
+  const curve = [
+    at('2026-09-29T15:00:00Z', 1000),
+    at('2026-09-30T15:00:00Z', 1100), // +10% from prices
+    at('2026-10-01T15:00:00Z', 3100), // +2000 deposit, flat prices
+    at('2026-10-02T15:00:00Z', 2790), // -10%
+  ];
+
+  it('입금을 수익으로 세지 않는다', async () => {
+    const { timeWeightedReturns } = await import('@/lib/quant');
+    const r = timeWeightedReturns(curve, [{ date: '2026-10-01', amount: 2000 }]);
+    expect(r.map((p) => Number(p.ret.toFixed(4)))).toEqual([0, 10, 10, -1]);
+  });
+
+  it('입출금을 모르면 원시 자산 변화 그대로다', async () => {
+    const { timeWeightedReturns } = await import('@/lib/quant');
+    const r = timeWeightedReturns(curve, null);
+    expect(r[2].ret).toBeCloseTo(210);
+  });
+
+  it('첫 지점 이전의 입금은 이미 기준에 들어 있다', async () => {
+    const { timeWeightedReturns } = await import('@/lib/quant');
+    const r = timeWeightedReturns(curve, [{ date: '2026-09-10', amount: 300 }]);
+    expect(r[1].ret).toBeCloseTo(10);
+  });
+});
+
+describe('benchmarkReturns()', () => {
+  it('각 지점 날짜 이하의 마지막 종가를 첫 지점 기준으로 맞춘다', async () => {
+    const { benchmarkReturns } = await import('@/lib/quant');
+    const stamps = ['2026-10-03T15:00:00Z', '2026-10-04T15:00:00Z', '2026-10-05T15:00:00Z'].map(Date.parse);
+    const closes: [string, number][] = [['2026-10-02', 100], ['2026-10-05', 110]];
+    // 10-03·10-04는 주말: 금요일 종가를 그대로 쓴다.
+    expect(benchmarkReturns(stamps, closes)).toEqual([0, 0, expect.closeTo(10)]);
+  });
+
+  it('지수 데이터보다 앞선 지점은 비워 둔다', async () => {
+    const { benchmarkReturns } = await import('@/lib/quant');
+    const stamps = ['2026-10-01T15:00:00Z', '2026-10-05T15:00:00Z'].map(Date.parse);
+    expect(benchmarkReturns(stamps, [['2026-10-02', 100], ['2026-10-05', 120]])).toEqual([null, 0]);
+  });
+});
+
+describe('drawdowns()', () => {
+  it('수익률 지수의 고점 대비 하락이다', async () => {
+    const { drawdowns } = await import('@/lib/quant');
+    const dd = drawdowns([{ ts: 1, ret: 0 }, { ts: 2, ret: 10 }, { ts: 3, ret: -1 }]);
+    expect(dd.map((d) => Number(d.dd.toFixed(2)))).toEqual([0, 0, -10]);
+  });
+});
+
+describe('versusBenchmark()', () => {
+  it('입출금을 모르면 비교하지 않는다', async () => {
+    const { versusBenchmark } = await import('@/lib/quant');
+    const bot = {
+      equity_curve: JSON.stringify([['2026-10-05T15:00:00Z', 100], ['2026-10-06T15:00:00Z', 110]]),
+      benchmark: { symbol: '^NDX', label: 'Nasdaq-100', closes: [['2026-10-05', 100], ['2026-10-06', 105]] },
+    } as unknown as FleetBot;
+    expect(versusBenchmark(bot)).toBeNull();
+    const v = versusBenchmark({ ...bot, cash_flows: [] });
+    expect(v?.bot).toBeCloseTo(10);
+    expect(v?.index).toBeCloseTo(5);
+  });
+});
