@@ -4,7 +4,7 @@ import { EquitySparkline } from "@/components/quant/EquitySparkline";
 import { Pill, RelativeTime, cx } from "@/components/quant/Panel";
 import {
   fmtAmount, fmtPct, fmtRelative, lastCycle, parseBotName, parseEquityCurve,
-  staleness, type FleetBot, type FleetSortKey, type SortDir,
+  staleness, timeWeightedReturns, type FleetBot, type FleetSortKey, type SortDir,
 } from "@/lib/quant";
 
 type Column = { label: string; align?: "left" | "right"; sort?: FleetSortKey };
@@ -127,7 +127,11 @@ function FleetRow({ bot: b, color, now }: { bot: FleetBot; color: string | undef
       <Td right mono muted>{b.holdings_count ?? "—"}</Td>
       <Td right mono muted>{b.fills_count ?? "—"}</Td>
       <td className="px-3 py-2">
-        <EquitySparkline points={points} positive={(b.pnl_pct ?? 0) >= 0} />
+        {/* Same time-weighted series as the chart above, so a deposit is not drawn as a spike. */}
+        <EquitySparkline
+          points={timeWeightedReturns(points, b.cash_flows).map((r) => ({ ts: r.ts, equity: 1 + r.ret / 100 }))}
+          positive={(b.pnl_pct ?? 0) >= 0}
+        />
       </td>
       <Td right mono muted>
         <RelativeTime>{fmtRelative(new Date(cycled).toISOString())}</RelativeTime>

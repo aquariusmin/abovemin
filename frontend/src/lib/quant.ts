@@ -6,6 +6,22 @@ export interface Holding {
   qty: number;
   mark: number | null;
   value: number | null;
+  /** Broker's average cost. Absent on rows synced before it was published. */
+  avg?: number | null;
+  /** Daily closes, oldest first: [YYYY-MM-DD, close]. */
+  history?: [string, number][] | null;
+}
+
+/** A deposit (+) or withdrawal (-) on the UTC date of the cycle that applied it. */
+export interface CashFlow {
+  date: string;
+  amount: number;
+}
+
+export interface Benchmark {
+  symbol: string;
+  label: string;
+  closes: [string, number][];
 }
 
 export interface FleetBot {
@@ -26,6 +42,9 @@ export interface FleetBot {
   currency: string | null;
   mark: number | null;
   equity_curve: string | null;
+  /** `undefined` = column not there yet, `null` = sync has not filled it: either way, deposits are unknown. */
+  cash_flows?: CashFlow[] | null;
+  benchmark?: Benchmark | null;
   updated_at: string;
 }
 
@@ -272,4 +291,98 @@ export function sortBots(bots: FleetBot[], key: FleetSortKey, dir: SortDir): Fle
       ? String(bv ?? "").localeCompare(String(av ?? ""))
       : String(av ?? "").localeCompare(String(bv ?? ""));
   });
+}
+
+// --- Returns: deposits out, index alongside ------------------------------
+
+export interface ReturnPoint {
+  ts: number;
+  /** Cumulative % since the first point. */
+  ret: number;
+}
+
+const utcDay = (ts: number) => new Date(ts).toISOString().slice(0, 10);
+
+export function flowsKnown(bot: Pick<FleetBot, "cash_flows">): boolean {
+  return Array.isArray(bot.cash_flows);
+}
+
+/**
+ * Time-weighted return. `equity_curve` is raw account equity, so a deposit is a jump that is not performance:
+ * each step's flow comes off the later point before the step is chained. A flow is applied in the cycle that saw
+ * it, so it belongs to the first point on or after its UTC date; one on or before the first point is already in
+ * the base.
+ */
+export function timeWeightedReturns(points: EquityPoint[], flows: CashFlow[] | null | undefined): ReturnPoint[] {
+  if (points.length === 0) return [];
+  const atPoint = new Array<number>(points.length).fill(0);
+  const days = points.map((p) => utcDay(p.ts));
+  for (const f of flows ?? []) {
+    const amount = Number(f.amount);
+    if (!Number.isFinite(amount)) continue;
+    const i = days.findIndex((d) => d >= f.date);
+    if (i > 0) atPoint[i] += amount;
+  }
+  const out: ReturnPoint[] = [{ ts: points[0].ts, ret: 0 }];
+  let growth = 1;
+  for (let i = 1; i < points.length; i++) {
+    const prev = points[i - 1].equity;
+    if (prev > 0) growth *= (points[i].equity - atPoint[i]) / prev;
+    out.push({ ts: points[i].ts, ret: (growth - 1) * 100 });
+  }
+  return out;
+}
+
+/** Last close on or before each point's date, rebased to the first point. Null before the series starts. */
+export function benchmarkReturns(stamps: number[], closes: [string, number][] | null | undefined): (number | null)[] {
+  if (!closes || closes.length === 0 || stamps.length === 0) return stamps.map(() => null);
+  const asOf = (ts: number): number | null => {
+    const day = utcDay(ts);
+    let v: number | null = null;
+    for (const [d, c] of closes) {
+      if (d > day) break;
+      v = c;
+    }
+    return v;
+  };
+  const values = stamps.map(asOf);
+  const base = values.find((v): v is number => v !== null && v > 0);
+  if (base === undefined) return stamps.map(() => null);
+  return values.map((v) => (v === null ? null : (v / base - 1) * 100));
+}
+
+/** Drawdown on the return index, so a withdrawal is not a drawdown. */
+export function drawdowns(returns: ReturnPoint[]): Array<{ ts: number; dd: number }> {
+  const out: Array<{ ts: number; dd: number }> = [];
+  let peak = -Infinity;
+  for (const r of returns) {
+    const idx = 1 + r.ret / 100;
+    if (idx > peak) peak = idx;
+    out.push({ ts: r.ts, dd: peak > 0 ? (idx / peak - 1) * 100 : 0 });
+  }
+  return out;
+}
+
+export type Versus = { label: string; bot: number; index: number; since: number };
+
+/** The bot's return against its index over the same window, or null if either side is missing. */
+export function versusBenchmark(bot: FleetBot): Versus | null {
+  const points = parseEquityCurve(bot.equity_curve);
+  if (points.length < 2 || !bot.benchmark || !flowsKnown(bot)) return null;
+  const rets = timeWeightedReturns(points, bot.cash_flows);
+  const idx = benchmarkReturns(points.map((p) => p.ts), bot.benchmark.closes);
+  const last = idx.at(-1);
+  if (last === null || last === undefined || idx[0] === null) return null;
+  return { label: bot.benchmark.label, bot: rets[rets.length - 1].ret, index: last, since: points[0].ts };
+}
+
+export function fmtPts(n: number | null | undefined, digits = 1): string {
+  if (n === null || n === undefined || Number.isNaN(n)) return "—";
+  return `${n > 0 ? "+" : ""}${n.toFixed(digits)} pts`;
+}
+
+/** Return on the position's own cost; null when the broker's average is not published. */
+export function vsCost(h: Holding): number | null {
+  if (!h.avg || h.mark === null || h.mark === undefined) return null;
+  return (h.mark / h.avg - 1) * 100;
 }

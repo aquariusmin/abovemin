@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
-import { EquityChart } from "@/components/quant/EquityChart";
+import { EquityChart, type EquityView } from "@/components/quant/EquityChart";
 import { HoldingsTable } from "@/components/quant/HoldingsTable";
 import { Bar, FeedStale, Frame, Metric, Pill, RelativeTime, Section } from "@/components/quant/Panel";
 import {
-  fmtAmount, fmtPct, fmtRelative, lastCycle, parseBotName,
-  parseEquityCurve, staleness, type FleetBot,
+  flowsKnown, fmtAmount, fmtDateKst, fmtPct, fmtPts, fmtRelative, lastCycle, parseBotName,
+  parseEquityCurve, staleness, versusBenchmark, type FleetBot,
 } from "@/lib/quant";
 
 const REFRESH_MS = 60_000;
@@ -28,6 +28,7 @@ export function BotDetail({
   const [lastFetched, setLastFetched] = useState<Date | null>(null);
   // Staleness is judged against the server's render time until the first poll, so the pill hydrates as rendered.
   const [now, setNow] = useState(renderedAt);
+  const [view, setView] = useState<EquityView>("return");
 
   useEffect(() => {
     let cancelled = false;
@@ -97,6 +98,8 @@ export function BotDetail({
   const day = bot.day_pnl_pct;
   const seen = lastCycle(points, bot.updated_at);
   const age = staleness(seen, now);
+  const vs = versusBenchmark(bot);
+  const known = flowsKnown(bot);
   const positionValue =
     bot.cash !== null && bot.cash !== undefined
       ? Math.max(0, bot.equity - bot.cash)
@@ -122,7 +125,7 @@ export function BotDetail({
           ) : (
             <Pill tone="warning" dot>{age}</Pill>
           )}
-          <span className="lab-label ml-auto truncate">{bot.id}</span>
+          <span className="lab-label ml-auto hidden truncate sm:block">{bot.id}</span>
         </Section>
 
         {name.halted ? (
@@ -139,7 +142,7 @@ export function BotDetail({
           </Section>
         ) : null}
 
-        <Section className="grid grid-cols-2 lg:grid-cols-4">
+        <Section className="lab-stats grid grid-cols-2 lg:grid-cols-5">
           <Metric label="equity" value={fmtAmount(bot.equity, bot.currency, 2)} />
           <Metric label="pnl" value={fmtPct(bot.pnl_pct)}
                   tone={positive ? "good" : "critical"} sub="vs initial equity" />
@@ -151,24 +154,36 @@ export function BotDetail({
                   sub={day === null || day === undefined
                     ? "no baseline — bot not cycling"
                     : "since the previous cycle"} />
+          {/* Spread in points, not a ratio: both sides are returns over the same window. */}
+          <Metric label={vs ? `vs ${vs.label}` : "vs index"} value={fmtPts(vs ? vs.bot - vs.index : null)}
+                  tone={vs ? (vs.bot >= vs.index ? "good" : "critical") : "neutral"}
+                  sub={vs
+                    ? `${fmtPct(vs.bot, 1)} vs ${fmtPct(vs.index, 1)} since ${fmtDateKst(vs.since)}`
+                    : known ? "index not synced yet" : "deposits not synced yet"} />
           <Metric label="cash" value={fmtAmount(bot.cash, bot.currency, 2)}
-                  sub={positionValue !== null
-                    ? `${fmtAmount(positionValue, bot.currency, 0)} deployed`
-                    : undefined} />
-          <Metric label="invested"
-                  value={bot.position_pct === null ? "—" : `${Math.round(bot.position_pct)}%`}
-                  sub={`${bot.holdings_count ?? 0} position(s)`} />
+                  sub={[
+                    bot.position_pct === null ? null : `${Math.round(bot.position_pct)}% invested`,
+                    positionValue !== null ? `${fmtAmount(positionValue, bot.currency, 0)} deployed` : null,
+                  ].filter(Boolean).join(" · ") || undefined} />
         </Section>
 
         <Section>
-          <Bar title="equity & drawdown" right={<span className="lab-label">{points.length} points</span>} />
+          <Bar title={view === "return" ? "return vs index" : "account equity"}
+               right={<ViewToggle view={view} onChange={setView} />} />
           <div className="p-4">
-            <EquityChart points={points} positive={positive} currency={bot.currency} />
+            {view === "return" && !known ? (
+              <p className="lab-prose mb-3 text-[var(--lab-ink-3)]">
+                Deposits are not synced yet, so this still counts them as return.
+              </p>
+            ) : null}
+            <EquityChart points={points} flows={bot.cash_flows} benchmark={bot.benchmark}
+                         positive={positive} currency={bot.currency} view={view} />
           </div>
         </Section>
 
-        <Section className="grid lg:grid-cols-[1fr_300px]">
-          <div className="border-b border-[var(--lab-border)] lg:border-b-0 lg:border-r">
+        {/* minmax(0,…): a wide table must scroll inside its column, not widen the grid past the pane. */}
+        <Section className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0 border-b border-[var(--lab-border)] lg:border-b-0 lg:border-r">
             <Bar title="holdings"
                  right={<span className="lab-label">
                    {bot.holdings ? Object.keys(bot.holdings).length : 0} symbols
@@ -190,6 +205,30 @@ export function BotDetail({
         </Section>
       </Frame>
     </div>
+  );
+}
+
+function ViewToggle({ view, onChange }: { view: EquityView; onChange: (v: EquityView) => void }) {
+  const options: Array<[EquityView, string]> = [["return", "return"], ["equity", "equity $"]];
+  return (
+    <span role="group" aria-label="chart" className="flex gap-1">
+      {options.map(([v, label]) => (
+        <button
+          key={v}
+          type="button"
+          aria-pressed={view === v}
+          onClick={() => onChange(v)}
+          className={
+            "lab-pill tnum " +
+            (view === v
+              ? "border-[var(--lab-good)]/45 bg-[var(--lab-accent-wash)] text-[var(--lab-good)]"
+              : "text-[var(--lab-ink-2)] hover:text-[var(--lab-ink-1)]")
+          }
+        >
+          {label}
+        </button>
+      ))}
+    </span>
   );
 }
 

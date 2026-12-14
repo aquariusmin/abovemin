@@ -6,12 +6,17 @@ import {
   Tooltip, XAxis, YAxis,
 } from "recharts";
 
+import { LegendKey } from "@/components/quant/EquityChart";
 import {
-  dayTicks, fmtDateKst, fmtDayKst, parseBotName, parseEquityCurve, type FleetBot,
+  benchmarkReturns, dayTicks, flowsKnown, fmtDateKst, fmtDayKst, fmtPct, parseBotName, parseEquityCurve,
+  timeWeightedReturns, type FleetBot,
 } from "@/lib/quant";
 import { LAB_AXIS, LAB_GRID, LAB_INK, LAB_TOOLTIP } from "@/components/quant/theme";
 
-/** Indexed to 100 at each bot's first point: funding differs, and two y-scales would invent a correlation. */
+/**
+ * Each bot's time-weighted return from its own first point: funding differs and deposits are not performance,
+ * and two y-scales would invent a correlation. Each distinct index the fleet trades against is drawn dashed.
+ */
 export function FleetEquityChart({
   bots,
   colors,
@@ -19,9 +24,12 @@ export function FleetEquityChart({
   bots: FleetBot[];
   colors: Map<string, string>;
 }) {
-  const { data, series, omitted, ticks } = useMemo(() => {
+  const { data, series, indexes, omitted, ticks, rawEquity } = useMemo(() => {
     const all = bots
-      .map((b) => ({ bot: b, points: parseEquityCurve(b.equity_curve) }))
+      .map((b) => {
+        const points = parseEquityCurve(b.equity_curve);
+        return { bot: b, points, returns: timeWeightedReturns(points, b.cash_flows) };
+      })
       .filter((x) => x.points.length >= 2);
     // Only bots that own a colour are plotted; the unpainted count is shown under the chart, never cycled.
     const perBot = all.filter((x) => colors.has(x.bot.id));
@@ -31,17 +39,34 @@ export function FleetEquityChart({
       new Set(perBot.flatMap((b) => b.points.map((p) => p.ts))),
     ).sort((a, z) => a - z);
 
-    const rows = stamps.map((ts) => {
+    // One line per index symbol, rebased at the first point of the earliest bot measured against it.
+    const indexes = new Map<string, { key: string; label: string; values: (number | null)[] }>();
+    for (const b of perBot) {
+      const bm = b.bot.benchmark;
+      if (!bm || indexes.has(bm.symbol)) continue;
+      const users = perBot.filter((x) => x.bot.benchmark?.symbol === bm.symbol);
+      const start = Math.min(...users.map((x) => x.points[0].ts));
+      // `stamps` is sorted, so the window is a suffix of it.
+      const from = stamps.findIndex((ts) => ts >= start);
+      const values = [...stamps.slice(0, from).map(() => null), ...benchmarkReturns(stamps.slice(from), bm.closes)];
+      if (values.some((v) => v !== null)) {
+        indexes.set(bm.symbol, { key: `idx:${bm.symbol}`, label: bm.label, values });
+      }
+    }
+
+    const rows = stamps.map((ts, si) => {
       const point: Record<string, number> = { ts };
       for (const b of perBot) {
-        const base = b.points[0].equity;
-        if (!base) continue;
         let v: number | undefined;
-        for (const p of b.points) {
-          if (p.ts > ts) break;
-          v = p.equity;
+        for (const r of b.returns) {
+          if (r.ts > ts) break;
+          v = r.ret;
         }
-        if (v !== undefined) point[b.bot.id] = (v / base) * 100;
+        if (v !== undefined) point[b.bot.id] = v;
+      }
+      for (const idx of indexes.values()) {
+        const v = idx.values[si];
+        if (v !== null) point[idx.key] = v;
       }
       return point;
     });
@@ -64,6 +89,8 @@ export function FleetEquityChart({
     return {
       data: rows,
       omitted,
+      rawEquity: perBot.some((b) => !flowsKnown(b.bot)),
+      indexes: [...indexes.values()].map(({ key, label }) => ({ key, label })),
       ticks: dayTicks(stamps),
       series: perBot.map((b, i) => ({
         id: b.bot.id,
@@ -86,14 +113,11 @@ export function FleetEquityChart({
       {/* A legend is always present for >= 2 series, so identity never rests on
           colour alone. */}
       <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1">
-        {series.map((s) => (
-          <span key={s.id} className="flex items-center gap-1.5">
-            <span className="h-[2px] w-3 shrink-0" style={{ background: s.color }} aria-hidden />
-            <span className="lab-mono text-[11px] tracking-wide text-[var(--lab-ink-2)]">{s.label}</span>
-          </span>
-        ))}
+        {series.map((s) => <LegendKey key={s.id} color={s.color} label={s.label} />)}
+        {indexes.map((i) => <LegendKey key={i.key} color={LAB_INK.muted} dashed label={i.label} />)}
         <span className="lab-label ml-auto">
-          {omitted > 0 ? `${omitted} not plotted · ` : ""}indexed · first obs = 100 · KST
+          {omitted > 0 ? `${omitted} not plotted · ` : ""}
+          {rawEquity ? "raw equity · deposits not separated" : "time-weighted · deposits excluded"} · KST
         </span>
       </div>
       <div className="h-56 w-full">
@@ -102,18 +126,24 @@ export function FleetEquityChart({
           <LineChart data={data} margin={{ top: 4, right: 12, bottom: 0, left: 0 }}>
             <CartesianGrid stroke={LAB_GRID} vertical={false} />
             <XAxis dataKey="ts" ticks={ticks} tickFormatter={fmtDateKst} {...LAB_AXIS} minTickGap={32} />
-            <YAxis {...LAB_AXIS} width={44} domain={["auto", "auto"]}
-                   tickFormatter={(v: number) => v.toFixed(0)} />
-            <ReferenceLine y={100} stroke={LAB_INK.muted} strokeWidth={1} />
+            <YAxis {...LAB_AXIS} width={48} domain={["auto", "auto"]}
+                   tickFormatter={(v: number) => `${v.toFixed(0)}%`} />
+            <ReferenceLine y={0} stroke={LAB_INK.muted} strokeWidth={1} />
             <Tooltip
               contentStyle={LAB_TOOLTIP}
               cursor={{ stroke: LAB_INK.muted, strokeWidth: 1 }}
               labelFormatter={(l) => `${fmtDayKst(Number(l))} KST`}
               formatter={(value, name) => [
-                Number(value).toFixed(1),
-                series.find((s) => s.id === name)?.label ?? String(name),
+                fmtPct(Number(value), 1),
+                series.find((s) => s.id === name)?.label
+                  ?? indexes.find((i) => i.key === name)?.label
+                  ?? String(name),
               ]}
             />
+            {indexes.map((i) => (
+              <Line key={i.key} type="monotone" dataKey={i.key} stroke={LAB_INK.muted} strokeWidth={1.5}
+                    strokeDasharray="4 3" dot={false} isAnimationActive={false} connectNulls />
+            ))}
             {series.map((s) => (
               <Line key={s.id} type="monotone" dataKey={s.id} stroke={s.color}
                     strokeWidth={2} dot={false} isAnimationActive={false} connectNulls />
