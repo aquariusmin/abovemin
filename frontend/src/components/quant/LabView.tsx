@@ -7,7 +7,7 @@ import { EquityChart, type EquityView } from "@/components/quant/EquityChart";
 import { HoldingsTable, signTone } from "@/components/quant/HoldingsTable";
 import { cx } from "@/components/quant/Panel";
 import {
-  flowsKnown, fmtAgoKo, fmtAmount, fmtPct, lastCycle, orderBots, parseBotName, parseEquityCurve,
+  fmtAgoKo, fmtAmount, fmtPct, lastCycle, orderBots, parseBotName, parseEquityCurve,
   staleness, versusBenchmark, type FleetBot,
 } from "@/lib/quant";
 
@@ -21,9 +21,9 @@ const TAG_NAMES: Record<string, string> = {
 };
 
 const HALT_HELP: Record<string, string> = {
-  daily: "하루 손실 한도에 닿아서 오늘은 쉬어요. UTC 자정(한국 시간 오전 9시)이 지나면 알아서 다시 거래합니다.",
-  kill_switch: "운영자가 직접 멈춰 둔 상태예요. 멈춤 파일을 지우면 다음 주기부터 다시 거래합니다.",
-  terminal: "누적 손실 한도에 닿아서 멈췄어요. 운영자가 확인하기 전까지는 다시 거래하지 않습니다.",
+  daily: "하루 손실 한도 · UTC 자정 해제",
+  kill_switch: "수동 정지 · 멈춤 파일 삭제 시 재개",
+  terminal: "누적 손실 한도 · 운영자 확인 전까지 정지",
 };
 
 /** A typographic minus for the display figures; the shared formatters keep ASCII. */
@@ -55,14 +55,14 @@ export function LabView({
   if (!bots) {
     return frame(
       <p className="py-24 text-[var(--slate)]">
-        {error ? `거래 서버 데이터를 불러오지 못했어요 (${error}). 조금 있다가 다시 시도합니다.` : "불러오는 중이에요."}
+        {error ? `데이터를 불러오지 못함 (${error}) · 재시도 중` : "불러오는 중…"}
       </p>,
     );
   }
   const ordered = orderBots(bots);
   const bot = selectedId ? ordered.find((b) => b.id === selectedId) : ordered[0];
   if (!bot) {
-    return frame(<p className="py-24 text-[var(--slate)]">아직 동기화된 봇이 없어요.</p>);
+    return frame(<p className="py-24 text-[var(--slate)]">동기화된 봇 없음</p>);
   }
 
   const name = parseBotName(bot.bot_name);
@@ -71,7 +71,6 @@ export function LabView({
   const seen = lastCycle(points, bot.updated_at);
   const age = staleness(seen, now);
   const vs = versusBenchmark(bot);
-  const known = flowsKnown(bot);
   const days = points.length >= 2 ? Math.round((points[points.length - 1].ts - points[0].ts) / 86_400_000) : 0;
   const cashPct = bot.position_pct === null ? null : Math.max(0, 100 - bot.position_pct);
   const held = bot.holdings ? Object.keys(bot.holdings).length : 0;
@@ -99,7 +98,7 @@ export function LabView({
           <span aria-hidden className={cx("h-2 w-2 rounded-full",
             name.halted ? "bg-[var(--lab-critical)]" : age === "live" ? "bg-[var(--lab-good)]" : "bg-[var(--lab-warning)]")} />
           <span className={cx(name.halted ? "text-[var(--lab-critical)]" : age === "live" ? "text-[var(--ink)]" : "text-[var(--lab-warning)]")}>
-            {name.halted ? "멈춤" : age === "live" ? "거래 중" : "거래가 늦어지고 있어요"}
+            {name.halted ? `중지 · ${HALT_HELP[name.haltKind ?? ""] ?? name.haltKind ?? ""}` : age === "live" ? "거래 중" : "지연"}
           </span>
         </span>
         <span suppressHydrationWarning>마지막 거래 {fmtAgoKo(seen, now)}</span>
@@ -111,13 +110,7 @@ export function LabView({
 
       {error ? (
         <p role="status" className="mt-2 text-[14px] text-[var(--lab-warning)]">
-          새로고침이 안 돼서 {lastFetched ? <span suppressHydrationWarning>{fmtAgoKo(lastFetched, now)}</span> : "이전"} 데이터를 보여주고 있어요.
-        </p>
-      ) : null}
-
-      {name.halted ? (
-        <p role="alert" className="mt-6 rounded-[var(--radius-sm)] border-l-2 border-[var(--lab-critical)] bg-[color-mix(in_srgb,var(--lab-critical)_6%,transparent)] px-4 py-3 text-[var(--ink-body)]">
-          {HALT_HELP[name.haltKind ?? ""] ?? "거래가 멈춰 있어요. 보유 종목은 정리했고, 주기마다 다시 확인합니다."}
+          갱신 실패 · {lastFetched ? <span suppressHydrationWarning>{fmtAgoKo(lastFetched, now)}</span> : "이전"} 데이터
         </p>
       ) : null}
 
@@ -129,26 +122,20 @@ export function LabView({
           {vs ? <>{days}일 수익률 </> : <>누적 수익률 </>}
           <span className="lab-italic tnum text-[var(--primary)]">{minus(fmtPct(vs ? vs.bot : bot.pnl_pct, 1))}</span>
         </h1>
-        <div className="space-y-3 text-[16px] leading-[1.75] text-[var(--slate)]">
-          {vs ? (
-            <p>
-              같은 기간 {vs.label} 수익률은 <span className="tnum text-[var(--ink)]">{minus(fmtPct(vs.index, 1))}</span>였어요.
-              지수보다{" "}
-              <span className={cx("tnum whitespace-nowrap", signTone(vs.bot - vs.index))}>
-                {Math.abs(vs.bot - vs.index).toFixed(1)}%p {vs.bot >= vs.index ? "앞서" : "뒤처져"}
-              </span>{" "}
-              있습니다.
-            </p>
-          ) : (
-            <p>
-              원금 기준이에요.{" "}
-              {known ? "지수 데이터가 들어오면 같은 기간 지수랑 나란히 보여줍니다." : "입출금 기록이 들어오면 같은 기간 지수랑 비교해서 보여줍니다."}
-            </p>
-          )}
-          <p className="text-[14px]">
-            실제 돈으로 거래하고 있는 자동매매 봇이에요. 숫자는 거래 서버에서 몇 분마다 받아옵니다.
-          </p>
-        </div>
+        {vs ? (
+          <dl className="grid grid-cols-2 gap-6 lg:justify-self-end">
+            <div>
+              <dt className="text-[13px] text-[var(--slate)]">{vs.label} · 같은 기간</dt>
+              <dd className="tnum mt-1 text-[26px] font-medium tracking-[-0.02em] text-[var(--ink)]">{minus(fmtPct(vs.index, 1))}</dd>
+            </div>
+            <div>
+              <dt className="text-[13px] text-[var(--slate)]">지수 대비</dt>
+              <dd className={cx("tnum mt-1 text-[26px] font-medium tracking-[-0.02em]", signTone(vs.bot - vs.index))}>
+                {minus(`${vs.bot - vs.index > 0 ? "+" : ""}${(vs.bot - vs.index).toFixed(1)}%p`)}
+              </dd>
+            </div>
+          </dl>
+        ) : null}
       </header>
 
       {/* ── Figures ── */}
@@ -168,13 +155,6 @@ export function LabView({
             <h2 id="lab-return" className="lab-h2">
               {view === "return" ? <>수익률과 <span className="lab-italic text-[var(--primary)]">{bot.benchmark?.label ?? "index"}</span></> : "계좌 자산"}
             </h2>
-            <p className="mt-2 max-w-[620px] text-[var(--slate)]">
-              {view === "return"
-                ? known
-                  ? "입출금은 빼고, 하루하루 수익률을 이어 붙여서 계산했어요."
-                  : "아직 입출금 기록이 없어서 입금한 날도 수익처럼 보여요."
-                : "계좌 잔고 그대로라서 입금한 날은 그만큼 올라가요."}
-            </p>
           </div>
           <div role="group" aria-label="차트" className="flex gap-2">
             <button type="button" className="lab-toggle" aria-pressed={view === "return"} onClick={() => setView("return")}>
@@ -194,9 +174,6 @@ export function LabView({
       {/* ── Holdings ── */}
       <section className="mt-24" aria-labelledby="lab-holdings">
         <h2 id="lab-holdings" className="lab-h2">보유 종목</h2>
-        <p className="mt-2 text-[var(--slate)]">
-          {held}종목{cashPct === null ? "" : ` · 현금 ${Math.round(cashPct)}%`}. 종목을 누르면 90일 가격이랑 평단가를 볼 수 있어요.
-        </p>
         <div className="mt-8">
           <HoldingsTable holdings={bot.holdings} equity={bot.equity} currency={bot.currency} />
         </div>
@@ -221,8 +198,7 @@ export function LabView({
       </details>
 
       <p className="mt-8 max-w-[720px] text-[13px] leading-[1.7] text-[var(--slate)]">
-        투자 권유가 아니고, 지난 수익이 앞으로도 이어진다는 보장은 없어요. 실계좌(TOSS·REAL, KIS)와 모의
-        계좌(KIS-MOCK, SIM)는 따로 보여주고, 합쳐서 계산하지 않습니다.
+        투자 권유 아님 · 실계좌와 모의 계좌는 합산하지 않음
       </p>
     </>,
   );
