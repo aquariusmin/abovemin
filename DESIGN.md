@@ -335,6 +335,19 @@ Pill CTAs use 12–24px padding; the shop's add-to-cart control is a 40px circle
 
 ## The Lab diverges in structure, not in design
 
+**Since 2026-12 the bot pages are not a console.** `/lab` and `/lab/bot/[id]`
+render `LabView` in the renewal voice (`.lab-view` in `lab-console.css`): one
+page per bot, answer first — the bot's time-weighted return beside its index in
+a sans `h1` with the figure in italic Fraunces (`lab-fonts.ts`, Latin only,
+loaded by those pages alone) — then a hairline figure row, the return chart,
+the holdings, and operations folded into a `<details>`. No tracked mono caps;
+labels are plain Korean in 합니다체; figures stay tabular. Chart lines are
+identity (`palette.forest` for the bot, `mutedForeground` dashed for the index),
+never good/bad; signed figures carry `--lab-good` / `--lab-critical`, and the
+drawdown fill is `trend.down`. More bots add a switcher of `.lab-toggle` pills
+above the page, not a fleet table. Everything below now describes the
+owner-only `/lab/markets` console, which still uses `.lab-console`.
+
 `/lab` is an operations console for a fleet that trades real money. Its
 **structure** diverges — one continuous hairline grid instead of a deck of
 bordered cards, dense tables, tabular figures, glass chrome over opaque data, a

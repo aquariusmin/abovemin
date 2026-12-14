@@ -386,3 +386,22 @@ export function vsCost(h: Holding): number | null {
   if (!h.avg || h.mark === null || h.mark === undefined) return null;
   return (h.mark / h.avg - 1) * 100;
 }
+
+/** Korean relative time against an explicit `now`, so server HTML and hydration agree. */
+export function fmtAgoKo(then: number, now: number): string {
+  if (!Number.isFinite(then)) return "—";
+  const s = Math.max(0, Math.round((now - then) / 1000));
+  if (s < 60) return "방금";
+  if (s < 3600) return `${Math.round(s / 60)}분 전`;
+  if (s < 86400) return `${Math.round(s / 3600)}시간 전`;
+  return `${Math.round(s / 86400)}일 전`;
+}
+
+/** Real money first, then by size: the page leads with the account that matters. */
+export function orderBots(bots: FleetBot[]): FleetBot[] {
+  return [...bots].sort((a, b) => {
+    const ra = parseBotName(a.bot_name).real ? 0 : 1;
+    const rb = parseBotName(b.bot_name).real ? 0 : 1;
+    return ra - rb || (b.equity ?? 0) - (a.equity ?? 0);
+  });
+}
