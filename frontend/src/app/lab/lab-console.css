@@ -1,7 +1,9 @@
 /* Lab console. Every rule is scoped under .lab-console — unscoped rules leak to other pages. */
 /* Colours are validated against --surface; change it and re-run the dataviz validator. */
 
-.lab-console {
+/* Tokens shared by the console (/lab/markets) and the overview (/lab, .lab-view). */
+.lab-console,
+.lab-view {
   color-scheme: light;
 
   /* ── Planes ── */
@@ -33,7 +35,9 @@
   --lab-moss: var(--moss);              /* a FILL only, never type. */
 
   /* The categorical series lives in components/quant/theme.ts (Recharts needs JS). */
+}
 
+.lab-console {
   color: var(--lab-ink-1);
 
   /* Use the -stack vars: bare --font-body / --font-mono lack the Korean face. */
@@ -197,4 +201,63 @@
   .lab-console .pulse {
     animation: none;
   }
+}
+
+/* ── /lab overview: the site's renewal voice, not the console's ──────────────
+   Sans body, no tracked mono caps, no display type: a dashboard, so the
+   figures are the largest thing on the page. Figures stay tabular. */
+.lab-view {
+  color: var(--ink-body);
+  font-family: var(--font-body-stack, ui-sans-serif, system-ui, sans-serif);
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.lab-view .tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-view .lab-h2 {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.lab-view .lab-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  font-size: 14px;
+  color: var(--slate);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.lab-view .lab-toggle:hover {
+  border-color: var(--primary);
+  color: var(--ink);
+}
+.lab-view .lab-toggle[aria-pressed="true"],
+.lab-view .lab-toggle[aria-current="page"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.lab-view :focus-visible {
+  outline: 2px solid var(--fern);
+  outline-offset: 3px;
+}
+
+.lab-view details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.lab-view details > summary::-webkit-details-marker {
+  display: none;
 }

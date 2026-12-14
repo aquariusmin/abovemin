@@ -241,3 +241,23 @@ describe('versusBenchmark()', () => {
     expect(v?.index).toBeCloseTo(5);
   });
 });
+
+describe('orderBots() / fmtAgoKo()', () => {
+  it('실자금 봇을 먼저, 그다음 자산 순으로 둔다', async () => {
+    const { orderBots } = await import('@/lib/quant');
+    const bots = [
+      { id: 'mock-big', bot_name: 'SP500 / scanner [KIS-MOCK]', equity: 50_000 },
+      { id: 'real-small', bot_name: 'NASDAQ100 / scanner [TOSS·REAL]', equity: 2_000 },
+      { id: 'real-big', bot_name: 'KOSPI200 / scanner [TOSS·REAL]', equity: 3_000 },
+    ] as FleetBot[];
+    expect(orderBots(bots).map((b) => b.id)).toEqual(['real-big', 'real-small', 'mock-big']);
+  });
+
+  it('한국어 상대 시간', async () => {
+    const { fmtAgoKo } = await import('@/lib/quant');
+    const now = Date.parse('2026-12-15T00:00:00Z');
+    expect(fmtAgoKo(now - 30_000, now)).toBe('방금');
+    expect(fmtAgoKo(now - 5 * 60_000, now)).toBe('5분 전');
+    expect(fmtAgoKo(now - 3 * 86_400_000, now)).toBe('3일 전');
+  });
+});
