@@ -101,8 +101,8 @@ export const portfolioProjects: PortfolioProject[] = [
     number: "02",
     title: "Busan Station Dwell Conversion Analysis",
     category: "Public Data · Urban Policy",
-    period: "August 2026 (in progress)",
-    role: "Individual project · entry in preparation for the 2026 Big Data competition",
+    period: "August–September 2026",
+    role: "Individual project · entry to the 2026 Big Data competition",
     sourceUrl: "https://github.com/aquariusmin/busan-station-dwell",
     summary:
       "Estimated dwell, a variable absent from the source data, using only Busan metro tap-in and tap-out records, and identified stations where arrivals are high but people do not stay.",
@@ -152,7 +152,7 @@ export const portfolioProjects: PortfolioProject[] = [
     decisionValue:
       "Ranking stations by failed dwell conversion instead of raw ridership produces a different target list for commercial-district renewal budgets, and producing that list is the point of the analysis.",
     limitations: [
-      "The project is in progress ahead of a September 2026 submission, and current figures are first-round validation results.",
+      "The project was submitted to the competition in September 2026; the figures are first-round validation results.",
       "Commercial-establishment data and regression residual diagnostics are still outstanding, so stations undersupplied relative to dwell are not yet identified.",
       "The dwell measure is a proxy for rail-attributable presence and excludes arrivals by bus or car.",
       "Only 112 of 114 stations appear in the ridership data, so two stations are missing from the analysis.",
@@ -176,8 +176,8 @@ export const portfolioProjects: PortfolioProject[] = [
     number: "03",
     title: "Telecom Customer Churn Analysis",
     category: "Customer Analytics · Strategy",
-    period: "Summer 2025",
-    role: "Individual project · KW-Corporation university virtual-company program",
+    period: "June–July 2025",
+    role: "Individual analysis · Kwangwoon University summer internship (big data track) · KW-Corporation virtual company",
     sourceUrl: "https://github.com/aquariusmin/kw-corp-churn-strategy-analysis",
     summary:
       "Analyzed 7,043 telecom customer records and used explainable classification models to identify churn-risk segments and propose targeted retention actions.",
@@ -408,7 +408,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "The starting point was simple. Before asking whether a strategy was right, I had to be able to switch it on and off safely and watch it.",
       "In Fleet I tied the broker interface, bot state, settings, order history, and logs into one flow, controlled through FastAPI and a dashboard.",
       "The next question was whether the strategy had any edge at all. In tqt I redesigned the backtest so that results are reported only from walk-forward out-of-sample runs, never in-sample.",
-      "That meant the first thing I wrote down was that even the best strategy trailed buy-and-hold on CAGR. Bots now run on small real-money accounts as well as paper ones, with each account labelled on /lab, but no return is claimed.",
+      "That meant the first thing I wrote down was that even the best strategy trailed buy-and-hold on CAGR. After validating on paper accounts, the bots now also trade on real-money accounts, with each account labelled on /lab, but no return is claimed.",
     ],
     evidence: [
       "Daily-bar backtest over eight domestically listed global ETFs and two government-bond ETFs, 2011–2026",
@@ -436,7 +436,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         title: "Validate out-of-sample, on paper, then with real money",
         description:
-          "Reported performance only from a five-year train, two-year test walk-forward, validated operations first with paper trading that fills against the live order book, then added small real-money accounts alongside the paper ones.",
+          "Reported performance only from a five-year train, two-year test walk-forward, validated operations first with paper trading that fills against the live order book, then started trading on real-money accounts alongside the paper ones.",
       },
     ],
     insights: [
@@ -448,15 +448,15 @@ export const portfolioProjects: PortfolioProject[] = [
     decisionValue:
       "Instead of claiming returns, set out in numbers and operating controls the conditions under which a strategy may run and the signals that should switch it off.",
     limitations: [
-      "Real-money operation runs on small accounts alongside paper and mock accounts; this portfolio does not treat those live results as evidence of performance.",
+      "Real-money trading is at an early stage alongside paper and mock accounts; this portfolio does not treat those live results as evidence of performance.",
       "The backtest universe consists of currently listed instruments, so some survivorship bias remains.",
       "Most validated strategies lost money in 2022; this design does not defend a period where equities and long bonds fall together.",
       "Long-running uptime, order-failure handling, and restart scenarios remain separate operating concerns.",
     ],
     notClaimed: [
-      "Does not claim returns or win rate. Results from the small real-money accounts are not presented as a track record.",
+      "Does not claim returns or win rate. Results from the real-money accounts are not presented as a track record.",
       "Does not claim the strategy has an edge. The best variant still trailed buy-and-hold on CAGR.",
-      "Does not claim a production service. It is a personal project running bots on small real-money accounts and on paper and mock accounts.",
+      "Does not claim a production service. It is a personal project trading on real-money accounts and on paper and mock accounts.",
     ],
     suggestedVisuals: [
       "In-sample versus out-of-sample walk-forward comparison",
@@ -465,7 +465,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Anonymised dashboard that labels real-money and paper accounts separately",
     ],
     caution:
-      "Runs on paper and mock accounts and on small real-money accounts, labelled bot by bot on /lab. Backtest figures are simulations on historical data, not a live record, and claim no return, win rate, or capital growth.",
+      "Trades on paper and mock accounts and on real-money accounts, labelled bot by bot on /lab. Backtest figures are simulations on historical data, not a live record, and claim no return, win rate, or capital growth.",
   },
   {
     slug: "financial-ai-model-study",

@@ -22,8 +22,8 @@ export const portfolioEvidenceOverview = [
     title: "Busan Station Dwell Conversion Analysis",
     status: "verified" as const,
     summary: {
-      en: "Dwell times and station typology are recomputed from the processed KPI table; the study itself is still in progress.",
-      ko: "체류시간과 역 유형 분류는 처리된 KPI 테이블에서 다시 계산했으며, 연구 자체는 아직 진행 중입니다.",
+      en: "Dwell times and station typology are recomputed from the processed KPI table; the study was submitted to the competition in September 2026.",
+      ko: "체류시간과 역 유형 분류는 처리된 KPI 테이블에서 다시 계산했으며, 연구는 2026년 9월 대회에 제출했습니다.",
     },
   },
   {
@@ -112,8 +112,8 @@ export const portfolioEvidenceHighlights = [
       ko: "승하차 기록으로 체류시간을 추정했습니다. 처음 계산에서 음수가 나온 원인을 찾아 기준점을 보정했습니다.",
     },
     caution: {
-      en: "In-progress work ahead of a September 2026 submission; dwell is estimated from gate records, not measured mobility data.",
-      ko: "2026년 9월 제출을 앞둔 진행 중 과제이며, 체류는 개찰 기록에서 추정한 값입니다.",
+      en: "Submitted to the competition in September 2026; dwell is estimated from gate records, not measured mobility data.",
+      ko: "2026년 9월 대회에 제출한 과제이며, 체류는 개찰 기록에서 추정한 값입니다.",
     },
   },
   {
@@ -160,8 +160,8 @@ export const portfolioEvidenceHighlights = [
       ko: "브로커 추상화와 운영 제어, 그리고 인샘플 성과를 보고하지 않겠다는 검증 규칙을 함께 보여줍니다.",
     },
     caution: {
-      en: "Runs on paper and small real-money accounts, labelled on /lab; backtests are historical simulations, not a real-money record.",
-      ko: "모의 계좌와 소액 실계좌를 함께 운용하며(/lab에 구분 표시), 백테스트는 과거 데이터 시뮬레이션이지 실거래 기록이 아닙니다.",
+      en: "Trades on paper and real-money accounts, labelled on /lab; backtests are historical simulations, not a real-money record.",
+      ko: "모의 계좌와 실제 계좌로 함께 거래하며(/lab에 구분 표시), 백테스트는 과거 데이터 시뮬레이션이지 실거래 기록이 아닙니다.",
     },
   },
 ];
@@ -195,7 +195,7 @@ export const portfolioCardChips: Record<string, LocalizedText[]> = {
   "quant-trading-fleet": [
     { en: "Walk-forward OOS", ko: "walk-forward 검증" },
     { en: "Measured costs", ko: "실측 비용 반영" },
-    { en: "Paper + small real accounts", ko: "모의·소액 실계좌" },
+    { en: "Paper + real-money accounts", ko: "모의 계좌·실거래" },
   ],
   "financial-ai-model-study": [
     { en: "4 assignments", ko: "4개 과제" },
