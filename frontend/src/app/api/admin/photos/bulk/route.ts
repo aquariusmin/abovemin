@@ -92,7 +92,7 @@ async function updateOrDelete(
       .filter(album => album.cover && doomedIds.has(publicIdFromUrl(album.cover as string)))
       .map(album => album.title as string);
 
-    // Cloudinary 원본은 지우지 않는다. 정리는 설정 탭의 "쓰이지 않는 원본"에서 한다.
+    // Cloudinary 원본은 지우지 않는다. 정리는 도구 탭의 "쓰이지 않는 원본"에서 한다.
     return NextResponse.json({ ok: true, updated: data?.length ?? 0, coversLost });
   }
 

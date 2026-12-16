@@ -55,7 +55,6 @@ export default function PlacesEditor({ reloadKey }: { reloadKey: number }) {
   return (
     <section className={`${PANEL_CLASS} space-y-5 p-5 md:p-6`}>
       <SectionHeader
-        eyebrow="지도"
         title="장소 좌표"
         description={
           <>

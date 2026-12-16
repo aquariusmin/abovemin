@@ -4,7 +4,6 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { UNAUTHORIZED_EVENT } from '@/lib/admin/client';
 import { tabKeyTarget } from '@/lib/admin/tab-keys';
-import { BTN_SM } from './adminStyles';
 import AdminLogin, { SessionExpiredDialog } from './AdminLogin';
 import { useConfirm } from './AdminUi';
 import { SessionEpochContext } from './SessionRetry';
@@ -16,16 +15,22 @@ import ShopTab from './ShopTab';
 import OrdersTab from './OrdersTab';
 import SettingsTab from './SettingsTab';
 import NotesTab from './NotesTab';
+import ToolsTab from './ToolsTab';
 
 export const ADMIN_TABS = [
   { id: 'overview', label: '개요' },
-  { id: 'archive', label: '아카이브' },
+  { id: 'archive', label: '사진' },
   { id: 'albums', label: '앨범' },
   { id: 'shop', label: '샵' },
   { id: 'orders', label: '주문' },
   { id: 'notes', label: '노트' },
   { id: 'settings', label: '설정' },
+  // 평소엔 안 쓰는 정리·보정 도구. 사이드바 아래쪽에 따로 둔다.
+  { id: 'tools', label: '도구' },
 ] as const;
+
+/** 이 탭부터 사이드바 아래 묶음(설정·도구). */
+const SECONDARY_FROM: AdminTab = 'settings';
 
 export type AdminTab = (typeof ADMIN_TABS)[number]['id'];
 
@@ -96,17 +101,26 @@ export default function AdminApp() {
     };
   }, []);
 
-  // 내비 높이는 유동이라 직접 잰다. /admin엔 내비가 없으니 기본값 0(64면 탭 바 위에 빈 띠).
-  const [navOffset, setNavOffset] = useState(0);
+  // 사이드바의 "주문" 옆 숫자: 입금 대기 + 준비 중. 탭을 옮길 때마다 다시 센다(주문 탭에서 처리하면 줄어든다).
+  const [ordersTodo, setOrdersTodo] = useState(0);
   useEffect(() => {
-    const nav = Array.from(document.querySelectorAll('nav')).find(
-      el => getComputedStyle(el).position === 'fixed',
-    );
-    if (!nav) return;
-    const observer = new ResizeObserver(() => setNavOffset(Math.round(nav.getBoundingClientRect().bottom)));
-    observer.observe(nav);
-    return () => observer.disconnect();
-  }, [authed]);
+    if (!authed) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/admin/overview', { cache: 'no-store' });
+        if (!res.ok) return;
+        const body = (await res.json()) as { counts?: { ordersByStatus?: Record<string, number> } };
+        const by = body.counts?.ordersByStatus ?? {};
+        if (!cancelled) setOrdersTodo((by.pending ?? 0) + (by.confirmed ?? 0));
+      } catch {
+        // 숫자는 덤이다 — 못 읽으면 표시하지 않는다.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [authed, tab]);
 
   // 401이면 대시보드를 언마운트하지 않고 위에 로그인을 띄운다 — 쓰던 초안을 지킨다.
   useEffect(() => {
@@ -141,11 +155,28 @@ export default function AdminApp() {
 
   const nav: AdminNav = { tab, params: new URLSearchParams(searchParams.toString()), go };
 
+  const siteLinks = (
+    <>
+      {/* next/link가 아닌 <a>: 전체 이동이어야 초안이 있을 때 beforeunload 경고가 뜬다. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      <a href="/" className="rounded-md px-3 py-1.5 text-[13px] text-slate transition-colors hover:bg-muted/60 hover:text-ink">
+        사이트로
+      </a>
+      <button
+        type="button"
+        onClick={logout}
+        className="rounded-md px-3 py-1.5 text-left text-[13px] text-slate transition-colors hover:bg-muted/60 hover:text-ink"
+      >
+        로그아웃
+      </button>
+    </>
+  );
+
   return (
     <UnsavedGuardProvider registry={unsaved}>
       <SessionEpochContext.Provider value={sessionEpoch}>
         <AdminNavContext.Provider value={nav}>
-          <main className="min-h-screen bg-canvas pb-24">
+          <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]">
             {confirmDialog}
             {sessionExpired && (
               <SessionExpiredDialog
@@ -156,32 +187,20 @@ export default function AdminApp() {
                 onDismiss={() => setSessionExpired(false)}
               />
             )}
-            <header className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 md:px-10 md:pt-12">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div className="space-y-2">
-                  <p className="eyebrow eyebrow-marked text-muted-foreground">phorage studio</p>
-                  <h1 className="font-serif text-3xl font-medium tracking-tight text-ink md:text-4xl">관리</h1>
-                </div>
-                <div className="flex items-center gap-2">
-                  {/* next/link가 아닌 <a>: 전체 이동이어야 초안이 있을 때 beforeunload 경고가 뜬다. */}
-                  {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-                  <a href="/" className={`btn-ghost ${BTN_SM} text-slate`}>
-                    사이트로
-                  </a>
-                  <button type="button" onClick={logout} className={`btn-ghost ${BTN_SM} text-slate`}>
-                    로그아웃
-                  </button>
-                </div>
-              </div>
-              <hr className="rule-accent mt-6" />
-            </header>
 
-            {/* 줄바꿈 대신 가로 스크롤 — 탭 바 높이가 폭마다 달라지면 아래 내용이 튄다. */}
-            <div className="sticky z-30 border-b border-border bg-canvas/95 backdrop-blur" style={{ top: navOffset }}>
+            {/* 큰 화면: 왼쪽 사이드바. 작은 화면: 위에 붙는 막대(이름 줄 + 가로로 넘기는 메뉴). 메뉴는 하나다. */}
+            <aside className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r lg:bg-card lg:px-3 lg:py-6 lg:backdrop-blur-none">
+              <div className="flex h-12 items-center justify-between px-4 lg:mb-6 lg:block lg:h-auto lg:px-3">
+                <p className="font-serif text-xl font-medium tracking-tight text-forest">
+                  phorage <span className="ml-1 align-middle text-[12px] font-normal tracking-normal text-muted-foreground [font-family:var(--font-body-stack)]">관리</span>
+                </p>
+                <div className="flex items-center gap-1 lg:hidden">{siteLinks}</div>
+              </div>
+
               <div
                 role="tablist"
                 aria-label="관리 메뉴"
-                className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-2 [scrollbar-width:none] sm:px-4 md:px-8"
+                className="flex gap-1 overflow-x-auto px-3 pb-2 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
                 onKeyDown={event => {
                   const index = ADMIN_TABS.findIndex(item => item.id === tab);
                   const next = tabKeyTarget(event.key, index, ADMIN_TABS.length);
@@ -194,6 +213,7 @@ export default function AdminApp() {
               >
                 {ADMIN_TABS.map(item => {
                   const active = item.id === tab;
+                  const count = item.id === 'orders' ? ordersTodo : 0;
                   return (
                     <button
                       key={item.id}
@@ -205,45 +225,56 @@ export default function AdminApp() {
                       aria-controls={visited.has(item.id) ? `admin-panel-${item.id}` : undefined}
                       tabIndex={active ? 0 : -1}
                       onClick={() => go(item.id)}
-                      className={`relative shrink-0 px-3 py-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm md:px-4 ${
-                        active ? 'text-forest' : 'text-slate hover:text-ink'
-                      }`}
+                      className={`flex shrink-0 items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                        item.id === SECONDARY_FROM ? 'lg:mt-6' : ''
+                      } ${active ? 'bg-muted font-medium text-ink' : 'text-slate hover:bg-muted/60 hover:text-ink'}`}
                     >
                       {item.label}
-                      <span
-                        aria-hidden
-                        className={`absolute inset-x-3 bottom-0 h-[3px] rounded-full bg-moss transition-opacity md:inset-x-4 ${
-                          active ? 'opacity-100' : 'opacity-0'
-                        }`}
-                      />
+                      {count > 0 && (
+                        <span className="min-w-5 rounded-full bg-brick/10 px-1.5 text-center text-[11px] font-medium tabular-nums text-brick">
+                          {count}
+                          <span className="sr-only">건 처리 대기</span>
+                        </span>
+                      )}
                     </button>
                   );
                 })}
               </div>
-            </div>
 
-            <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 md:px-10 md:pt-10">
-              {ADMIN_TABS.map(item =>
-                visited.has(item.id) ? (
-                  <section
-                    key={item.id}
-                    id={`admin-panel-${item.id}`}
-                    role="tabpanel"
-                    aria-labelledby={`admin-tab-${item.id}`}
-                    hidden={item.id !== tab}
-                  >
-                    {item.id === 'overview' && <OverviewTab active={tab === 'overview'} />}
-                    {item.id === 'archive' && <ArchiveTab />}
-                    {item.id === 'albums' && <AlbumsTab active={tab === 'albums'} />}
-                    {item.id === 'shop' && <ShopTab />}
-                    {item.id === 'orders' && <OrdersTab />}
-                    {item.id === 'notes' && <NotesTab active={tab === 'notes'} />}
-                    {item.id === 'settings' && <SettingsTab />}
-                  </section>
-                ) : null,
-              )}
-            </div>
-          </main>
+              <div className="mt-auto hidden flex-col gap-1 border-t border-border pt-4 lg:flex">{siteLinks}</div>
+            </aside>
+
+            <main className="min-w-0 pb-24">
+              <header className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 md:px-10 lg:pt-10">
+                <h1 className="text-xl font-semibold tracking-tight text-ink md:text-2xl">
+                  {ADMIN_TABS.find(item => item.id === tab)?.label}
+                </h1>
+              </header>
+
+              <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 md:px-10">
+                {ADMIN_TABS.map(item =>
+                  visited.has(item.id) ? (
+                    <section
+                      key={item.id}
+                      id={`admin-panel-${item.id}`}
+                      role="tabpanel"
+                      aria-labelledby={`admin-tab-${item.id}`}
+                      hidden={item.id !== tab}
+                    >
+                      {item.id === 'overview' && <OverviewTab active={tab === 'overview'} />}
+                      {item.id === 'archive' && <ArchiveTab />}
+                      {item.id === 'albums' && <AlbumsTab active={tab === 'albums'} />}
+                      {item.id === 'shop' && <ShopTab />}
+                      {item.id === 'orders' && <OrdersTab />}
+                      {item.id === 'notes' && <NotesTab active={tab === 'notes'} />}
+                      {item.id === 'settings' && <SettingsTab />}
+                      {item.id === 'tools' && <ToolsTab active={tab === 'tools'} />}
+                    </section>
+                  ) : null,
+                )}
+              </div>
+            </main>
+          </div>
         </AdminNavContext.Provider>
       </SessionEpochContext.Provider>
     </UnsavedGuardProvider>

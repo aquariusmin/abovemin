@@ -4,6 +4,8 @@ import {
   findLocationVariants,
   isPlaceholderText,
   issueCount,
+  contentIssueCount,
+  maintenanceIssueCount,
   locationKey,
   runDataChecks,
   type CheckAlbum,
@@ -114,6 +116,8 @@ describe('runDataChecks', () => {
   it('장소 표기 묶음과 전체 개수', () => {
     expect(report.locationVariants.map(g => g.key)).toEqual(['서울']);
     expect(issueCount(report)).toBe(2 + 1 + 2 + 3 + 1 + 1);
+    // 이 픽스처에는 보정거리가 없다 — 전부 개요에 뜨는 항목이다.
+    expect(contentIssueCount(report) + maintenanceIssueCount(report)).toBe(issueCount(report));
   });
 
   it('같은 파일이 두 앨범에 올라가 둘 다 커버로 쓰면 양쪽을 표시한다', () => {

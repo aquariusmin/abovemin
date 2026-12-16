@@ -22,13 +22,20 @@ import {
   CHECKBOX_CLASS,
   CHIP_KO,
   FILTER_CHIP_CLASS,
-  ICON_BTN_CLASS,
   INPUT_COMPACT,
   MESSAGE_CLASS,
   PANEL_CLASS,
 } from './adminStyles';
 
 export type PhotoFilter = 'all' | 'untitled' | 'nolocation' | 'hidden' | 'yearmismatch' | 'lowres' | 'noexif' | 'gps';
+
+/** 줄 안의 작은 ↑/↓(24px — 줄 높이를 지키려고 `ICON_BTN_CLASS`보다 작다). */
+const ROW_ICON_BTN =
+  'inline-flex h-6 w-6 items-center justify-center rounded text-[13px] text-slate transition-colors hover:bg-muted hover:text-ink ' +
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-25 disabled:pointer-events-none';
+
+/** 줄 안의 입력칸: 테두리를 낮춰 표처럼 읽히게 하고, 포커스 때만 또렷하게. */
+const ROW_INPUT = 'field-input h-9 px-2.5 py-1.5 text-[13px]';
 
 const CHECK_FILTERS: ReadonlySet<PhotoFilter> = new Set(['yearmismatch', 'lowres', 'noexif', 'gps']);
 
@@ -388,7 +395,6 @@ export default function PhotoManager({ albumSlug, albums, filter, onFilterChange
     <section className={`${PANEL_CLASS} space-y-5 p-5 md:p-6`} aria-labelledby="photo-manager-title">
       {dialog}
       <SectionHeader
-        eyebrow="이 앨범의 사진"
         title={`${albums.find(a => a.slug === albumSlug)?.title ?? albumSlug} · ${photos.length}장`}
         actions={
           <>
@@ -505,7 +511,8 @@ export default function PhotoManager({ albumSlug, albums, filter, onFilterChange
           })}
         </ul>
       ) : (
-        <ul className="space-y-3">
+        // 한 줄에 한 장: 선택 · 순서 · 썸네일 · 제목/장소/연도 · 동작. 카드 대신 한 판 안의 줄.
+        <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
           {visible.map(id => {
             const photo = byId.get(id)!;
             const index = order.indexOf(id);
@@ -514,115 +521,113 @@ export default function PhotoManager({ albumSlug, albums, filter, onFilterChange
             const message = rowMessage?.id === id ? rowMessage : null;
             const rowBusy = busy === `row:${id}`;
             const label = photo.title || '제목 없는 사진';
+            const note = message ? null : checkNote(photo, filter);
 
             return (
               <li
                 key={id}
                 onDragOver={e => { if (dragId !== null) { e.preventDefault(); setOverId(id); } }}
                 onDrop={e => { e.preventDefault(); drop(id); }}
-                className={`flex items-start gap-3 rounded-lg border bg-card p-3 transition-colors ${
-                  selected.has(id) ? 'border-forest/50 bg-moss-wash/40' : 'border-border'
-                } ${overId === id && dragId !== id ? 'ring-2 ring-fern' : ''} ${dragId === id ? 'opacity-40' : ''}`}
+                className={`flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 transition-colors ${
+                  selected.has(id) ? 'bg-moss-wash/50' : dirty ? 'bg-muted/40' : ''
+                } ${overId === id && dragId !== id ? 'shadow-[inset_0_2px_0_var(--fern)]' : ''} ${dragId === id ? 'opacity-40' : ''}`}
               >
-                <div className="flex shrink-0 flex-col items-center gap-1.5 pt-1">
-                  <input
-                    type="checkbox"
-                    className={CHECKBOX_CLASS}
-                    checked={selected.has(id)}
-                    // onChange는 shift 여부를 모른다 — 클릭에서 판단하고 체크 상태는 `selected`가 정한다.
-                    onChange={() => undefined}
-                    onClick={e => toggle(id, e.shiftKey)}
-                    aria-label={`${label} 선택`}
-                  />
-                  <span
-                    draggable={canReorder}
-                    onDragStart={e => { e.dataTransfer.effectAllowed = 'move'; setDragId(id); }}
-                    onDragEnd={() => { setDragId(null); setOverId(null); }}
-                    aria-hidden
-                    title={canReorder ? '끌어서 순서 바꾸기' : '순서는 “전체” 보기에서 바꿉니다'}
-                    className={`select-none px-1 text-lg leading-none text-muted-foreground ${canReorder ? 'cursor-grab active:cursor-grabbing' : 'opacity-30'}`}
-                  >
-                    ⠿
-                  </span>
-                </div>
-
-                <div className="flex shrink-0 flex-col items-center gap-1">
-                  <button type="button" onClick={() => move(id, -1)} disabled={index === 0 || !canReorder} aria-label={`${label} 위로 이동`} className={ICON_BTN_CLASS}>
+                <input
+                  type="checkbox"
+                  className={CHECKBOX_CLASS}
+                  checked={selected.has(id)}
+                  // onChange는 shift 여부를 모른다 — 클릭에서 판단하고 체크 상태는 `selected`가 정한다.
+                  onChange={() => undefined}
+                  onClick={e => toggle(id, e.shiftKey)}
+                  aria-label={`${label} 선택`}
+                />
+                <span
+                  draggable={canReorder}
+                  onDragStart={e => { e.dataTransfer.effectAllowed = 'move'; setDragId(id); }}
+                  onDragEnd={() => { setDragId(null); setOverId(null); }}
+                  aria-hidden
+                  title={canReorder ? '끌어서 순서 바꾸기' : '순서는 “전체” 보기에서 바꿉니다'}
+                  className={`select-none text-base leading-none text-muted-foreground ${canReorder ? 'cursor-grab active:cursor-grabbing' : 'opacity-30'}`}
+                >
+                  ⠿
+                </span>
+                {/* 끌기가 안 되는 터치·키보드용. */}
+                <span className="flex items-center gap-0.5">
+                  <button type="button" onClick={() => move(id, -1)} disabled={index === 0 || !canReorder} aria-label={`${label} 위로 이동`} className={ROW_ICON_BTN}>
                     ↑
                   </button>
-                  <span className="font-mono text-[11px] tabular-nums text-muted-foreground">{index + 1}</span>
-                  <button type="button" onClick={() => move(id, 1)} disabled={index === order.length - 1 || !canReorder} aria-label={`${label} 아래로 이동`} className={ICON_BTN_CLASS}>
+                  <span className="w-5 text-center font-mono text-[11px] tabular-nums text-muted-foreground">{index + 1}</span>
+                  <button type="button" onClick={() => move(id, 1)} disabled={index === order.length - 1 || !canReorder} aria-label={`${label} 아래로 이동`} className={ROW_ICON_BTN}>
                     ↓
                   </button>
-                </div>
+                </span>
 
                 <span className="relative shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={cloudinary(photo.src, { width: 200 })}
+                    src={cloudinary(photo.src, { width: 120 })}
                     alt=""
                     loading="lazy"
                     draggable={false}
-                    className={`h-20 w-20 rounded-md bg-surface object-cover ${photo.hidden ? 'opacity-40' : ''}`}
+                    className={`h-12 w-12 rounded bg-surface object-cover ${photo.hidden ? 'opacity-40' : ''}`}
                   />
-                  {photo.hidden && <span className={`badge-solid absolute bottom-1 left-1 px-2 ${CHIP_KO}`}>숨김</span>}
+                  {photo.hidden && <span className="absolute inset-x-0 bottom-0 rounded-b bg-forest-black/70 text-center text-[10px] text-cream">숨김</span>}
                 </span>
 
-                <div className="min-w-0 flex-1 space-y-2">
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-[2fr_1.5fr_0.8fr]">
-                    <input
-                      className={INPUT_COMPACT}
-                      aria-label={`${label} 제목`}
-                      aria-invalid={isPlaceholderText(draft.title)}
-                      placeholder="제목"
-                      value={draft.title}
-                      onChange={e => updateDraft(id, { title: e.target.value })}
-                    />
-                    <input
-                      className={INPUT_COMPACT}
-                      aria-label={`${label} 장소`}
-                      placeholder="장소"
-                      value={draft.location}
-                      onChange={e => updateDraft(id, { location: e.target.value })}
-                    />
-                    <input
-                      className={INPUT_COMPACT}
-                      aria-label={`${label} 연도`}
-                      inputMode="numeric"
-                      placeholder="연도"
-                      value={draft.year}
-                      onChange={e => updateDraft(id, { year: e.target.value })}
-                    />
-                  </div>
-                  <div className="flex flex-wrap items-center justify-end gap-1.5">
-                    {message ? (
-                      <span className={`mr-auto ${MESSAGE_CLASS[message.tone]}`}>{message.text}</span>
-                    ) : (
-                      checkNote(photo, filter) && (
-                        <span className="mr-auto text-[12px] tabular-nums text-brick">{checkNote(photo, filter)}</span>
-                      )
-                    )}
-                    {dirty && (
+                <div className="order-last grid min-w-0 flex-1 basis-full grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_4.5rem] gap-1.5 sm:order-none sm:basis-auto">
+                  <input
+                    className={ROW_INPUT}
+                    aria-label={`${label} 제목`}
+                    aria-invalid={isPlaceholderText(draft.title)}
+                    placeholder="제목"
+                    value={draft.title}
+                    onChange={e => updateDraft(id, { title: e.target.value })}
+                  />
+                  <input
+                    className={ROW_INPUT}
+                    aria-label={`${label} 장소`}
+                    placeholder="장소"
+                    value={draft.location}
+                    onChange={e => updateDraft(id, { location: e.target.value })}
+                  />
+                  <input
+                    className={ROW_INPUT}
+                    aria-label={`${label} 연도`}
+                    inputMode="numeric"
+                    placeholder="연도"
+                    value={draft.year}
+                    onChange={e => updateDraft(id, { year: e.target.value })}
+                  />
+                  {(message || note) && (
+                    <span className={`col-span-3 ${message ? MESSAGE_CLASS[message.tone] : 'text-[12px] tabular-nums text-brick'}`}>
+                      {message?.text ?? note}
+                    </span>
+                  )}
+                </div>
+
+                <div className="ml-auto flex items-center [&>button]:px-2 sm:[&>button]:px-3">
+                  {dirty && (
+                    <>
                       <button type="button" onClick={() => updateDraft(id, toDraft(photo))} disabled={rowBusy} className={`btn-ghost ${BTN_SM} text-slate`}>
                         되돌리기
                       </button>
-                    )}
-                    <button type="button" onClick={() => void saveRow(photo)} disabled={!dirty || busy !== null} className={`btn-outline ${BTN_SM}`}>
-                      {rowBusy && dirty ? '…' : '저장'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void toggleHidden(photo)}
-                      disabled={busy !== null || migrationPending}
-                      aria-pressed={photo.hidden === true}
-                      className={`btn-ghost ${BTN_SM} text-slate`}
-                    >
-                      {photo.hidden ? '보이기' : '숨기기'}
-                    </button>
-                    <button type="button" onClick={() => void removeOne(photo)} disabled={busy !== null} className={`btn-ghost ${BTN_SM} text-slate hover:text-brick`}>
-                      삭제
-                    </button>
-                  </div>
+                      <button type="button" onClick={() => void saveRow(photo)} disabled={busy !== null} className={`btn-primary ${BTN_SM}`}>
+                        {rowBusy ? '저장 중…' : '저장'}
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => void toggleHidden(photo)}
+                    disabled={busy !== null || migrationPending}
+                    aria-pressed={photo.hidden === true}
+                    className={`btn-ghost ${BTN_SM} text-slate`}
+                  >
+                    {photo.hidden ? '보이기' : '숨기기'}
+                  </button>
+                  <button type="button" onClick={() => void removeOne(photo)} disabled={busy !== null} className={`btn-ghost ${BTN_SM} text-slate hover:text-brick`}>
+                    삭제
+                  </button>
                 </div>
               </li>
             );
@@ -674,7 +679,7 @@ export default function PhotoManager({ albumSlug, albums, filter, onFilterChange
 
       {photos.length > 0 && (
         <p className="text-[12px] text-muted-foreground">
-          순서는 끌어 놓거나 ↑↓로 바꾼 뒤 &ldquo;순서 저장&rdquo;을 누릅니다. 삭제해도 Cloudinary 원본은 남고, 설정 탭에서 정리합니다.
+          순서는 끌어 놓거나 ↑↓로 바꾼 뒤 &ldquo;순서 저장&rdquo;을 누릅니다. 삭제해도 Cloudinary 원본은 남고, 도구 탭에서 정리합니다.
         </p>
       )}
     </section>

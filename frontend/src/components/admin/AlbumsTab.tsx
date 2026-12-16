@@ -140,7 +140,6 @@ export default function AlbumsTab({ active }: { active: boolean }) {
     <div className="space-y-8">
       {dialog}
       <SectionHeader
-        eyebrow="앨범"
         title={`앨범 ${albums.length}개`}
         description="순서는 /archive에 보이는 순서입니다. 비공개 앨범은 목록과 검색에서 빠지고, 주소로도 열리지 않습니다."
         actions={

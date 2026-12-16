@@ -209,7 +209,7 @@ export async function PATCH(request: Request) {
   return NextResponse.json({ ok: true, product: result.data, migrationPending });
 }
 
-// 상품 행만 지운다. Cloudinary 이미지는 설정 탭의 "쓰이지 않는 원본"에서 정리한다.
+// 상품 행만 지운다. Cloudinary 이미지는 도구 탭의 "쓰이지 않는 원본"에서 정리한다.
 export async function DELETE(request: Request) {
   const denied = await guardMutation(request);
   if (denied) return denied;

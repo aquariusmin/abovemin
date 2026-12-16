@@ -3,10 +3,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { adminFetch } from '@/lib/admin/client';
 import { useAdminNav } from './AdminApp';
-import { SectionHeader } from './AdminUi';
 import PhotoUploadPanel from './PhotoUploadPanel';
 import PhotoManager, { type PhotoFilter } from './PhotoManager';
-import LocationRename from './LocationRename';
 import { INPUT_CLASS, LABEL_CLASS, PANEL_CLASS } from './adminStyles';
 import { useRetryAfterRelogin } from './SessionRetry';
 
@@ -29,8 +27,6 @@ export default function ArchiveTab() {
   const { params } = useAdminNav();
   const albumParam = params.get('album');
   const filterParam = params.get('filter');
-  const renameParam = params.get('rename');
-  const renameToParam = params.get('to');
 
   const [albums, setAlbums] = useState<AlbumOption[]>([]);
   const [albumSlug, setAlbumSlug] = useState(albumParam ?? '');
@@ -82,12 +78,6 @@ export default function ArchiveTab() {
 
   return (
     <div className="space-y-8">
-      <SectionHeader
-        eyebrow="아카이브"
-        title="사진 업로드 & 정리"
-        description="앨범을 고르고 사진을 올리거나, 이미 올라간 사진의 정보·순서·공개 여부를 한 번에 고칩니다."
-      />
-
       <div className={`${PANEL_CLASS} space-y-5 p-5 md:p-6`}>
         <div className="max-w-sm">
           <label htmlFor="photo-album" className={LABEL_CLASS}>앨범</label>
@@ -129,12 +119,6 @@ export default function ArchiveTab() {
         onChanged={refreshAlbums}
       />
 
-      <LocationRename
-        key={`${renameParam}|${renameToParam}`}
-        initialFrom={renameParam ?? ''}
-        initialTo={renameToParam ?? ''}
-        onRenamed={handleSaved}
-      />
     </div>
   );
 }
