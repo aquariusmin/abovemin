@@ -632,6 +632,14 @@ body {
   );
 }
 
+/* A print hung on the wall: square corners, a soft contact shadow below.
+   Exhibition surfaces (home entrance, archive rooms) only. */
+.shadow-hung {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--forest-black) 10%, transparent),
+    0 28px 48px -28px color-mix(in srgb, var(--forest-black) 45%, transparent);
+}
+
 /* Inline SVG: no request, safe under a strict CSP. */
 .texture-grain {
   position: relative;

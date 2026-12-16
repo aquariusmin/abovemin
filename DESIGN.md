@@ -153,7 +153,8 @@ Two things CSS cannot decide, so the markup does:
 ### Grid & Container
 
 - Nav is a three-zone flex: wordmark centre, links right, and an empty left zone that still reserves width so the centring holds (hamburger below `lg`). Labels, wordmark, and gaps are fluid — 11→14px between 1024 and ~1600, because five labels plus the wordmark only just fit at `lg` and look undersized on a wide monitor.
-- Home hero is a single photographic stage — one full-width frame with the eyebrow, headline, subtitle, and CTAs laid over its lower band.
+- **Home is the entrance to an exhibition**, not a feed. It holds one hung photograph, the exhibition title (the admin `hero_title`), the subtitle, the year span, and one text link inside. Under that is a numbered list of rooms (one per album, with its years), and a one-line art-shop note when something is for sale. There are no photo strips, counts, "recent/new/on this day" sections, eyebrows or pill CTAs.
+- **`/archive` is the hall of rooms.** Each album is one room: its cover hung at its own ratio (≤72svh), with a centred wall label underneath (numeral, title, `2017 – 2026 · 45점`). The search tools (year, place, camera, map) live on `/archive/all`. The bottom of `/archive` links to it and to the timeline in plain text.
 - Card grids run 4 columns at `lg`, 2 at `sm`, 1 below.
 - Photo surfaces (Archive, Shop) use CSS multi-column masonry with `break-inside-avoid`.
 
@@ -171,7 +172,7 @@ Mostly flat. Depth comes from surface alternation, cool borders, and hover lift.
 | Bordered | 1px `--border` + `shadow-xs` | Cards, inputs, outline buttons |
 | Hover lift | `translateY(-2px to -4px)` + tinted forest shadow | Interactive cards, pill CTAs |
 | Media | Cream matting around a rounded image | Product and album cards |
-| Photographic stage | Frame cut to the photo's own ratio, scrim ramp over the lower band | Home hero |
+| Hung print | Square corners, `.shadow-hung` contact shadow, no scrim or overlaid text | Home entrance photo, `/archive` room covers |
 | Band | Cream, moss-wash, forest-deep, or forest-black full-bleed | Chapter breaks, CTAs, footer |
 
 ## Shapes
@@ -194,7 +195,7 @@ Buttons and chips are true pills — the one place the system diverges from shad
 
 ### Image Treatment
 
-Images sit as rounded cards, not background fills. Album covers carry a slate-black scrim (not neutral black) so overlaid text keeps the palette's tint.
+Images sit as rounded cards, not background fills. The exception is the exhibition surfaces (home entrance, `/archive` rooms): there a photo is a hung print, with square corners and its caption below it, never laid over it. Album covers carry a slate-black scrim (not neutral black) so overlaid text keeps the palette's tint.
 
 **Nothing on this site is cropped to fit a frame — the frame accommodates the photograph.** `cloudinary()` deliberately offers no `c_fill`; it only resizes.
 

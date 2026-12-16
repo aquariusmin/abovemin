@@ -6,19 +6,20 @@ import { NOTES_CACHE_TAG, NOTES_PRESENCE_TAG, SETTINGS_CACHE_TAG } from '@/lib/c
 
 // 아카이브는 시간 기반 ISR이고, 내용이 바뀌는 순간 여기서 무효화한다.
 export function revalidateArchive(): void {
-  // 홈의 "최근 아카이브" 띠도 무효화해야 지운 사진이 홈에 남지 않는다.
+  // 홈의 전시 안내(앨범 목록·연도)도 사진에서 나온다.
   revalidatePath('/');
   revalidatePath('/archive');
   revalidatePath('/archive/[slug]', 'page');
   revalidatePath('/archive/[slug]/[id]', 'page');
   revalidatePath('/archive/timeline');
+  revalidatePath('/archive/all');
   // sitemap이 사진 페이지를 싣는다. 지운 사진의 주소를 계속 신고하지 않게.
   revalidatePath('/sitemap.xml');
 }
 
-// 지도는 /archive에만 있다 — 앨범 상세와 홈은 좌표를 쓰지 않는다.
+// 지도는 /archive/all에만 있다 — 앨범 상세와 홈은 좌표를 쓰지 않는다.
 export function revalidatePlaces(): void {
-  revalidatePath('/archive');
+  revalidatePath('/archive/all');
 }
 
 // presenceChanged(공개 글 0 ↔ 1 이상)일 때만 레이아웃까지 다시 굽는다.
