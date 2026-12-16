@@ -1,5 +1,5 @@
 import { getAlbumsWithCounts, getAllPhotos, getSiteSettings } from '@/lib/supabase';
-import { cloudinaryAspect, DEFAULT_ASPECT } from '@/lib/cloudinary';
+import { cloudinaryAspect, DEFAULT_ASPECT, publicIdFromUrl } from '@/lib/cloudinary';
 import HomeContent from '@/components/home/HomeContent';
 import { isWinterDecor } from '@/lib/season';
 import { albumFacts } from '@/lib/layout-photos';
@@ -37,12 +37,21 @@ export default async function Home() {
   // 홈은 사진을 늘어놓지 않는다. 앨범 목록만 둔다.
   // 앨범별 연도 범위는 사진에서 센다 — 빈 앨범은 공개된 것이 아니므로 뺀다.
   const byAlbum = Map.groupBy(photos, p => p.album_slug);
+  // 표지 비율로 미리보기 칸을 먼저 잡는다(자르지 않는다).
+  const sizeById = new Map(
+    photos
+      .filter(p => p.width && p.height)
+      .map(p => [publicIdFromUrl(p.src), { width: p.width!, height: p.height! }] as const),
+  );
   const albumList = albums
     .filter(a => (byAlbum.get(a.slug)?.length ?? 0) > 0)
     .map(a => ({
       slug: a.slug,
       title: a.title,
       years: albumFacts(byAlbum.get(a.slug) ?? []).years,
+      cover: a.cover,
+      width: sizeById.get(publicIdFromUrl(a.cover))?.width ?? null,
+      height: sizeById.get(publicIdFromUrl(a.cover))?.height ?? null,
     }));
   const span = albumFacts(photos).years;
 

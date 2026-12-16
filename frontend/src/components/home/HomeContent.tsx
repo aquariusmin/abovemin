@@ -1,17 +1,8 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { cloudinary } from '@/lib/cloudinary';
 import { displayFace } from '@/lib/typography';
-import Reveal from '@/components/motion/Reveal';
 import Snowfall from './Snowfall';
-
-/** 공개된 앨범 하나. */
-interface Album {
-  slug: string;
-  title: string;
-  /** "2017 – 2025". 연도가 없는 앨범은 null. */
-  years: string | null;
-}
+import AlbumIndex, { type IndexAlbum } from './AlbumIndex';
 
 interface HomeContentProps {
   /** 겨울 장식 기간이면 눈을 그린다(`lib/season.ts`). */
@@ -22,7 +13,7 @@ interface HomeContentProps {
   title: string;
   /** 아카이브 전체의 연도 범위. */
   span: string | null;
-  albums: Album[];
+  albums: IndexAlbum[];
 }
 
 /**
@@ -81,27 +72,7 @@ export default function HomeContent({
       {/* ── 앨범 목록 ──────────────────────────────────────────────────── */}
       {albums.length > 0 && (
         <section aria-labelledby="albums-title" className="px-5 sm:px-6 md:px-10 pb-24 md:pb-36">
-          <div className="mx-auto max-w-[1400px] grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-            <h2 id="albums-title" className="sr-only">앨범</h2>
-
-            <ol className="lg:col-start-2 border-t border-ink/15">
-              {albums.map(album => (
-                <Reveal as="li" key={album.slug} y={16} duration={0.7} amount={0.4}>
-                  <Link
-                    href={`/archive/${album.slug}`}
-                    className="group flex items-baseline justify-between gap-x-6 border-b border-ink/15 py-6 md:py-8"
-                  >
-                    <span
-                      className={`${displayFace(album.title)} text-2xl md:text-4xl font-normal tracking-tight text-ink transition-[color,transform] duration-300 group-hover:text-primary group-hover:translate-x-1`}
-                    >
-                      {album.title}
-                    </span>
-                    <span className="label-ko tabular-nums text-slate">{album.years}</span>
-                  </Link>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
+          <AlbumIndex albums={albums} />
         </section>
       )}
 
