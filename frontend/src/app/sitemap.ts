@@ -37,7 +37,10 @@ export default async function sitemap() {
     { url: `${BASE}/archive`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 },
     // 사진이 없으면 타임라인은 빈 페이지다 — 없는 내용을 신고하지 않는다.
     ...(photos.length > 0
-      ? [{ url: `${BASE}/archive/timeline`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.6 }]
+      ? [
+          { url: `${BASE}/archive/timeline`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.6 },
+          { url: `${BASE}/archive/all`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.5 },
+        ]
       : []),
     // 살 수 있는 물건이 하나도 없으면 /shop은 상점이 아니라 예고편이다.
     // 지금 카탈로그는 전부 ₩0 · 품절 자리표시자인데 sitemap은 이 페이지를

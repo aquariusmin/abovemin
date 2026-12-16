@@ -26,5 +26,5 @@ export const CAMERA_PARAM = 'camera';
 
 export function cameraArchiveHref(camera: string): string {
   const params = new URLSearchParams({ [CAMERA_PARAM]: camera });
-  return `/archive?${params.toString()}#archive-search`;
+  return `/archive/all?${params.toString()}`;
 }

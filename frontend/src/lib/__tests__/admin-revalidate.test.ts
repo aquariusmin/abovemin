@@ -26,13 +26,14 @@ beforeEach(() => {
 });
 
 describe('revalidateArchive', () => {
-  it('홈, 앨범 목록·상세, 사진 페이지, 타임라인, sitemap', () => {
+  it('홈, 앨범 목록·상세, 사진 페이지, 타임라인, 찾기, sitemap', () => {
     expect(recorded(revalidateArchive)).toEqual([
       ['path', '/'],
       ['path', '/archive'],
       ['path', '/archive/[slug]', 'page'],
       ['path', '/archive/[slug]/[id]', 'page'],
       ['path', '/archive/timeline'],
+      ['path', '/archive/all'],
       ['path', '/sitemap.xml'],
     ]);
   });
@@ -72,8 +73,8 @@ describe('revalidateShop', () => {
 });
 
 describe('revalidatePlaces', () => {
-  it('지도가 있는 /archive만 — 앨범 상세와 홈은 좌표를 쓰지 않는다', () => {
-    expect(recorded(revalidatePlaces)).toEqual([['path', '/archive']]);
+  it('지도가 있는 /archive/all만 — 앨범 상세와 홈은 좌표를 쓰지 않는다', () => {
+    expect(recorded(revalidatePlaces)).toEqual([['path', '/archive/all']]);
   });
 });
 

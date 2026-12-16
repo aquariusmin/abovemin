@@ -139,9 +139,9 @@ describe('camera', () => {
     expect(matchesCamera({ camera: null }, 'SONY ILCE-7RM3')).toBe(false);
   });
 
-  it('링크는 인코딩된 쿼리와 필터 섹션 앵커', () => {
+  it('링크는 찾기 페이지와 인코딩된 쿼리', () => {
     const href = cameraArchiveHref('Apple iPhone 15 Pro Max');
-    expect(href).toBe('/archive?camera=Apple+iPhone+15+Pro+Max#archive-search');
+    expect(href).toBe('/archive/all?camera=Apple+iPhone+15+Pro+Max');
     expect(new URL(href, 'https://x.y').searchParams.get('camera')).toBe('Apple iPhone 15 Pro Max');
   });
 });
