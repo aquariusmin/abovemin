@@ -658,6 +658,34 @@ body {
 
 } /* @layer components */
 
+/* ── Photo morph (`components/motion/PhotoMorph.tsx`) ─────────────────── */
+
+/* 작은 칸 → 큰 칸. 중간에 살짝 흐리게 해서 확대 중의 픽셀 계단을 가린다. */
+::view-transition-group(.photo-morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-image-pair(.photo-morph) {
+  animation-name: photo-morph-blur;
+}
+@keyframes photo-morph-blur {
+  35% {
+    filter: blur(2px);
+  }
+}
+/* 전환 중에도 나머지 화면은 눌린다. */
+::view-transition {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 /* ── Winter decoration (home only, `lib/season.ts`) ─────────────────────── */
 
 /* 홈 [data-winter] 안에서, 눈 캔버스가 돌지 않을 때(data-snow-live 없음)만 그린다. */
