@@ -7,6 +7,7 @@ import { photoLabel } from '@/lib/caption';
 import { photoPagePath } from '@/lib/photo-share';
 import { groupTimeline } from '@/lib/timeline';
 import BackLink from '@/components/BackLink';
+import PhotoMorph from '@/components/motion/PhotoMorph';
 import Reveal from '@/components/motion/Reveal';
 import TimelineYearIndex from '@/components/archive/TimelineYearIndex';
 import { storedRatioStyle } from '@/components/photo-placeholder';
@@ -93,6 +94,7 @@ export default async function TimelinePage() {
                       <li key={photo.id} className="break-inside-avoid">
                         <Link href={photoPagePath(photo)} className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                           {/* 여기엔 흐린 미리보기를 깔지 않는다 — CSS 배경은 lazy가 없어 300개가 한꺼번에 내려온다. */}
+                          <PhotoMorph id={photo.id}>
                           <span className="block overflow-hidden rounded-sm bg-stone">
                             <Image
                               src={cloudinary(photo.src, { watermark: true, width: 480 })}
@@ -107,6 +109,7 @@ export default async function TimelinePage() {
                               draggable={false}
                             />
                           </span>
+                          </PhotoMorph>
                         </Link>
                       </li>
                     ))}

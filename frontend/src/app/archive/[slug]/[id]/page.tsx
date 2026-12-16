@@ -17,6 +17,7 @@ import {
 import { cameraArchiveHref } from '@/lib/camera';
 import { CONTACT_EMAIL, SITE_URL } from '@/lib/site';
 import BackLink from '@/components/BackLink';
+import PhotoMorph from '@/components/motion/PhotoMorph';
 import CopyLinkButton from '@/components/archive/CopyLinkButton';
 import PhotoKeyNav from '@/components/archive/PhotoKeyNav';
 import { placeholderStyle } from '@/components/photo-placeholder';
@@ -158,6 +159,7 @@ export default async function PhotoPage({ params }: { params: Params }) {
 
         {/* 폭은 사진 비율로 정한다(min(100%, 비율 × 74svh)). 자르지 않는다(DESIGN.md § Image Treatment). */}
         <figure className="@container mx-auto" style={{ width: `min(100%, calc(${ratio} * ${FRAME_VH}svh))` }}>
+          <PhotoMorph id={photo.id}>
           <div className="overflow-hidden rounded-lg bg-stone" style={placeholderStyle(photo.src)}>
             <Image
               src={photoImageUrl(photo.src)}
@@ -173,6 +175,7 @@ export default async function PhotoPage({ params }: { params: Params }) {
               draggable={false}
             />
           </div>
+          </PhotoMorph>
 
           <figcaption className="mt-6 md:mt-8">
             <div className="grid gap-6 @2xl:grid-cols-[minmax(0,1fr)_auto] @2xl:items-end">
@@ -251,6 +254,7 @@ function NeighbourLink({ photo, direction }: { photo: Photo; direction: 'prev' |
       href={photoPagePath(photo)}
       className={`group card-hair flex items-center gap-3 md:gap-4 px-3 py-3 md:px-4 min-w-0 ${isNext ? 'flex-row-reverse text-right col-start-2' : ''}`}
     >
+      <PhotoMorph id={photo.id}>
       <span
         className="block h-14 md:h-16 shrink-0 overflow-hidden rounded-sm bg-stone"
         style={{
@@ -268,6 +272,7 @@ function NeighbourLink({ photo, direction }: { photo: Photo; direction: 'prev' |
           draggable={false}
         />
       </span>
+      </PhotoMorph>
       <span className="min-w-0">
         <span className="label-ko text-muted-foreground">{isNext ? '다음 사진 →' : '← 이전 사진'}</span>
         <span className="mt-0.5 block truncate text-sm md:text-base font-medium text-ink group-hover:text-primary transition-colors">
