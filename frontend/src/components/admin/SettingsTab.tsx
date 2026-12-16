@@ -28,6 +28,7 @@ function HeroSettings() {
   const [heroImage, setHeroImage] = useState('');
   const [heroTitle, setHeroTitle] = useState('');
   const [heroSubtitle, setHeroSubtitle] = useState('');
+  const [heroMode, setHeroMode] = useState<'fixed' | 'hour'>('fixed');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<Message | null>(null);
   const [picking, setPicking] = useState(false);
@@ -43,6 +44,7 @@ function HeroSettings() {
         setHeroImage(data.hero_image || '');
         setHeroTitle(data.hero_title || '');
         setHeroSubtitle(data.hero_subtitle || '');
+        setHeroMode(data.hero_mode === 'hour' ? 'hour' : 'fixed');
         setLoaded(true);
         setMessage(null);
       } catch (e) {
@@ -75,6 +77,7 @@ function HeroSettings() {
         hero_image: heroImage,
         hero_title: heroTitle,
         hero_subtitle: heroSubtitle,
+        hero_mode: heroMode,
       });
       setMessage({ tone: 'ok', text: '저장했습니다. 홈에 바로 반영됩니다.' });
     } catch (e) {
@@ -104,10 +107,29 @@ function HeroSettings() {
           <input id="hero-title" className={INPUT_CLASS} value={heroTitle} onChange={e => setHeroTitle(e.target.value)} placeholder="Collecting the Winter Light" />
         </div>
         <div>
-          <label htmlFor="hero-subtitle" className={LABEL_CLASS}>서브타이틀</label>
+          <label htmlFor="hero-subtitle" className={LABEL_CLASS}>서브타이틀 <span className="font-normal text-muted-foreground">(지금 홈에는 나오지 않습니다)</span></label>
           <input id="hero-subtitle" className={INPUT_CLASS} value={heroSubtitle} onChange={e => setHeroSubtitle(e.target.value)} placeholder="무심코 지나친 숲의 색깔…" />
         </div>
       </div>
+
+      <fieldset>
+        <legend className={LABEL_CLASS}>첫 사진</legend>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-body">
+          <label className="inline-flex items-center gap-2">
+            <input type="radio" name="hero-mode" checked={heroMode === 'fixed'} onChange={() => setHeroMode('fixed')} />
+            아래에서 고른 사진
+          </label>
+          <label className="inline-flex items-center gap-2">
+            <input type="radio" name="hero-mode" checked={heroMode === 'hour'} onChange={() => setHeroMode('hour')} />
+            지금 시각에 찍은 사진
+          </label>
+        </div>
+        {heroMode === 'hour' && (
+          <p className="mt-2 text-[13px] text-muted-foreground">
+            서울 시각과 같은 시(없으면 앞뒤 세 시간 안)에 찍은, 긴 변 1200px 이상인 사진을 한 시간마다 바꿔 겁니다. 맞는 사진이 없으면 아래 사진을 씁니다.
+          </p>
+        )}
+      </fieldset>
 
       <div>
         <label htmlFor="hero-image" className={LABEL_CLASS}>이미지 URL (Cloudinary 또는 Unsplash)</label>

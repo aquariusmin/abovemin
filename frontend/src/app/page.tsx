@@ -3,6 +3,17 @@ import { cloudinaryAspect, DEFAULT_ASPECT, publicIdFromUrl } from '@/lib/cloudin
 import HomeContent from '@/components/home/HomeContent';
 import { isWinterDecor } from '@/lib/season';
 import { albumFacts } from '@/lib/layout-photos';
+import { pickHourPhoto } from '@/lib/hero-hour';
+import { photoPagePath } from '@/lib/photo-share';
+import { cleanCaptionField, joinCaption, photoLabel } from '@/lib/caption';
+
+/** "21:34". `taken_at`은 벽시계 시각을 UTC 자리에 둔 값이다. */
+function takenClock(takenAt: string | null | undefined): string | null {
+  if (!takenAt) return null;
+  const d = new Date(takenAt);
+  if (Number.isNaN(d.getTime())) return null;
+  return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+}
 import { buildFallback } from '@/lib/build-phase';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
@@ -55,14 +66,30 @@ export default async function Home() {
     }));
   const span = albumFacts(photos).years;
 
-  const heroImage = settings['hero_image'] || DEFAULT_HERO_IMAGE;
+  // 'hour'면 지금 서울 시각에 찍은 사진을 건다. 맞는 사진이 없으면 고른 사진으로 돌아간다.
+  // 시가 바뀐 뒤 첫 방문 한 번은 지난 시의 사진을 볼 수 있다(revalidate 60초, ISR).
+  const hourPhoto = settings['hero_mode'] === 'hour' ? pickHourPhoto(photos, new Date()) : null;
+  const heroImage = hourPhoto?.src || settings['hero_image'] || DEFAULT_HERO_IMAGE;
   const heroTitle = settings['hero_title'] || 'Collecting the Winter Light';
+  const heroPhoto = hourPhoto
+    ? {
+        id: hourPhoto.id,
+        href: photoPagePath(hourPhoto),
+        alt: photoLabel(hourPhoto),
+        caption: joinCaption(
+          [cleanCaptionField(hourPhoto.location), takenClock(hourPhoto.taken_at)].filter((v): v is string => Boolean(v)),
+        ),
+      }
+    : null;
 
   // The hero frame is built from the photograph's own proportions, so it never
   // crops it and never has filler space left over. Read here rather than in the
   // client component: it is one cached server request, and shipping the ratio
   // with the HTML means the frame is reserved before the image loads.
-  const heroAspect = (await cloudinaryAspect(heroImage)) ?? DEFAULT_ASPECT;
+  const heroAspect =
+    hourPhoto?.width && hourPhoto.height
+      ? hourPhoto.width / hourPhoto.height
+      : ((await cloudinaryAspect(heroImage)) ?? DEFAULT_ASPECT);
 
   return (
     <>
@@ -81,6 +108,7 @@ export default async function Home() {
       winter={isWinterDecor()}
       heroImage={heroImage}
       heroAspect={heroAspect}
+      heroPhoto={heroPhoto}
       title={heroTitle}
       span={span}
       albums={albumList}

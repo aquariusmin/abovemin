@@ -249,7 +249,10 @@ export const PhotoOrder = z.object(
 
 export const PhotoSign = z.object({ album_slug: AlbumSlugParam }, INVALID_ALBUM_SLUG);
 
-export const SETTINGS_KEYS = ['hero_image', 'hero_title', 'hero_subtitle'] as const;
+export const SETTINGS_KEYS = ['hero_image', 'hero_title', 'hero_subtitle', 'hero_mode'] as const;
+
+/** 홈 첫 사진: 'fixed'(관리 화면에서 고른 사진, 기본) 또는 'hour'(지금 시각에 찍은 사진, `lib/hero-hour.ts`). */
+export const HERO_MODES = ['fixed', 'hour'] as const;
 export type SettingsKey = (typeof SETTINGS_KEYS)[number];
 
 // hero_image는 허용 호스트만 받는다 — 아니면 홈 렌더가 throw한다. 빈 문자열은 기본 이미지.
@@ -268,7 +271,11 @@ export const SettingsUpdate = z
   .refine(updates => {
     const heroImage = updates.find(([key]) => key === 'hero_image')?.[1];
     return heroImage === undefined || heroImage === '' || isRenderableImageUrl(heroImage);
-  }, '히어로 이미지는 res.cloudinary.com 또는 images.unsplash.com의 https 주소여야 합니다.');
+  }, '히어로 이미지는 res.cloudinary.com 또는 images.unsplash.com의 https 주소여야 합니다.')
+  .refine(updates => {
+    const mode = updates.find(([key]) => key === 'hero_mode')?.[1];
+    return mode === undefined || mode === '' || (HERO_MODES as readonly string[]).includes(mode);
+  }, '첫 사진 방식은 fixed 또는 hour입니다.');
 
 export const YearSync = z.strictObject({
   ids: uniqueIds(MAX_BULK),
