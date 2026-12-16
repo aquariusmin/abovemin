@@ -657,3 +657,11 @@ describe('ProductUpdate — slug', () => {
     expect(ProductUpdate.safeParse({ id: 1, slug: 'cal_endar' }).success).toBe(false);
   });
 });
+
+describe('SettingsUpdate hero_mode', () => {
+  it('fixed·hour·빈 값만 받는다', () => {
+    expect(SettingsUpdate.parse({ hero_mode: 'hour' })).toEqual([['hero_mode', 'hour']]);
+    expect(SettingsUpdate.parse({ hero_mode: '' })).toEqual([['hero_mode', '']]);
+    expect(SettingsUpdate.safeParse({ hero_mode: 'random' }).success).toBe(false);
+  });
+});
