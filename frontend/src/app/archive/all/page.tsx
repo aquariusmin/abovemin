@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 // revalidateArchive()가 무효화한다. 300초는 그 신호를 놓쳤을 때의 안전망.
 export const revalidate = 300;
 
-/** 찾기 도구. 예전 `/archive` 아래쪽 "전체에서 찾기"를 전시실 밖으로 옮긴 것. */
+/** 찾기 도구. 예전 `/archive` 아래쪽 "전체에서 찾기"를 따로 뺀 것. */
 export default async function AllPhotosPage() {
   // 빌드 중에만 실패를 빈 목록으로 — 실행 중엔 던져 ISR이 마지막 성공 페이지를 유지한다.
   const [photos, places] = await Promise.all([

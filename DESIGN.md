@@ -153,8 +153,9 @@ Two things CSS cannot decide, so the markup does:
 ### Grid & Container
 
 - Nav is a three-zone flex: wordmark centre, links right, and an empty left zone that still reserves width so the centring holds (hamburger below `lg`). Labels, wordmark, and gaps are fluid — 11→14px between 1024 and ~1600, because five labels plus the wordmark only just fit at `lg` and look undersized on a wide monitor.
-- **Home is the entrance to an exhibition**, not a feed. It holds one hung photograph, the exhibition title (the admin `hero_title`), the subtitle, the year span, and one text link inside. Under that is a numbered list of rooms (one per album, with its years), and a one-line art-shop note when something is for sale. There are no photo strips, counts, "recent/new/on this day" sections, eyebrows or pill CTAs.
-- **`/archive` is the hall of rooms.** Each album is one room: its cover hung at its own ratio (≤72svh), with a centred wall label underneath (numeral, title, `2017 – 2026 · 45점`). The search tools (year, place, camera, map) live on `/archive/all`. The bottom of `/archive` links to it and to the timeline in plain text.
+- **Home is the site's entrance**, not a feed. It holds one hung photograph, the title (the admin `hero_title`), the archive's year span, and the album list (title and years). There is no subtitle, CTA, photo strip, count, "recent/new/on this day" section, eyebrow or pill button. The nav covers Archive and Shop.
+- **`/archive` hangs one cover per album.** Each cover is hung at its own ratio (≤72svh), with a centred caption under it (title, `2017 – 2026 · 45장`). The search tools (year, place, camera, map) live on `/archive/all`. The bottom of `/archive` links to 타임라인 and 모든 사진 in plain text.
+- Copy on these surfaces is labels, not sentences. Don't name the metaphor: no "전시", no "전시실", no "점", no "아트숍".
 - Card grids run 4 columns at `lg`, 2 at `sm`, 1 below.
 - Photo surfaces (Archive, Shop) use CSS multi-column masonry with `break-inside-avoid`.
 
@@ -172,7 +173,7 @@ Mostly flat. Depth comes from surface alternation, cool borders, and hover lift.
 | Bordered | 1px `--border` + `shadow-xs` | Cards, inputs, outline buttons |
 | Hover lift | `translateY(-2px to -4px)` + tinted forest shadow | Interactive cards, pill CTAs |
 | Media | Cream matting around a rounded image | Product and album cards |
-| Hung print | Square corners, `.shadow-hung` contact shadow, no scrim or overlaid text | Home entrance photo, `/archive` room covers |
+| Hung print | Square corners, `.shadow-hung` contact shadow, no scrim or overlaid text | Home entrance photo, `/archive` album covers |
 | Band | Cream, moss-wash, forest-deep, or forest-black full-bleed | Chapter breaks, CTAs, footer |
 
 ## Shapes
@@ -195,7 +196,7 @@ Buttons and chips are true pills — the one place the system diverges from shad
 
 ### Image Treatment
 
-Images sit as rounded cards, not background fills. The exception is the exhibition surfaces (home entrance, `/archive` rooms): there a photo is a hung print, with square corners and its caption below it, never laid over it. Album covers carry a slate-black scrim (not neutral black) so overlaid text keeps the palette's tint.
+Images sit as rounded cards, not background fills. The exception is the home entrance and the `/archive` covers: there a photo is a hung print, with square corners and its caption below it, never laid over it. Album covers carry a slate-black scrim (not neutral black) so overlaid text keeps the palette's tint.
 
 **Nothing on this site is cropped to fit a frame — the frame accommodates the photograph.** `cloudinary()` deliberately offers no `c_fill`; it only resizes.
 

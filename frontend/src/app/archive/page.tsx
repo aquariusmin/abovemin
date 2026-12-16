@@ -32,7 +32,7 @@ export default async function Archive() {
   // 빈 앨범은 조회가 아니라 여기서 거른다 — 관리 화면은 빈 앨범도 봐야 한다.
   const albums = albumsWithCount.filter(a => a.photo_count > 0);
 
-  // 표지 비율로 칸을 먼저 잡는다 — 사진이 늦게 와도 아래 전시실이 밀리지 않는다.
+  // 표지 비율로 칸을 먼저 잡는다 — 사진이 늦게 와도 아래 앨범이 밀리지 않는다.
   const sizeById = new Map(
     allPhotos
       .filter(photo => photo.width && photo.height)
@@ -57,8 +57,8 @@ export default async function Archive() {
 
       <Reveal className="max-w-[1400px] mx-auto mb-16 md:mb-28 text-center" y={16}>
         <header>
-          <h1 className="font-display-ko text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-[1.15] text-ink">
-            다녀온 곳마다,<br className="hidden sm:block" /> 앨범 하나씩.
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-[1.1] text-ink">
+            Archive
           </h1>
         </header>
       </Reveal>
@@ -71,14 +71,14 @@ export default async function Archive() {
         </p>
       )}
 
-      {/* 전시를 다 본 뒤의 다른 길. 찾기 도구는 전시장 밖(`/archive/all`)에 둔다. */}
+      {/* 다른 방법으로 보기. 찾기 도구는 `/archive/all`에 따로 둔다. */}
       {allPhotos.length > 0 && (
         <nav
           aria-label="다른 방법으로 보기"
           className="max-w-[1400px] mx-auto mt-10 md:mt-16 pt-6 border-t border-ink/15 flex flex-wrap justify-center gap-x-10 gap-y-3 text-[15px]"
         >
-          <Link href="/archive/timeline" className="link-underline text-ink">찍은 날짜순으로 보기</Link>
-          <Link href="/archive/all" className="link-underline text-ink">연도·장소·카메라로 찾기</Link>
+          <Link href="/archive/timeline" className="link-underline text-ink">타임라인</Link>
+          <Link href="/archive/all" className="link-underline text-ink">모든 사진</Link>
         </nav>
       )}
     </main>

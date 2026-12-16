@@ -1,5 +1,4 @@
-import { getAlbumsWithCounts, getAllPhotos, getProducts, getSiteSettings } from '@/lib/supabase';
-import { isAvailable } from '@/lib/product';
+import { getAlbumsWithCounts, getAllPhotos, getSiteSettings } from '@/lib/supabase';
 import { cloudinaryAspect, DEFAULT_ASPECT } from '@/lib/cloudinary';
 import HomeContent from '@/components/home/HomeContent';
 import { isWinterDecor } from '@/lib/season';
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-// 숍 여부와 관리 화면 설정 때문에 60초. 앨범 목록도 여기 실리므로 업로드·삭제
+// 관리 화면 설정(대표 사진·제목) 때문에 60초. 앨범 목록도 여기 실리므로 업로드·삭제
 // 때는 `revalidateArchive()`가 이 경로도 같이 무효화한다.
 export const revalidate = 60;
 
@@ -29,17 +28,16 @@ export default async function Home() {
   // 조회 실패는 빌드 중에만 빈 값으로 그린다(`buildFallback`). 실행 중에
   // 삼키면 소품·사진 섹션이 빠지거나 기본 히어로로 돌아간 홈이 60초 동안
   // 캐시에서 나간다 — 던지면 마지막으로 성공한 홈이 계속 나간다.
-  const [products, settings, photos, albums] = await Promise.all([
-    getProducts().catch(buildFallback([])),
+  const [settings, photos, albums] = await Promise.all([
     getSiteSettings().catch(buildFallback<Record<string, string>>({})),
     getAllPhotos().catch(buildFallback([])),
     getAlbumsWithCounts().catch(buildFallback([])),
   ]);
 
-  // 홈은 전시의 입구다. 사진을 늘어놓지 않고, 전시실(앨범) 목록만 안내한다.
+  // 홈은 사진을 늘어놓지 않는다. 앨범 목록만 둔다.
   // 앨범별 연도 범위는 사진에서 센다 — 빈 앨범은 공개된 것이 아니므로 뺀다.
   const byAlbum = Map.groupBy(photos, p => p.album_slug);
-  const rooms = albums
+  const albumList = albums
     .filter(a => (byAlbum.get(a.slug)?.length ?? 0) > 0)
     .map(a => ({
       slug: a.slug,
@@ -48,14 +46,8 @@ export default async function Home() {
     }));
   const span = albumFacts(photos).years;
 
-  // 숍 줄은 살 수 있는 물건이 있을 때만 — 품절 자리표시자뿐이면 안내하지 않는다.
-  const hasShop = products.some(isAvailable);
-
   const heroImage = settings['hero_image'] || DEFAULT_HERO_IMAGE;
   const heroTitle = settings['hero_title'] || 'Collecting the Winter Light';
-  const heroSubtitle =
-    settings['hero_subtitle'] ||
-    '여행지에서, 사는 동네에서 찍은 사진을 모아 둡니다.';
 
   // The hero frame is built from the photograph's own proportions, so it never
   // crops it and never has filler space left over. Read here rather than in the
@@ -81,10 +73,8 @@ export default async function Home() {
       heroImage={heroImage}
       heroAspect={heroAspect}
       title={heroTitle}
-      subtitle={heroSubtitle}
       span={span}
-      rooms={rooms}
-      hasShop={hasShop}
+      albums={albumList}
     />
     </>
   );

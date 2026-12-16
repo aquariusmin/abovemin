@@ -16,13 +16,9 @@ interface AlbumCard {
   height?: number | null;
 }
 
-/** 전시실 번호. 로마 숫자는 열두 개까지만 — 그 뒤로는 아라비아 숫자. */
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-const numeral = (i: number) => NUMERALS[i] ?? String(i + 1);
-
 /**
- * 앨범 하나가 전시실 하나다. 표지를 벽에 건 사진처럼 제 비율로 크게 걸고,
- * 그 아래에 작품 설명판처럼 번호·제목·연도·점수를 단다. 자르지 않는다.
+ * 앨범마다 표지를 벽에 건 사진처럼 제 비율로 크게 걸고, 그 아래에
+ * 제목과 연도·장수를 단다. 자르지 않는다.
  */
 export default function ArchiveGrid({ albums }: { albums: AlbumCard[] }) {
   return (
@@ -60,9 +56,8 @@ function AlbumRoom({ album, index }: { album: AlbumCard; index: number }) {
               />
             </div>
 
-            {/* 설명판: 번호, 제목, 연도 · 점수. */}
+            {/* 제목, 연도 · 장수. */}
             <figcaption className="mt-7 md:mt-9 flex flex-col items-center gap-1.5 text-center">
-              <span className="font-serif text-sm text-muted-foreground tabular-nums">{numeral(index)}</span>
               <h2
                 className={`${displayFace(album.title)} text-2xl md:text-3xl font-normal tracking-tight text-ink transition-colors group-hover:text-primary`}
               >
@@ -70,7 +65,7 @@ function AlbumRoom({ album, index }: { album: AlbumCard; index: number }) {
               </h2>
               <p className="label-ko tabular-nums text-slate">
                 {album.years && <>{album.years}&nbsp;·{' '}</>}
-                {album.photo_count}점
+                {album.photo_count}장
               </p>
             </figcaption>
           </figure>
