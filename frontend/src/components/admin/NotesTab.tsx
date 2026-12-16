@@ -119,7 +119,6 @@ export default function NotesTab({ active }: { active: boolean }) {
   return (
     <div className="space-y-8">
       <SectionHeader
-        eyebrow="노트"
         title={`글 ${notes.length}편`}
         description={
           publishedCount === 0

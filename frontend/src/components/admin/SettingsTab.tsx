@@ -5,22 +5,12 @@ import { cloudinary } from '@/lib/cloudinary';
 import { adminFetch, errorMessage } from '@/lib/admin/client';
 import { SectionHeader, StatusLine, type Message } from './AdminUi';
 import PhotoPicker from './PhotoPicker';
-import OrphanScan from './OrphanScan';
-import MetadataFill from './MetadataFill';
-import PlacesEditor from './PlacesEditor';
 import { BTN_SM, INPUT_CLASS, LABEL_CLASS, PANEL_CLASS } from './adminStyles';
 import { useRetryAfterRelogin } from './SessionRetry';
 
+/** 홈 첫 화면 설정. 촬영 정보·좌표·미사용 파일 정리는 도구 탭(`ToolsTab`)에 있다. */
 export default function SettingsTab() {
-  const [placesKey, setPlacesKey] = useState(0);
-  return (
-    <div className="space-y-10">
-      <HeroSettings />
-      <MetadataFill onPlacesAdded={() => setPlacesKey(k => k + 1)} />
-      <PlacesEditor reloadKey={placesKey} />
-      <OrphanScan />
-    </div>
-  );
+  return <HeroSettings />;
 }
 
 function HeroSettings() {
@@ -91,7 +81,6 @@ function HeroSettings() {
   return (
     <section className={`${PANEL_CLASS} space-y-5 p-5 md:p-6`}>
       <SectionHeader
-        eyebrow="홈 히어로"
         title="히어로 이미지 & 문구"
         actions={
           <button type="button" onClick={save} disabled={saving || !loaded} className={`btn-primary ${BTN_SM}`}>

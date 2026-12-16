@@ -98,7 +98,6 @@ export default function MetadataFill({ onPlacesAdded }: { onPlacesAdded: () => v
   return (
     <section className={`${PANEL_CLASS} space-y-5 p-5 md:p-6`}>
       <SectionHeader
-        eyebrow="촬영 정보"
         title="촬영 정보 채우기"
         description="Cloudinary 원본에 남아 있는 크기와 EXIF(카메라·초점거리·조리개·셔터·ISO·촬영일)를 사진마다 저장합니다. 사진 GPS로는 장소마다 대략의 좌표(소수점 한 자리)만 만들고, 사진별 위치는 저장하지 않습니다."
         actions={

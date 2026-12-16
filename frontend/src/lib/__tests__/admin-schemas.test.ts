@@ -6,7 +6,6 @@ import {
   LocationRename,
   MAX_BULK,
   MAX_ORPHAN_DELETE,
-  OrderEmail,
   OrderUpdate,
   OrphanDelete,
   PhotoBulk,
@@ -139,7 +138,7 @@ describe('ProductCreate / ProductUpdate', () => {
   });
 });
 
-describe('OrderUpdate / OrderEmail', () => {
+describe('OrderUpdate', () => {
   it('상태·송장·메모 중 하나는 있어야 한다', () => {
     expect(OrderUpdate.safeParse({ id: 1, notify: true }).success).toBe(false);
     expect(OrderUpdate.safeParse({ id: 1, admin_memo: '' }).success).toBe(true);
@@ -154,10 +153,6 @@ describe('OrderUpdate / OrderEmail', () => {
     expect(OrderUpdate.parse({ id: 1, tracking_number: '  ' })).toEqual({ id: 1, tracking_number: null });
   });
 
-  it('메일 종류는 둘뿐이다', () => {
-    expect(OrderEmail.safeParse({ id: 1, kind: 'shipping' }).success).toBe(true);
-    expect(OrderEmail.safeParse({ id: 1, kind: 'marketing' }).success).toBe(false);
-  });
 });
 
 describe('OrphanDelete', () => {

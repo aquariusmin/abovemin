@@ -465,11 +465,6 @@ export const OrderUpdate = z
     '변경할 내용이 없습니다.',
   );
 
-export const OrderEmail = z.strictObject({
-  id: Id,
-  kind: z.enum(['confirmation', 'shipping'], { error: '메일 종류가 올바르지 않습니다.' }),
-});
-
 export const OrphanDelete = z.strictObject({
   public_ids: z
     .array(z.string().min(1).max(300))

@@ -140,7 +140,6 @@ export default function ShopTab() {
   return (
     <div className="space-y-8">
       <SectionHeader
-        eyebrow="샵"
         title={`상품 ${products.length}개`}
         description="초안은 공개 화면에 보이지 않습니다. 판매 중으로 바꾸려면 가격(옵션이 있으면 재고 있는 옵션의 가격)이 있어야 합니다."
         actions={

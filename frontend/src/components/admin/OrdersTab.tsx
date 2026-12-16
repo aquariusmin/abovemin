@@ -161,7 +161,6 @@ export default function OrdersTab() {
   return (
     <div className="space-y-6">
       <SectionHeader
-        eyebrow="주문"
         title={waiting + preparing > 0 ? `할 일 ${waiting + preparing}건` : '밀린 주문이 없습니다'}
         description={
           <>
@@ -349,30 +348,6 @@ function OrderCard({
   async function copyText(text: string, what: string) {
     const ok = await copy(text);
     setMessage(ok ? { tone: 'ok', text: `${what}을(를) 복사했습니다.` } : { tone: 'error', text: '복사하지 못했습니다. 직접 선택해 복사해 주세요.' });
-  }
-
-  async function resend(kind: 'confirmation' | 'shipping') {
-    const ok = await confirm({
-      title: kind === 'shipping' ? '배송 안내 메일을 다시 보낼까요?' : '주문 확인 메일을 다시 보낼까요?',
-      body: <p>{order.email}로 보냅니다.</p>,
-      confirmLabel: '보내기',
-      tone: 'primary',
-    });
-    if (!ok) return;
-    setBusy(`mail:${kind}`);
-    setMessage(null);
-    try {
-      await adminFetch('/api/admin/orders/email', 'POST', { id: order.id, kind });
-      setMessage({ tone: 'ok', text: `${order.email}로 메일을 보냈습니다.` });
-      // 컬럼이 아직 없으면(필드 자체가 없음) 화면도 시각을 지어내지 않는다.
-      if (kind === 'confirmation' && order.buyer_email_sent_at !== undefined) {
-        onUpdated({ ...order, buyer_email_sent_at: new Date().toISOString() });
-      }
-    } catch (e) {
-      setMessage({ tone: 'error', text: errorMessage(e, '메일을 보내지 못했습니다.') });
-    } finally {
-      setBusy(null);
-    }
   }
 
   const created = new Date(order.created_at).toLocaleString('ko-KR', {
@@ -564,26 +539,6 @@ function OrderCard({
               </button>
             </div>
           </div>
-
-          {order.email && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
-              <span className="label-ko mr-1 text-muted-foreground">안내 메일 다시 보내기</span>
-              <button type="button" onClick={() => void resend('confirmation')} disabled={busy !== null} className={`btn-outline ${BTN_SM}`}>
-                주문 확인
-              </button>
-              {delivery === 'parcel' && (
-                <button
-                  type="button"
-                  onClick={() => void resend('shipping')}
-                  disabled={busy !== null || !order.tracking_number}
-                  title={order.tracking_number ? undefined : '송장번호를 저장하면 보낼 수 있습니다'}
-                  className={`btn-outline ${BTN_SM}`}
-                >
-                  배송 안내
-                </button>
-              )}
-            </div>
-          )}
 
           <StatusLine message={message} />
         </div>

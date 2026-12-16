@@ -116,7 +116,6 @@ export default function OrphanScan() {
     <section className={`${PANEL_CLASS} space-y-5 p-5 md:p-6`}>
       {dialog}
       <SectionHeader
-        eyebrow="Cloudinary"
         title="쓰이지 않는 원본 정리"
         description="사진·상품을 내려도 Cloudinary의 원본은 남습니다. 사이트 어디에서도 쓰이지 않는 파일(phorage/archive, phorage/shop)을 찾아 골라 지웁니다."
         actions={

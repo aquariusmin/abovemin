@@ -7,13 +7,13 @@ export const INPUT_COMPACT = 'field-input px-3 py-2 text-sm';
 export const LABEL_CLASS = 'field-label';
 
 /** hover에 반응하지 않는다 — 큰 패널이 마우스를 따라 테두리 색을 바꾸면 산만하다. */
-export const PANEL_CLASS = 'rounded-lg border border-border bg-card shadow-xs';
+export const PANEL_CLASS = 'rounded-xl border border-border bg-card';
 
-/** 한국어 눈썹이라 `.eyebrow` 대신 `.label-ko`에 틱을 붙인다 — 넓은 자간에서 한글이 흩어진다. */
-export const EYEBROW_CLASS = 'label-ko eyebrow-marked text-muted-foreground';
+/** 작은 소제목(한눈에, 최근 사진 등). 관리 화면은 대시보드라 눈썹·세리프 대신 본문 서체로. */
+export const SUBHEAD_CLASS = 'text-[13px] font-medium text-muted-foreground';
 
-/** 700은 로드되지 않으므로(DESIGN.md) 500까지만. */
-export const SECTION_TITLE_CLASS = 'font-serif text-xl md:text-2xl font-medium tracking-tight text-ink';
+/** 600이 상한이다(DESIGN.md — 700은 로드되지 않는다). */
+export const SECTION_TITLE_CLASS = 'text-base md:text-[17px] font-semibold tracking-tight text-ink';
 
 export const BTN_SM = 'px-4 py-2 text-[13px]';
 

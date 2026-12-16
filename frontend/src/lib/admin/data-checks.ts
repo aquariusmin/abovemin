@@ -344,6 +344,28 @@ export function chunkIds(ids: readonly number[], size: number): number[][] {
   return chunks;
 }
 
+/** 공개 화면에서 바로 티가 나는 것(개요에 띄운다): 빈 제목·장소, 장소 표기, 커버, 빈 앨범, 가격. */
+export function contentIssueCount(report: DataCheckReport): number {
+  return (
+    report.placeholderTitles.length +
+    report.placeholderLocations.length +
+    report.emptyAlbums.length +
+    report.coverIssues.length +
+    report.locationVariants.length +
+    report.unpricedProducts.length
+  );
+}
+
+/** 옛 사진의 보정거리(도구 탭에 둔다): 연도 불일치, 저해상도, 촬영 정보 없음, 위치가 남은 원본. */
+export function maintenanceIssueCount(report: DataCheckReport): number {
+  return (
+    report.yearMismatches.length +
+    report.lowResolution.length +
+    report.missingExif.length +
+    report.locationInOriginal.length
+  );
+}
+
 export function issueCount(report: DataCheckReport): number {
   return (
     report.placeholderTitles.length +

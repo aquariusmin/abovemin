@@ -84,7 +84,6 @@ export default function LocationRename({ initialFrom, initialTo, onRenamed }: Pr
     <section className={`${PANEL_CLASS} space-y-5 p-5 md:p-6`}>
       {dialog}
       <SectionHeader
-        eyebrow="장소 표기"
         title="장소 이름 바꾸기"
         description="같은 곳이 여러 표기로 나뉘어 있으면 공개 화면의 장소 필터도 나뉩니다. 한 표기를 모든 앨범에서 한 번에 바꿉니다."
       />

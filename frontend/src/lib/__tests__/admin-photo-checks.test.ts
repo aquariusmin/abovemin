@@ -6,6 +6,8 @@ import {
   isMissingExif,
   isYearMismatch,
   issueCount,
+  contentIssueCount,
+  maintenanceIssueCount,
   planYearSync,
   runDataChecks,
   takenYear,
@@ -140,6 +142,7 @@ describe('runDataChecks — 사진 단위 점검', () => {
   it('위치가 남은 원본', () => {
     expect(report.locationInOriginal).toEqual([{ id: 1, album_slug: 'korea', album_title: 'Korea', title: 'Namsan' }]);
     expect(issueCount(report)).toBe(2 + 2 + 1 + 1);
+    expect(maintenanceIssueCount(report)).toBe(issueCount(report) - contentIssueCount(report));
   });
 
   it('마이그레이션 전(컬럼 없음)에는 아무것도 찾지 않는다', () => {
