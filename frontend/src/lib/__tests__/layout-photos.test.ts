@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { albumFacts, balanceColumns, balanceColumnsByHeight, featureIndices, photoRatio } from '@/lib/layout-photos';
+import { albumFacts, balanceColumns, balanceColumnsByHeight, phoneShares, photoRatio, photoRows } from '@/lib/layout-photos';
 
 const ratio = (r: number) => ({ width: Math.round(r * 1000), height: 1000 });
 
@@ -32,26 +32,41 @@ describe('balanceColumns', () => {
   });
 });
 
-describe('featureIndices', () => {
-  it('앞쪽은 건너뛰고, 가로 사진만, 간격을 두고 고른다', () => {
-    const photos = Array.from({ length: 40 }, () => ratio(1.5));
-    expect([...featureIndices(photos)]).toEqual([9, 21, 33]);
+describe('photoRows', () => {
+  const mixed = Array.from({ length: 45 }, (_, i) => [0.75, 1.5, 0.67, 1, 1.78][(i * 7) % 5]);
+  const sumOf = (ratios: number[], row: number[]) => row.reduce((a, i) => a + ratios[i], 0);
+
+  it('순서를 지키고 모든 사진을 한 번씩 놓는다', () => {
+    for (const n of [0, 1, 2, 3, 7, 45]) {
+      const ratios = mixed.slice(0, n);
+      expect(photoRows(ratios).flat()).toEqual(ratios.map((_, i) => i));
+    }
   });
 
-  it('세로 사진과 크기 없는 사진은 고르지 않는다', () => {
-    const photos = [
-      ...Array.from({ length: 9 }, () => ratio(1.5)),
-      ratio(0.66),
-      { width: null, height: null },
-      ratio(1.5),
-      ...Array.from({ length: 10 }, () => ratio(0.8)),
-    ];
-    expect([...featureIndices(photos)]).toEqual([11]);
+  it('줄마다 폭을 채울 만큼 담고, 줄 높이는 서로 다르다', () => {
+    const sums = photoRows(mixed).map(row => sumOf(mixed, row));
+    expect(Math.min(...sums)).toBeGreaterThanOrEqual(1.8);
+    expect(Math.max(...sums)).toBeLessThan(6);
+    expect(new Set(sums.map(s => s.toFixed(1))).size).toBeGreaterThan(2);
   });
 
-  it('맨 끝 몇 장은 고르지 않는다', () => {
-    const photos = Array.from({ length: 12 }, () => ratio(1.5));
-    expect([...featureIndices(photos)]).toEqual([]);
+  it('한 장만 남으면 앞줄에 붙인다', () => {
+    const rows = photoRows([1.5, 0.75, 0.75]);
+    expect(rows).toEqual([[0, 1, 2]]);
+  });
+
+  it('파노라마 한 장도 한 줄이 된다', () => {
+    expect(photoRows([4])).toEqual([[0]]);
+  });
+});
+
+describe('phoneShares', () => {
+  it('가로 사진은 한 줄을, 세로 사진 둘은 반씩 차지한다', () => {
+    expect(phoneShares([1.5, 0.75, 0.75])).toEqual([1, 0.5, 0.5]);
+  });
+
+  it('짝이 없는 세로 사진은 폭을 다 쓴다', () => {
+    expect(phoneShares([0.75, 1.5])).toEqual([1, 1]);
   });
 });
 

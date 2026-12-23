@@ -59,23 +59,61 @@ export function balanceColumnsByHeight<T>(
     .map(col => col.map(i => items[i]));
 }
 
-// 가로 사진만 고른다 — 세로 사진을 전체 폭으로 펴면 화면보다 길어진다.
-export function featureIndices(
-  photos: readonly { width?: number | null; height?: number | null }[],
-  { start = 9, every = 12, minRatio = 1.3 }: { start?: number; every?: number; minRatio?: number } = {},
-): Set<number> {
-  const picked = new Set<number>();
-  let last = start - every;
-  for (let i = start; i < photos.length; i++) {
-    const { width, height } = photos[i];
-    if (!width || !height) continue;
-    // 맨 끝 사진은 고르지 않는다 — 뒤에 그리드가 남지 않으면 꼬리가 된다.
-    if (i - last >= every && width / height >= minRatio && photos.length - i > 3) {
-      picked.add(i);
-      last = i;
+// 줄마다 다른 비율 합. 합이 작을수록 큰 사진의 줄이 된다 — 높이가 번갈아 바뀐다.
+const ROW_SUMS = [2.1, 3.3, 2.5, 3.9, 2.2, 2.9];
+// 합이 이보다 작으면 높이 상한(82svh)에 먼저 걸려 양옆이 빈다.
+const MIN_ROW_SUM = 1.8;
+
+/**
+ * 앨범 사진을 폭을 채우는 줄로 나눈다. 순서는 그대로다. 한 줄의 사진은 비율만큼 폭을 나눠 가져
+ * 높이가 같아지므로 자를 일이 없다. 반환값은 인덱스의 줄 목록.
+ */
+export function photoRows(ratios: readonly number[]): number[][] {
+  const rows: number[][] = [];
+  let row: number[] = [];
+  let sum = 0;
+  ratios.forEach((ratio, i) => {
+    const want = ROW_SUMS[rows.length % ROW_SUMS.length];
+    // 넣는 쪽이 목표에서 더 멀어지면 줄을 바꾼다.
+    if (sum >= MIN_ROW_SUM && Math.abs(sum - want) <= Math.abs(sum + ratio - want)) {
+      rows.push(row);
+      row = [];
+      sum = 0;
     }
+    row.push(i);
+    sum += ratio;
+  });
+  if (row.length > 0) {
+    const last = rows.at(-1);
+    // 한두 장만 남은 마지막 줄은 폭을 채우지 못한다 — 앞줄에 붙인다.
+    if (last && sum < MIN_ROW_SUM) last.push(...row);
+    else rows.push(row);
   }
-  return picked;
+  return rows;
+}
+
+// `.photo-row`의 휴대폰 규칙(flex-basis = 비율 × 200px, 간격 10px)과 같이 움직여야 한다. 폭은 390px 기기 기준.
+const PHONE = { width: 350, basis: 200, gap: 10 };
+
+/** 휴대폰에서 줄이 접힌 뒤 각 사진이 차지하는 폭의 몫(0–1). `sizes`에만 쓴다. */
+export function phoneShares(ratios: readonly number[]): number[] {
+  const shares: number[] = [];
+  let line: number[] = [];
+  let used = 0;
+  const flush = () => {
+    const sum = line.reduce((a, r) => a + r, 0);
+    shares.push(...line.map(r => r / sum));
+    line = [];
+    used = 0;
+  };
+  for (const ratio of ratios) {
+    const basis = ratio * PHONE.basis;
+    if (line.length > 0 && used + PHONE.gap + basis > PHONE.width) flush();
+    used += (line.length > 0 ? PHONE.gap : 0) + basis;
+    line.push(ratio);
+  }
+  if (line.length > 0) flush();
+  return shares;
 }
 
 export function albumFacts(

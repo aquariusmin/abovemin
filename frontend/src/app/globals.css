@@ -634,6 +634,30 @@ body {
 
 /* A print hung on the wall: square corners, a soft contact shadow below.
    Exhibition surfaces (home entrance, archive rooms) only. */
+/* 앨범의 한 줄: 폭을 비율(--r)대로 나눠 높이가 같다. 자르지 않는다. `photoRows`/`phoneShares`와 짝. */
+.photo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px 10px;
+  /* 그리드 안에서 auto 여백은 늘어남을 끈다 — 폭을 직접 준다. */
+  width: 100%;
+  margin-inline: auto;
+}
+.photo-row > * {
+  flex: var(--r) 1 calc(var(--r) * 200px);
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .photo-row {
+    flex-wrap: nowrap;
+    gap: 24px;
+    /* 줄이 화면보다 높아지지 않게 폭으로 막는다. */
+    max-width: calc(var(--sum) * 82svh + (var(--n) - 1) * 24px);
+  }
+  .photo-row > * { flex-basis: 0; }
+}
+
 .shadow-hung {
   box-shadow:
     0 1px 2px color-mix(in srgb, var(--forest-black) 10%, transparent),
