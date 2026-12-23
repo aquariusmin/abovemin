@@ -92,10 +92,10 @@ export default async function TimelinePage() {
                   <ul className="columns-3 sm:columns-4 lg:columns-6 gap-2 md:gap-3 [&>li]:mb-2 md:[&>li]:mb-3">
                     {month.photos.map(photo => (
                       <li key={photo.id} className="break-inside-avoid">
-                        <Link href={photoPagePath(photo)} className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                        <Link href={photoPagePath(photo)} className="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                           {/* 여기엔 흐린 미리보기를 깔지 않는다 — CSS 배경은 lazy가 없어 300개가 한꺼번에 내려온다. */}
                           <PhotoMorph id={photo.id}>
-                          <span className="block overflow-hidden rounded-sm bg-stone">
+                          <span className="block overflow-hidden bg-stone">
                             <Image
                               src={cloudinary(photo.src, { watermark: true, width: 480 })}
                               alt={photoLabel(photo)}

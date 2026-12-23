@@ -71,14 +71,13 @@ export default async function Archive() {
         </p>
       )}
 
-      {/* 다른 방법으로 보기. 찾기 도구는 `/archive/all`에 따로 둔다. */}
+      {/* 다른 방법으로 보기. `/archive/all`은 링크하지 않는다 — 사진은 앨범으로 본다(사진 페이지의 카메라 이름이 그리로 간다). */}
       {allPhotos.length > 0 && (
         <nav
           aria-label="다른 방법으로 보기"
           className="max-w-[1400px] mx-auto mt-10 md:mt-16 pt-6 border-t border-ink/15 flex flex-wrap justify-center gap-x-10 gap-y-3 text-[15px]"
         >
           <Link href="/archive/timeline" className="link-underline text-ink">타임라인</Link>
-          <Link href="/archive/all" className="link-underline text-ink">모든 사진</Link>
         </nav>
       )}
     </main>

@@ -155,10 +155,11 @@ Two things CSS cannot decide, so the markup does:
 - Nav is a three-zone flex: wordmark centre, links right, and an empty left zone that still reserves width so the centring holds (hamburger below `lg`). Labels, wordmark, and gaps are fluid — 11→14px between 1024 and ~1600, because five labels plus the wordmark only just fit at `lg` and look undersized on a wide monitor.
 - **Home is the site's entrance**, not a feed. It holds one hung photograph, the title (the admin `hero_title`), the archive's year span, and the album list (title and years). On `lg` the empty left column under the hero shows the cover of the album under the pointer or focus, hung at its own ratio and cross-faded. Below `lg` each row carries a small cover instead. There is no subtitle, CTA, photo strip, count, "recent/new/on this day" section, eyebrow or pill button. The nav covers Archive and Shop.
 - **The home photo can follow the clock.** With the admin setting `hero_mode = hour`, the home hangs a photo taken at the current Seoul hour (or within ±3h; long side ≥1200px), changing hourly. Under it sits a quiet label (`강릉 · 22:05`), and the photo links to its page. Otherwise it shows the picked `hero_image`.
-- **`/archive` hangs one cover per album.** Each cover is hung at its own ratio (≤72svh), with a centred caption under it (title, `2017 – 2026 · 45장`). The search tools (year, place, camera, map) live on `/archive/all`. The bottom of `/archive` links to 타임라인 and 모든 사진 in plain text.
+- **`/archive` hangs one cover per album.** Each cover is hung at its own ratio (≤72svh), with a centred caption under it (title, `2017 – 2026 · 45장`). The bottom of `/archive` links to 타임라인 in plain text. `/archive/all` (year, place, camera, map search) still exists but is not linked from there: photographs are browsed album by album, and only the camera name on a photo page leads to it.
+- **Album pages fill the width with rows.** `photoRows()` groups photos in their own order; within a `.photo-row` each takes width in proportion to its ratio, so heights match and nothing is cropped. The target ratio sum changes from row to row, so a row of two or three large prints is followed by a row of small ones. Rows sit 44px apart (32px on phones) and never exceed 82svh. On phones a landscape takes the full width and portraits usually pair up. Don't open up wide empty gaps between photos.
 - Copy on these surfaces is labels, not sentences. Don't name the metaphor: no "전시", no "전시실", no "점", no "아트숍".
 - Card grids run 4 columns at `lg`, 2 at `sm`, 1 below.
-- Photo surfaces (Archive, Shop) use CSS multi-column masonry with `break-inside-avoid`.
+- `/archive/all`, the timeline and Shop use CSS multi-column masonry with `break-inside-avoid`.
 
 ### Rhythm
 
@@ -174,7 +175,7 @@ Mostly flat. Depth comes from surface alternation, cool borders, and hover lift.
 | Bordered | 1px `--border` + `shadow-xs` | Cards, inputs, outline buttons |
 | Hover lift | `translateY(-2px to -4px)` + tinted forest shadow | Interactive cards, pill CTAs |
 | Media | Cream matting around a rounded image | Product and album cards |
-| Hung print | Square corners, `.shadow-hung` contact shadow, no scrim or overlaid text | Home entrance photo, `/archive` album covers |
+| Hung print | Square corners, `.shadow-hung` contact shadow, no scrim or overlaid text | Home entrance photo, `/archive` album covers, album page, photo page |
 | Band | Cream, moss-wash, forest-deep, or forest-black full-bleed | Chapter breaks, CTAs, footer |
 
 ## Shapes
@@ -197,7 +198,7 @@ Buttons and chips are true pills — the one place the system diverges from shad
 
 ### Image Treatment
 
-Images sit as rounded cards, not background fills. The exception is the home entrance and the `/archive` covers: there a photo is a hung print, with square corners and its caption below it, never laid over it. Album covers carry a slate-black scrim (not neutral black) so overlaid text keeps the palette's tint.
+Images sit as rounded cards, not background fills. The exception is every photograph shown as a photograph (home entrance, `/archive`, album, photo page, timeline, lightbox): square corners, its caption below it, never laid over it. Album covers carry a slate-black scrim (not neutral black) so overlaid text keeps the palette's tint.
 
 **Nothing on this site is cropped to fit a frame — the frame accommodates the photograph.** `cloudinary()` deliberately offers no `c_fill`; it only resizes.
 
@@ -276,9 +277,13 @@ The share card is **padded, not cropped**: Cloudinary `c_limit` to 1200×630, th
 
 While a photo loads its frame shows a 32px blurred preview of the same picture (`w_32,q_auto:low,e_blur:400,f_auto`, ~1 KB) as a **background of the frame**, not a second `<img>`. The frame's height comes from the image's stored ratio (`aspect-ratio: auto w / h`), so there is no layout shift, and because the box is the picture's own box the preview is always exactly covered once the photo arrives — nothing to remove, no double image. Grid tiles and home strips fade the photo in over the preview (`FadeImage`, opacity only; `motion-reduce` and the global reduced-motion block make it instant). The photo page does not fade — it is the LCP element. The timeline deliberately has no previews: CSS backgrounds are not lazy, and 300 of them would all download on first paint.
 
+### Lightbox
+
+Solid `forest-black`, four rows: counter and controls, the photo, the caption (title and place · EXIF · print inquiry), and a filmstrip of the album with the current photo centred. The photo fits the space left between them and nothing covers it. The filmstrip and EXIF hide under 500px of height, so a phone held sideways keeps a usable photo.
+
 ### Timeline (`/archive/timeline`)
 
-Photos by year → month from `taken_at` (read in UTC — it is the camera's wall clock), newest first; photos with only a `year` gather under "날짜 미상" at the end of that year. A sticky year index sits under the fixed nav: compact `.btn-outline` pills with counts, the year being read inverted via `data-active`, horizontally scrollable to the screen edge on phones. Month headings sit in a sticky left column from `md`. Thumbnails are small, uncropped masonry (3 → 4 → 6 columns), each linking to its photo page. Reached from a `.btn-outline` beside "전체에서 찾기" on `/archive`, not from the top nav.
+Photos by year → month from `taken_at` (read in UTC — it is the camera's wall clock), newest first; photos with only a `year` gather under "날짜 미상" at the end of that year. A sticky year index sits under the fixed nav: compact `.btn-outline` pills with counts, the year being read inverted via `data-active`, horizontally scrollable to the screen edge on phones. Month headings sit in a sticky left column from `md`. Thumbnails are small, uncropped masonry (3 → 4 → 6 columns), each linking to its photo page. Reached from a plain link at the bottom of `/archive`, not from the top nav.
 
 ### **`.texture-grain`**
 

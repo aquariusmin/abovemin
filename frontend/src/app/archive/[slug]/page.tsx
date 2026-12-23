@@ -78,9 +78,9 @@ export default async function CollectionPage({
   const nextAlbum = hasNeighbours ? albums[(currentIdx + 1) % albums.length] : null;
 
   return (
-    <main className="px-5 sm:px-6 md:px-10 py-14 md:py-24 min-h-screen bg-canvas text-ink-body">
+    <main className="px-5 sm:px-6 md:px-10 pt-14 md:pt-16 pb-14 md:pb-24 min-h-screen bg-canvas text-ink-body">
 
-      <Reveal className="max-w-[1400px] mx-auto mb-12 md:mb-16" y={16}>
+      <Reveal className="max-w-[1400px] mx-auto mb-10 md:mb-12" y={16}>
         <header className="space-y-6">
           <BackLink href="/archive">아카이브</BackLink>
           <div className="space-y-4">
@@ -109,7 +109,7 @@ export default async function CollectionPage({
         </header>
       </Reveal>
 
-      <PhotoGrid photos={photos} feature />
+      <PhotoGrid photos={photos} rows />
 
       {(prevAlbum || nextAlbum) && (
         <Reveal className="max-w-[1400px] mx-auto mt-16 md:mt-24 pt-8 md:pt-10 border-t border-hairline" y={16}>

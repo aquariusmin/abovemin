@@ -160,7 +160,7 @@ export default async function PhotoPage({ params }: { params: Params }) {
         {/* 폭은 사진 비율로 정한다(min(100%, 비율 × 74svh)). 자르지 않는다(DESIGN.md § Image Treatment). */}
         <figure className="@container mx-auto" style={{ width: `min(100%, calc(${ratio} * ${FRAME_VH}svh))` }}>
           <PhotoMorph id={photo.id}>
-          <div className="overflow-hidden rounded-lg bg-stone" style={placeholderStyle(photo.src)}>
+          <div className="shadow-hung overflow-hidden bg-stone" style={placeholderStyle(photo.src)}>
             <Image
               src={photoImageUrl(photo.src)}
               alt={label}
@@ -256,7 +256,7 @@ function NeighbourLink({ photo, direction }: { photo: Photo; direction: 'prev' |
     >
       <PhotoMorph id={photo.id}>
       <span
-        className="block h-14 md:h-16 shrink-0 overflow-hidden rounded-sm bg-stone"
+        className="block h-14 md:h-16 shrink-0 overflow-hidden bg-stone"
         style={{
           aspectRatio: photo.width && photo.height ? `${photo.width} / ${photo.height}` : '3 / 2',
           ...placeholderStyle(photo.src),
