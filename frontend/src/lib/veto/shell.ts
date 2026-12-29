@@ -5,6 +5,8 @@ import { BASE_HEADERS } from './payload';
 // 왜 틀이 필요한가: sandbox 문서가 스스로 새로고침하면 출처가 "null"이라 SameSite=Strict 관리자 쿠키가
 // 빠지고 404가 된다. 안쪽 문서가 'veto:reload'를 보내면 같은 출처인 이 틀이 대신 다시 불러온다.
 const SCRIPT = `
+// 공유 링크의 ?key=를 안쪽 요청에도 넘긴다.
+const src = '/lab/veto/view' + location.search;
 const frame = document.querySelector('iframe');
 let last = 0;
 addEventListener('message', event => {
@@ -12,9 +14,9 @@ addEventListener('message', event => {
   const now = Date.now();
   if (now - last < 5000) return;
   last = now;
-  frame.src = '/lab/veto/view';
+  frame.src = src;
 });
-frame.src = '/lab/veto/view';
+frame.src = src;
 `;
 
 export const SHELL_HTML = `<!doctype html>
