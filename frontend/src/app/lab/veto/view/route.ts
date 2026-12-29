@@ -1,11 +1,11 @@
 import { Readable } from 'stream';
 import { createGunzip } from 'zlib';
-import { isAdminRequest } from '@/lib/auth';
 import { log } from '@/lib/logger';
+import { canView } from '@/lib/veto/access';
 import { VIEW_HEADERS } from '@/lib/veto/payload';
 import { loadDocument } from '@/lib/veto/store';
 
-// 올라온 문서. /lab/veto의 iframe 안에서 돈다. 틀과 별개로 세션을 직접 확인한다.
+// 올라온 문서. /lab/veto의 iframe 안에서 돈다. 틀과 별개로 권한을 직접 확인한다.
 
 // 안내 화면에서 멈추지 않도록 1분 뒤 틀에 다시 불러오기를 부탁한다.
 const RETRY = "<script>setTimeout(() => parent.postMessage('veto:reload', '*'), 60000)</script>";
@@ -15,8 +15,8 @@ function message(text: string, status: number): Response {
   return new Response(html, { status, headers: VIEW_HEADERS });
 }
 
-export async function GET() {
-  if (!(await isAdminRequest())) return message('Not Found', 404);
+export async function GET(request: Request) {
+  if (!(await canView(request))) return message('Not Found', 404);
   let doc;
   try {
     doc = await loadDocument();

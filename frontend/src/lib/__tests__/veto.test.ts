@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const token = 't'.repeat(40);
 const mocks = vi.hoisted(() => ({ admin: false, stored: null as unknown, fail: false, save: vi.fn() }));
 
-vi.mock('@/lib/auth', () => ({ isAdminRequest: async () => mocks.admin }));
+vi.mock('@/lib/auth', () => ({ isAdminRequest: async () => mocks.admin, passwordMatches: (a: string, b: string) => a === b }));
 vi.mock('@/lib/veto/store', () => ({
   loadDocument: async () => {
     if (mocks.fail) throw new Error('down');
@@ -36,6 +36,9 @@ const post = (body: unknown, auth: string | null = `Bearer ${token}`) =>
     headers: auth ? { authorization: auth } : {},
     body: typeof body === 'string' ? body : JSON.stringify(body),
   }));
+
+const shareKey = 'k'.repeat(43);
+const req = (query = '') => new Request(`http://x/lab/veto${query}`);
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2026-12-29T07:00:00Z') });
@@ -94,15 +97,15 @@ describe('VETO 업로드', () => {
 describe('VETO 화면', () => {
   it('비로그인은 자료가 있어도 404', async () => {
     mocks.stored = doc();
-    const res = await GET();
+    const res = await GET(req());
     expect(res.status).toBe(404);
     expect(await res.text()).not.toContain('검증');
   });
 
   it('틀도 비로그인은 404, 로그인하면 sandbox iframe만 싣는다', async () => {
-    expect((await SHELL()).status).toBe(404);
+    expect((await SHELL(req())).status).toBe(404);
     mocks.admin = true;
-    const res = await SHELL();
+    const res = await SHELL(req());
     const html = await res.text();
     expect(html).toContain('<iframe title="VETO" sandbox="allow-scripts">');
     const script = html.slice(html.indexOf('<script>') + 8, html.indexOf('</script>'));
@@ -110,19 +113,34 @@ describe('VETO 화면', () => {
     expect(res.headers.get('content-security-policy')).toContain(`script-src 'sha256-${hash}'`);
   });
 
+  it('공유 키가 맞으면 로그인 없이 열리고, 틀리거나 설정이 없거나 짧으면 404', async () => {
+    mocks.stored = doc();
+    vi.stubEnv('VETO_SHARE_KEY', shareKey);
+    for (const handler of [SHELL, GET]) {
+      expect((await handler(req(`?key=${shareKey}`))).status).toBe(200);
+      expect((await handler(req(`?key=${shareKey}x`))).status).toBe(404);
+      expect((await handler(req('?key='))).status).toBe(404);
+      expect((await handler(req())).status).toBe(404);
+    }
+    vi.stubEnv('VETO_SHARE_KEY', 'short');
+    expect((await GET(req('?key=short'))).status).toBe(404);
+    vi.stubEnv('VETO_SHARE_KEY', undefined);
+    expect((await GET(req(`?key=${shareKey}`))).status).toBe(404);
+  });
+
   it('자료 없음은 200 안내, 읽기 실패는 503', async () => {
     mocks.admin = true;
-    const empty = await GET();
+    const empty = await GET(req());
     expect(empty.status).toBe(200);
     expect(await empty.text()).toContain('아직 올라온 자료가 없습니다');
     mocks.fail = true;
-    expect((await GET()).status).toBe(503);
+    expect((await GET(req())).status).toBe(503);
   });
 
   it('압축을 푼 HTML을 격리 헤더와 함께 보낸다', async () => {
     mocks.admin = true;
     mocks.stored = doc();
-    const res = await GET();
+    const res = await GET(req());
     expect(await res.text()).toBe(HTML);
     expect(res.headers.get('cache-control')).toBe('private, no-store');
     expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow, noarchive');
