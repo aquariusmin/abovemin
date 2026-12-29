@@ -160,6 +160,16 @@ PC의 [market-intelligence-dashboard](https://github.com/aquariusmin/market-inte
   3. PC의 `~/.config/mi/env`에 같은 `MI_PUBLISH_TOKEN`과 `MI_PUBLISH_URL=https://www.abovemin.com/api/lab/markets/ingest`(apex는 307 리다이렉트라 `www`).
 - **로컬에서 보기:** `mi_cli.py publish --out <폴더>`로 묶음을 만들고 `MI_LOCAL_BUNDLE_DIR=<폴더> npm run dev`. 이 변수는 production에서 무시됩니다. 관리자 로그인은 평소처럼 필요합니다.
 
+## Lab · VETO (`/lab/veto`, 본인 전용)
+
+PC가 데이터까지 넣어 만든 HTML 한 장을 그대로 보여 주는 페이지입니다. 화면 코드와 데이터는 이 저장소에 없고, 화면을 고쳐도 재배포하지 않습니다.
+
+- **보이는 사람:** 관리자 세션이 있을 때만. 없으면 404이고, `noindex` 헤더를 보내며, Nav·sitemap·robots.txt에 없습니다.
+- **데이터 흐름:** PC → `POST /api/lab/veto/ingest`(Bearer `VETO_PUBLISH_TOKEN`) → 비공개 버킷 `mi-dashboard`의 `veto/v1/dashboard.json` → 페이지가 압축을 풀어 스트림으로 전송. 형식과 상한은 `lib/veto/payload.ts`.
+- **격리:** 올라온 문서는 `/lab/veto/view`가 `sandbox allow-scripts`로 보내고 `/lab/veto`의 iframe 안에서 돕니다. `allow-same-origin`을 더하지 않습니다 — 올라온 스크립트가 관리자 세션에 닿게 됩니다.
+- **새로고침:** 문서 안에서 `location.reload()`를 부르면 관리자 쿠키(SameSite=Strict)가 빠져 404가 됩니다. `parent.postMessage('veto:reload', '*')`로 틀에 부탁합니다(5초에 한 번까지).
+- **켜기 (한 번만):** Vercel Production에 `VETO_PUBLISH_TOKEN`(32자 이상)을 추가하고 재배포. 버킷은 위 시장 대시보드와 같은 것을 씁니다.
+
 ## Archive photo upload
 
 아카이브 사진은 두 가지 방법으로 추가합니다. Cloudinary 콘솔과 Supabase Studio를 오갈 필요는 없습니다.
