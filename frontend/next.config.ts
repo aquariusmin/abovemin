@@ -49,7 +49,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/(.*)',
+        // /lab/veto는 더 엄격한 자체 헤더를 보낸다(src/lib/veto) — 여기 값이 핸들러 헤더를 이기므로 뺀다.
+        source: '/((?!lab/veto(?:/view)?$).*)',
         headers: securityHeaders,
       },
       {
